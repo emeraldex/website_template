@@ -1,0 +1,100 @@
+import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { ReservationForm } from '@/components/reservations/ReservationForm';
+import { SectionDivider } from '@/components/ui/SectionDivider';
+import { ClockIcon, PhoneIcon, SprigIcon } from '@/components/icons';
+import { site } from '@/data/site';
+import { cafes } from '@/data/cafes';
+import { describeHours } from '@/lib/hours';
+
+export const metadata: Metadata = {
+  title: 'Book an Event',
+  description:
+    `Book a private event at ${cafes.map((cafe) => cafe.name).join(' or ')} — birthdays, showers, team lunches and family gatherings. Choose your date, start time, number of pax and cafe.`,
+  alternates: { canonical: '/reservations' },
+  openGraph: {
+    title: `Book an event · ${site.name}`,
+    description: 'Pick a date, your number of pax and the cafe. We will plan the rest with you.',
+    url: `${site.url}/reservations`,
+  },
+};
+
+const goodToKnow = [
+  {
+    Icon: ClockIcon,
+    title: 'We confirm every event ourselves',
+    body: 'Your request is not a booking yet. We check the date, then go through the menu, timing and price with you.',
+  },
+  {
+    Icon: SprigIcon,
+    title: 'Tell us about allergies',
+    body: 'Write it in the notes. Our kitchen is small and plans every event menu by hand.',
+  },
+  {
+    Icon: PhoneIcon,
+    title: 'A big group or the whole cafe?',
+    body: `Ring ${cafes.map((cafe) => `${cafe.name} on ${cafe.phone.display}`).join(' or ')} and we will plan it with you properly.`,
+  },
+];
+
+export default function ReservationsPage() {
+  return (
+    <>
+      <PageHeader
+        label="Book an event"
+        title="Plan your event with us"
+        intro={`Birthdays, showers, team lunches and family gatherings at ${cafes.map((cafe) => cafe.name).join(' or ')}. Tell us the details and we will take it from there.`}
+        motif="teapot"
+      />
+
+      <div className="shell grid gap-12 py-14 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+        <Suspense
+          fallback={
+            <div className="plate h-[40rem] animate-pulse p-10">
+              <p className="label text-sage-deep">Warming the pot…</p>
+            </div>
+          }
+        >
+          <ReservationForm />
+        </Suspense>
+
+        <aside className="lg:pt-4">
+          <h2 className="font-serif text-2xl">Good to know</h2>
+          <SectionDivider motif="sprig" className="mt-4" />
+
+          <ul className="mt-8 space-y-7">
+            {goodToKnow.map(({ Icon, title, body }) => (
+              <li key={title} className="flex gap-4">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-sage/35 bg-paper text-sage-deep">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-serif text-[1.1rem] leading-snug">{title}</h3>
+                  <p className="mt-1.5 text-[0.9rem] leading-relaxed text-ink-soft">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10 rounded-plate border border-sage/25 bg-parchment-deep/60 p-7">
+            <p className="label text-sage-deep">Opening hours</p>
+            <dl className="mt-4 space-y-4 text-[0.88rem]">
+              {cafes.map((cafe) => (
+                <div key={cafe.id}>
+                  <dt className="font-serif text-[1.05rem] text-ink">{cafe.name}</dt>
+                  <dd className="mt-1 text-ink-soft">{describeHours(cafe.hours)}</dd>
+                  <dd>
+                    <a href={`tel:${cafe.phone.href}`} className="underline decoration-sage/60 underline-offset-4">
+                      {cafe.phone.display}
+                    </a>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </>
+  );
+}

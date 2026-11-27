@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Drawn from the printed menu: parchment paper, the jade logo badge, sage
+   botanicals and dark green ink. Every pair below clears WCAG AA — the contrast
+   table in the README records the numbers. */
+:root {
+  --parchment: 234 227 211; /* #EAE3D3 — menu paper */
+  --parchment-deep: 220 211 191; /* #DCD3BF — section wash */
+  /* Card faces, and light text on the dark ink surfaces. Kept separate from the
+     page base so re-tinting the paper never drags the footer with it. */
+  --paper: 251 247 238; /* #FBF7EE */
+
+  /* Jade — the logo badge. `jade` is the workable brand tone: it carries paper
+     text as a button (5.6:1) and reads as text on parchment (4.7:1).
+     `jade-bright` is the literal logo green, kept for decorative fills where it
+     only has to clear the 3:1 graphical threshold. */
+  --jade: 27 112 87; /* #1B7057 */
+  --jade-bright: 46 156 124; /* #2E9C7C */
+  --jade-soft: 207 232 222; /* #CFE8DE */
+  --jade-deep: 21 101 78; /* #15654E */
+
+  /* Sage — the botanical print, and every hairline and border on the site.
+     `sage` on ink is 4.6:1; `sage-deep` on parchment is 5.5:1. */
+  --sage: 125 154 99; /* #7D9A63 */
+  --sage-soft: 220 229 205; /* #DCE5CD */
+  --sage-deep: 72 96 47; /* #48602F */
+
+  --ink: 35 43 33; /* #232B21 — menu body text, footer */
+  --ink-soft: 78 89 71; /* #4E5947 — muted copy */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-parchment text-ink font-sans antialiased;
+    background-image: radial-gradient(circle at 1px 1px, rgb(var(--ink) / 0.045) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* A visible, on-brand focus ring for keyboard users everywhere. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-offset-2 ring-offset-parchment;
+    box-shadow: 0 0 0 3px rgb(var(--sage));
+    border-radius: 0.35rem;
+  }
+
+  ::selection {
+    background: rgb(var(--jade-soft));
+    color: rgb(var(--ink));
+  }
+}
+
+@layer components {
+  /* Small-caps boutique label: "MENU", "RESERVE", "SINCE 2014" */
+  .label {
+    @apply font-sans text-[0.68rem] uppercase tracking-label text-ink-soft;
+  }
+
+  /* A "china plate" card — soft, round, gently lifted. */
+  .plate {
+    @apply rounded-plate border border-sage/25 bg-paper shadow-china;
+  }
+
+  /* Lace-inspired scalloped top edge, drawn with gradients (no textures). */
+  .scallop-top {
+    position: relative;
+  }
+  .scallop-top::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: -11px;
+    height: 12px;
+    background:
+      radial-gradient(circle at 11px 12px, rgb(var(--paper)) 10.5px, transparent 11px)
+      0 0 / 22px 12px repeat-x;
+    filter: drop-shadow(0 -1px 0 rgb(var(--sage) / 0.3));
+    pointer-events: none;
+  }
+
+  /* Scalloped bottom hem for hero/section wash blocks. */
+  .scallop-bottom::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 16px;
+    background:
+      radial-gradient(circle at 14px 0, rgb(var(--parchment)) 13px, transparent 13.5px)
+      0 0 / 28px 16px repeat-x;
+    pointer-events: none;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-sage/50 to-transparent;
+  }
+
+  .prose-story p {
+    @apply text-[1.02rem] leading-[1.85] text-ink-soft;
+  }
+  .prose-story p + p {
+    @apply mt-5;
+  }
+}
+
+@layer utilities {
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .shell-narrow {
+    @apply mx-auto w-full max-w-3xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-16 sm:py-24;
+  }
+  /* Drop caps for the story pages — a little printed-menu charm. */
+  .dropcap::first-letter {
+    @apply float-left mr-2 mt-1 font-serif text-[3.4rem] leading-[0.78] text-jade-deep;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
