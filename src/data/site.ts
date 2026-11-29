@@ -10,7 +10,7 @@ export const site = {
   tagline: 'A little corner of cozy, steeped with care.',
   description:
     'A vintage English-style tea room — mismatched teapots, all-day brunch, warm scones and afternoon tea sets served under soft afternoon light.',
-  url: 'https://example.com', // set to the live domain
+  url: 'https://website-template-eta-rouge.vercel.app', // set to the live domain
   established: 2014,
   currency: 'MYR',
   locale: 'en-MY',
