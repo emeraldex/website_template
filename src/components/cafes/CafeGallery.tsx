@@ -59,7 +59,7 @@ export function CafeGallery({ photos, cafeName }: { photos: Photo[]; cafeName: s
                 lastTrigger.current = event.currentTarget;
                 setOpen(index);
               }}
-              className="group relative block aspect-square h-full w-full overflow-hidden rounded-saucer border border-sage/25 bg-parchment-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade"
+              className="group relative block aspect-square h-full w-full overflow-hidden rounded-tile border border-secondary/25 bg-canvas-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <Image
                 src={photo.src}

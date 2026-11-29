@@ -7,7 +7,7 @@ const publicDir = join(__dirname, '..', '..', 'public');
 
 describe('cafes', () => {
   it('lists the demo cafes in order', () => {
-    expect(cafes.map((cafe) => cafe.name)).toEqual(['Willow Lane Kitchen', 'Willow Lane Tea Room']);
+    expect(cafes.map((cafe) => cafe.name)).toEqual(['Corner House Bakery', 'Corner House Kitchen']);
   });
 
   it('gives each cafe a unique id, a description and a photo that exists', () => {
@@ -51,21 +51,21 @@ describe('cafes', () => {
   });
 
   it('has the demo numbers and hours', () => {
-    const [kitchen, tearoom] = cafes;
-    expect(kitchen.phone).toEqual({ display: '03-0000 0001', href: '+60300000001' });
-    expect(tearoom.phone).toEqual({ display: '03-0000 0002', href: '+60300000002' });
-    expect(kitchen.hours[1]).toMatchObject({ open: '08:00', close: '19:00' });
-    expect(tearoom.hours[1]).toMatchObject({ open: '11:00', close: '19:00' });
+    const [bakery, kitchen] = cafes;
+    expect(bakery.phone).toEqual({ display: '03-0000 0001', href: '+60300000001' });
+    expect(kitchen.phone).toEqual({ display: '03-0000 0002', href: '+60300000002' });
+    expect(bakery.hours[1]).toMatchObject({ open: '08:00', close: '19:00' });
+    expect(kitchen.hours[1]).toMatchObject({ open: '11:00', close: '19:00' });
+    expect(bakery.hours[0].open).toBeNull();
     expect(kitchen.hours[0].open).toBeNull();
-    expect(tearoom.hours[0].open).toBeNull();
   });
 
   it('formats each address as display lines and one line', () => {
-    const [kitchen, tearoom] = cafes;
-    expect(fullAddress(kitchen)).toBe(
+    const [bakery, kitchen] = cafes;
+    expect(fullAddress(bakery)).toBe(
       '1, Jalan Contoh, Old Town, 50000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur',
     );
-    expect(addressLines(tearoom)).toEqual([
+    expect(addressLines(kitchen)).toEqual([
       '2, Jalan Contoh',
       'Old Town',
       '50000 Kuala Lumpur',
@@ -74,12 +74,12 @@ describe('cafes', () => {
   });
 
   it('builds map links with the address safely encoded', () => {
-    const [kitchen] = cafes;
-    expect(mapLink(kitchen)).toBe(
+    const [bakery] = cafes;
+    expect(mapLink(bakery)).toBe(
       'https://www.google.com/maps/search/?api=1&query=' +
-        encodeURIComponent('Willow Lane Kitchen, ' + fullAddress(kitchen)),
+        encodeURIComponent('Corner House Bakery, ' + fullAddress(bakery)),
     );
-    expect(mapEmbed(kitchen)).toContain('output=embed');
-    expect(mapEmbed(kitchen)).not.toContain(' ');
+    expect(mapEmbed(bakery)).toContain('output=embed');
+    expect(mapEmbed(bakery)).not.toContain(' ');
   });
 });

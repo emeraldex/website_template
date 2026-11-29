@@ -49,10 +49,10 @@ describe('menu data integrity', () => {
   });
 
   it("never shows one dish's photograph on another food card", () => {
-    // A photo of a specific dish is fine as a generic for drinks (a teapot for
-    // every tea), but on food it reads as "this is the dish". Each real photo in
+    // A photo of a specific dish is fine as a generic for drinks (one cup for
+    // every coffee), but on food it reads as "this is the dish". Each real photo in
     // a food section must belong to exactly one dish; the rest use illustrations.
-    const food = new Set(['soup', 'snacks', 'sandwiches', 'mains', 'sides', 'sweets']);
+    const food = new Set(['breakfast', 'sandwiches', 'bowls', 'mains', 'sides', 'bakes', 'desserts']);
     const owners = new Map<string, string[]>();
     for (const item of menuItems) {
       if (!food.has(item.category) || !/\.(jpe?g|png|webp)$/i.test(item.image)) continue;
@@ -67,10 +67,10 @@ describe('menu data integrity', () => {
     for (const item of menuItems) expect(item.price, item.id).toBeGreaterThanOrEqual(0);
   });
 
-  it('only prices on request within the cakes & afternoon tea section', () => {
+  it('only prices on request within the cakes & desserts section', () => {
     // A zero price anywhere else is most likely a typo, not a policy. If your
     // menu prices other sections on the day, widen this list.
-    for (const item of menuItems.filter(isPriceOnRequest)) expect(item.category, item.id).toBe('sweets');
+    for (const item of menuItems.filter(isPriceOnRequest)) expect(item.category, item.id).toBe('desserts');
   });
 
   it('only features dishes that show a price', () => {

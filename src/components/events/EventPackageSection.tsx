@@ -36,19 +36,19 @@ export function EventPackageSection({
       id={`events-${cafe.id}`}
       aria-labelledby={headingId}
       className={cx(
-        'section scroll-mt-24 border-t border-sage/20',
-        tinted && 'bg-parchment-deep/40',
+        'section scroll-mt-24 border-t border-secondary/20',
+        tinted && 'bg-canvas-deep/40',
       )}
     >
       <div className="shell">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
           <Reveal>
-            <p className="label text-sage-deep">Private events</p>
+            <p className="label text-secondary-deep">Private events</p>
             <h2 id={headingId} className="mt-3 font-serif text-3xl leading-tight sm:text-[2.4rem]">
               {cafe.name}
             </h2>
             <p className="mt-3 flex items-center gap-2 text-[0.88rem] text-ink-soft">
-              <PinIcon className="h-4 w-4 text-sage-deep" />
+              <PinIcon className="h-4 w-4 text-secondary-deep" />
               {cafe.address.street[cafe.address.street.length - 1]}, {cafe.address.area}
             </p>
             <p className="mt-6 max-w-xl text-[1.02rem] leading-[1.8] text-ink-soft">{pkg.intro}</p>
@@ -57,13 +57,13 @@ export function EventPackageSection({
               {facts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="flex flex-col-reverse rounded-saucer border border-sage/25 bg-paper p-3.5 sm:p-5"
+                  className="flex flex-col-reverse rounded-tile border border-secondary/25 bg-paper p-3.5 sm:p-5"
                 >
                   <dt className="mt-1 text-[0.68rem] uppercase tracking-wide text-ink-soft">
                     {fact.label}
                   </dt>
                   <dd>
-                    <span className="block whitespace-nowrap font-serif text-[1.1rem] leading-tight text-jade-deep sm:text-[1.6rem]">
+                    <span className="block whitespace-nowrap font-serif text-[1.1rem] leading-tight text-primary-deep sm:text-[1.6rem]">
                       {fact.value}
                     </span>
                     <span className="block text-[0.78rem] text-ink-soft">{fact.unit}</span>
@@ -87,7 +87,7 @@ export function EventPackageSection({
               )}
               <Link
                 href={cafePath(cafe)}
-                className="group inline-flex items-center gap-2 px-2 text-[0.92rem] text-ink transition-colors hover:text-jade-deep"
+                className="group inline-flex items-center gap-2 px-2 text-[0.92rem] text-ink transition-colors hover:text-primary-deep"
               >
                 About {cafe.shortName}
                 <ChevronIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -97,11 +97,11 @@ export function EventPackageSection({
 
           <Reveal delay={0.1}>
             <div className="plate scallop-top h-full p-7 sm:p-8">
-              <h3 className="label text-sage-deep">What&apos;s included</h3>
+              <h3 className="label text-secondary-deep">What&apos;s included</h3>
               <ul className="mt-5 space-y-3.5">
                 {pkg.services.map((service) => (
                   <li key={service} className="flex gap-3 text-[0.96rem] leading-snug">
-                    <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-jade" />
+                    <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                     <span>{service}</span>
                   </li>
                 ))}
@@ -109,13 +109,13 @@ export function EventPackageSection({
 
               {pkg.extras.length > 0 ? (
                 <>
-                  <h3 className="label mt-8 border-t border-sage/20 pt-6 text-sage-deep">
+                  <h3 className="label mt-8 border-t border-secondary/20 pt-6 text-secondary-deep">
                     Extras on request
                   </h3>
                   <ul className="mt-4 space-y-2.5">
                     {pkg.extras.map((extra) => (
                       <li key={extra} className="flex gap-3 text-[0.9rem] text-ink-soft">
-                        <PlusIcon className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
+                        <PlusIcon className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
                         <span>{extra}</span>
                       </li>
                     ))}
@@ -123,7 +123,7 @@ export function EventPackageSection({
                 </>
               ) : null}
 
-              <p className="mt-8 border-t border-sage/20 pt-5 text-[0.82rem] leading-relaxed text-ink-soft">
+              <p className="mt-8 border-t border-secondary/20 pt-5 text-[0.82rem] leading-relaxed text-ink-soft">
                 The menu, final price and timing are confirmed with you when you enquire.
               </p>
             </div>

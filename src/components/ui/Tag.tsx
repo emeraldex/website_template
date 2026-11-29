@@ -4,12 +4,12 @@ import { cx } from '@/lib/format';
 
 /** Mirrors the icon key printed at the foot of the menu card. */
 const styles: Record<MenuTag, string> = {
-  recommended: 'bg-jade-soft text-jade-deep border-jade/40',
-  vegetarian: 'bg-sage-soft text-sage-deep border-sage/40',
-  chicken: 'bg-parchment-deep text-ink-soft border-sage/30',
-  beef: 'bg-parchment-deep text-ink-soft border-sage/30',
-  seafood: 'bg-parchment-deep text-ink-soft border-sage/30',
-  spicy: 'bg-parchment-deep text-ink-soft border-sage/30',
+  recommended: 'bg-primary-soft text-primary-deep border-primary/40',
+  vegetarian: 'bg-secondary-soft text-secondary-deep border-secondary/40',
+  chicken: 'bg-canvas-deep text-ink-soft border-secondary/30',
+  beef: 'bg-canvas-deep text-ink-soft border-secondary/30',
+  seafood: 'bg-canvas-deep text-ink-soft border-secondary/30',
+  spicy: 'bg-canvas-deep text-ink-soft border-secondary/30',
 };
 
 export function Tag({ tag, className }: { tag: MenuTag; className?: string }) {

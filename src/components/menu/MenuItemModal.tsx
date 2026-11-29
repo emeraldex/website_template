@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import type { MenuItem } from '@/data/menu';
 import { menuCategories, isPriceOnRequest } from '@/data/menu';
 import { TagRow } from '@/components/ui/Tag';
-import { CloseIcon, PinIcon, SprigIcon } from '@/components/icons';
+import { CloseIcon, PinIcon, SparkIcon } from '@/components/icons';
 import { cafeAvailabilitySentence } from '@/components/menu/CafeAvailability';
 import { formatPrice } from '@/lib/format';
 import { site } from '@/data/site';
@@ -57,13 +57,13 @@ export function MenuItemModal({
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.35, ease: [0.22, 0.61, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-3xl overflow-hidden rounded-t-plate border border-sage/30 bg-paper shadow-lift sm:rounded-plate"
+            className="relative w-full max-w-3xl overflow-hidden rounded-t-plate border border-secondary/30 bg-paper shadow-lift sm:rounded-card"
           >
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-sage/40 bg-parchment/90 text-ink backdrop-blur transition-colors hover:bg-parchment-deep"
+              className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-secondary/40 bg-canvas/90 text-ink backdrop-blur transition-colors hover:bg-canvas-deep"
             >
               <CloseIcon className="h-4 w-4" />
               <span className="sr-only">Close</span>
@@ -81,11 +81,11 @@ export function MenuItemModal({
               </div>
 
               <div className="flex flex-col p-7 sm:p-9">
-                <p className="label text-sage-deep">{category?.name}</p>
+                <p className="label text-secondary-deep">{category?.name}</p>
                 <h2 id="menu-item-title" className="mt-3 font-serif text-[1.9rem] leading-tight">
                   {item.name}
                 </h2>
-                <p className="mt-3 font-serif text-xl text-jade-deep">
+                <p className="mt-3 font-serif text-xl text-primary-deep">
                   {isPriceOnRequest(item) ? 'Priced as displayed' : formatPrice(item.price)}
                 </p>
 
@@ -96,8 +96,8 @@ export function MenuItemModal({
                 ) : null}
 
                 {item.note ? (
-                  <p className="mt-5 flex gap-3 rounded-saucer border border-sage/25 bg-parchment p-4 text-[0.88rem] leading-relaxed text-ink-soft">
-                    <SprigIcon className="mt-0.5 h-5 w-5 shrink-0 text-sage" />
+                  <p className="mt-5 flex gap-3 rounded-tile border border-secondary/25 bg-canvas p-4 text-[0.88rem] leading-relaxed text-ink-soft">
+                    <SparkIcon className="mt-0.5 h-5 w-5 shrink-0 text-secondary" />
                     <span>{item.note}</span>
                   </p>
                 ) : null}
@@ -105,7 +105,7 @@ export function MenuItemModal({
                 <TagRow tags={item.tags} className="mt-6" />
 
                 <p className="mt-5 flex gap-2.5 text-[0.9rem] text-ink">
-                  <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-sage-deep" />
+                  <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-secondary-deep" />
                   <span>{cafeAvailabilitySentence(item)}</span>
                 </p>
               </div>

@@ -6,7 +6,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { ButtonLink } from '@/components/ui/Button';
 import { SectionDivider } from '@/components/ui/SectionDivider';
 import { CafeGallery } from '@/components/cafes/CafeGallery';
-import { ChevronIcon, ClockIcon, PhoneIcon, PinIcon, SprigIcon } from '@/components/icons';
+import { ChevronIcon, ClockIcon, PhoneIcon, PinIcon, SparkIcon } from '@/components/icons';
 import { addressLines, cafePath, cafes, getCafe, mapEmbed, mapLink } from '@/data/cafes';
 import { site } from '@/data/site';
 import { summariseHours } from '@/lib/hours';
@@ -44,9 +44,9 @@ export default function CafePage({ params }: { params: { id: string } }) {
   return (
     <>
       {/* ------------------------------------------------ hero */}
-      <section className="relative overflow-hidden border-b border-sage/20 bg-parchment-deep/60 pb-14 pt-28 sm:pb-20 sm:pt-32">
-        <div className="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-jade-soft/40 blur-3xl" />
-        <div className="pointer-events-none absolute -right-16 bottom-0 h-64 w-64 rounded-full bg-sage-soft/50 blur-3xl" />
+      <section className="relative overflow-hidden border-b border-secondary/20 bg-canvas-deep/60 pb-14 pt-28 sm:pb-20 sm:pt-32">
+        <div className="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-primary-soft/40 blur-3xl" />
+        <div className="pointer-events-none absolute -right-16 bottom-0 h-64 w-64 rounded-full bg-secondary-soft/50 blur-3xl" />
 
         <div className="shell relative">
           <nav aria-label="Breadcrumb" className="text-[0.82rem] text-ink-soft">
@@ -54,7 +54,7 @@ export default function CafePage({ params }: { params: { id: string } }) {
               <li>
                 <Link
                   href="/cafes"
-                  className="underline decoration-sage/50 underline-offset-4 hover:text-jade-deep"
+                  className="underline decoration-secondary/50 underline-offset-4 hover:text-primary-deep"
                 >
                   Our Cafes
                 </Link>
@@ -70,12 +70,12 @@ export default function CafePage({ params }: { params: { id: string } }) {
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
             <Reveal className="order-2 lg:order-1">
-              <p className="label flex items-center gap-3 text-sage-deep">
+              <p className="label flex items-center gap-3 text-secondary-deep">
                 <PinIcon className="h-4 w-4" />
                 {cafe.address.area}, {cafe.address.city}
               </p>
               <h1 className="mt-5 text-[2.6rem] leading-[1.06] sm:text-6xl">{cafe.name}</h1>
-              <p className="mt-5 font-serif text-xl italic text-jade-deep sm:text-2xl">
+              <p className="mt-5 font-serif text-xl italic text-primary-deep sm:text-2xl">
                 {cafe.tagline}
               </p>
               <p className="mt-6 max-w-lg text-[1.02rem] leading-[1.8] text-ink-soft">
@@ -92,7 +92,7 @@ export default function CafePage({ params }: { params: { id: string } }) {
             </Reveal>
 
             <Reveal delay={0.1} className="order-1 lg:order-2">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] border border-sage/30 shadow-lift">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] border border-secondary/30 shadow-lift">
                 <Image
                   src={hero.src}
                   alt={hero.alt}
@@ -112,7 +112,7 @@ export default function CafePage({ params }: { params: { id: string } }) {
         <div className="shell grid gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <Reveal>
             <h2 className="font-serif text-3xl leading-tight sm:text-[2.3rem]">About the cafe</h2>
-            <SectionDivider motif="teapot" className="mt-5 max-w-xs" />
+            <SectionDivider motif="cup" className="mt-5 max-w-xs" />
             <div className="mt-8 space-y-5 text-[1.02rem] leading-[1.85] text-ink-soft">
               {cafe.story.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)}>{paragraph}</p>
@@ -123,9 +123,9 @@ export default function CafePage({ params }: { params: { id: string } }) {
               {cafe.highlights.map((highlight) => (
                 <li
                   key={highlight.title}
-                  className="rounded-saucer border border-sage/25 bg-paper p-5"
+                  className="rounded-tile border border-secondary/25 bg-paper p-5"
                 >
-                  <SprigIcon className="h-5 w-5 text-sage" />
+                  <SparkIcon className="h-5 w-5 text-secondary" />
                   <h3 className="mt-3 font-serif text-[1.15rem] leading-snug">{highlight.title}</h3>
                   <p className="mt-2 text-[0.88rem] leading-relaxed text-ink-soft">
                     {highlight.body}
@@ -141,12 +141,12 @@ export default function CafePage({ params }: { params: { id: string } }) {
               className="plate scallop-top overflow-hidden p-0 lg:sticky lg:top-28"
             >
               <div className="p-7">
-                <h2 id="visit-heading" className="label text-sage-deep">
+                <h2 id="visit-heading" className="label text-secondary-deep">
                   Visit {cafe.shortName}
                 </h2>
                 <ul className="mt-6 space-y-5 text-[0.95rem]">
                   <li className="flex gap-3">
-                    <PinIcon className="mt-0.5 h-5 w-5 shrink-0 text-sage-deep" />
+                    <PinIcon className="mt-0.5 h-5 w-5 shrink-0 text-secondary-deep" />
                     <address className="not-italic leading-relaxed">
                       {addressLines(cafe).map((line) => (
                         <span key={line} className="block">
@@ -156,7 +156,7 @@ export default function CafePage({ params }: { params: { id: string } }) {
                     </address>
                   </li>
                   <li className="flex gap-3">
-                    <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-sage-deep" />
+                    <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-secondary-deep" />
                     <span className="grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-0.5">
                       {summariseHours(cafe.hours).map((group) => (
                         <span key={group.days} className="contents">
@@ -173,10 +173,10 @@ export default function CafePage({ params }: { params: { id: string } }) {
                     </span>
                   </li>
                   <li className="flex gap-3">
-                    <PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-sage-deep" />
+                    <PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-secondary-deep" />
                     <a
                       href={`tel:${cafe.phone.href}`}
-                      className="underline decoration-sage/60 underline-offset-4"
+                      className="underline decoration-secondary/60 underline-offset-4"
                     >
                       {cafe.phone.display}
                     </a>
@@ -198,7 +198,7 @@ export default function CafePage({ params }: { params: { id: string } }) {
                 src={mapEmbed(cafe)}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="block h-60 w-full border-t border-sage/25 grayscale-[0.25] sepia-[0.15]"
+                className="block h-60 w-full border-t border-secondary/25 grayscale-[0.25] sepia-[0.15]"
               />
             </aside>
           </Reveal>
@@ -207,13 +207,13 @@ export default function CafePage({ params }: { params: { id: string } }) {
 
       {/* ------------------------------------------------ gallery */}
       <section
-        className="section border-t border-sage/20 bg-parchment-deep/40"
+        className="section border-t border-secondary/20 bg-canvas-deep/40"
         aria-labelledby="gallery-heading"
       >
         <div className="shell">
           <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="label text-sage-deep">Photo gallery</p>
+              <p className="label text-secondary-deep">Photo gallery</p>
               <h2
                 id="gallery-heading"
                 className="mt-3 font-serif text-3xl leading-tight sm:text-[2.3rem]"
@@ -238,7 +238,7 @@ export default function CafePage({ params }: { params: { id: string } }) {
                 href={cafePath(other)}
                 className="plate scallop-top group grid items-center gap-6 p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift sm:grid-cols-[14rem_1fr_auto] sm:p-6"
               >
-                <span className="relative block aspect-[4/3] overflow-hidden rounded-saucer bg-parchment-deep">
+                <span className="relative block aspect-[4/3] overflow-hidden rounded-tile bg-canvas-deep">
                   <Image
                     src={other.image}
                     alt=""
@@ -248,13 +248,13 @@ export default function CafePage({ params }: { params: { id: string } }) {
                   />
                 </span>
                 <span>
-                  <span className="label block text-sage-deep">Our other cafe</span>
+                  <span className="label block text-secondary-deep">Our other cafe</span>
                   <span className="mt-2 block font-serif text-[1.8rem] leading-tight">
                     {other.name}
                   </span>
                   <span className="mt-2 block text-[0.95rem] text-ink-soft">{other.tagline}</span>
                 </span>
-                <span className="inline-flex items-center gap-2 text-[0.9rem] text-jade-deep">
+                <span className="inline-flex items-center gap-2 text-[0.9rem] text-primary-deep">
                   Visit {other.shortName}
                   <ChevronIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>

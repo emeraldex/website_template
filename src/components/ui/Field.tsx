@@ -3,10 +3,10 @@ import { forwardRef } from 'react';
 import { cx } from '@/lib/format';
 
 const control =
-  'w-full rounded-saucer border border-sage/35 bg-paper px-4 py-3 text-[0.95rem] text-ink ' +
+  'w-full rounded-tile border border-secondary/35 bg-paper px-4 py-3 text-[0.95rem] text-ink ' +
   'placeholder:text-ink-soft/50 transition-colors duration-200 ' +
-  'hover:border-sage focus:border-sage focus:outline-none ' +
-  'aria-[invalid=true]:border-jade-deep';
+  'hover:border-secondary focus:border-secondary focus:outline-none ' +
+  'aria-[invalid=true]:border-primary-deep';
 
 /** Label + hint + error wrapper. Ties everything together for screen readers. */
 export function Field({
@@ -30,7 +30,7 @@ export function Field({
     <div className={cx('flex flex-col gap-1.5', className)}>
       <label htmlFor={htmlFor} className="label text-ink">
         {label}
-        {required ? <span className="ml-1 text-jade-deep">*</span> : null}
+        {required ? <span className="ml-1 text-primary-deep">*</span> : null}
       </label>
       {children}
       {hint && !error ? (
@@ -39,7 +39,7 @@ export function Field({
         </p>
       ) : null}
       {error ? (
-        <p id={`${htmlFor}-error`} role="alert" className="text-[0.78rem] font-medium text-jade-deep">
+        <p id={`${htmlFor}-error`} role="alert" className="text-[0.78rem] font-medium text-primary-deep">
           {error}
         </p>
       ) : null}

@@ -20,13 +20,13 @@ export function EventCard({ event, compact = false }: { event: CafeEvent; compac
           sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 32vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
-        <span className="absolute left-4 top-4 rounded-full border border-sage/40 bg-parchment/90 px-3 py-1 text-[0.62rem] uppercase tracking-[0.16em] text-ink backdrop-blur">
+        <span className="absolute left-4 top-4 rounded-full border border-secondary/40 bg-canvas/90 px-3 py-1 text-[0.62rem] uppercase tracking-[0.16em] text-ink backdrop-blur">
           {event.kind}
         </span>
-        <span className="absolute right-4 top-4 grid h-16 w-16 place-items-center rounded-full border border-sage/40 bg-paper/95 text-center leading-none shadow-china backdrop-blur">
+        <span className="absolute right-4 top-4 grid h-16 w-16 place-items-center rounded-full border border-secondary/40 bg-paper/95 text-center leading-none shadow-soft backdrop-blur">
           <span>
             <span className="block font-serif text-xl text-ink">{date.getDate()}</span>
-            <span className="mt-0.5 block text-[0.58rem] uppercase tracking-[0.14em] text-sage-deep">
+            <span className="mt-0.5 block text-[0.58rem] uppercase tracking-[0.14em] text-secondary-deep">
               {date.toLocaleString('en-MY', { month: 'short' })}
             </span>
           </span>
@@ -37,14 +37,14 @@ export function EventCard({ event, compact = false }: { event: CafeEvent; compac
         <h3 className="font-serif text-[1.35rem] leading-snug">
           <Link
             href={`/events/${event.slug}`}
-            className="transition-colors after:absolute after:inset-0 after:content-[''] hover:text-jade-deep"
+            className="transition-colors after:absolute after:inset-0 after:content-[''] hover:text-primary-deep"
           >
             {event.title}
           </Link>
         </h3>
 
         <p className="mt-2 flex items-center gap-2 text-[0.8rem] text-ink-soft">
-          <ClockIcon className="h-4 w-4 text-sage-deep" />
+          <ClockIcon className="h-4 w-4 text-secondary-deep" />
           {formatDate(event.date)} · {formatTime(event.startTime)}–{formatTime(event.endTime)}
         </p>
 
@@ -52,9 +52,9 @@ export function EventCard({ event, compact = false }: { event: CafeEvent; compac
           {event.summary}
         </p>
 
-        <div className="mt-6 flex items-center justify-between gap-4 border-t border-sage/20 pt-5">
+        <div className="mt-6 flex items-center justify-between gap-4 border-t border-secondary/20 pt-5">
           <div>
-            <span className="font-serif text-[1.15rem] text-jade-deep">
+            <span className="font-serif text-[1.15rem] text-primary-deep">
               {formatPrice(event.pricePerPerson)}
             </span>
             <span className="ml-1 text-[0.75rem] text-ink-soft">per guest</span>
@@ -62,14 +62,14 @@ export function EventCard({ event, compact = false }: { event: CafeEvent; compac
           <span
             className={cx(
               'text-[0.72rem] uppercase tracking-wide',
-              almostGone ? 'text-jade-deep' : 'text-sage-deep',
+              almostGone ? 'text-primary-deep' : 'text-secondary-deep',
             )}
           >
             {almostGone ? `Only ${event.spotsLeft} seats left` : `${event.spotsLeft} seats left`}
           </span>
         </div>
 
-        <span className="mt-5 inline-flex items-center gap-2 text-[0.85rem] text-ink transition-colors group-hover:text-jade-deep">
+        <span className="mt-5 inline-flex items-center gap-2 text-[0.85rem] text-ink transition-colors group-hover:text-primary-deep">
           Reserve a spot
           <ChevronIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </span>

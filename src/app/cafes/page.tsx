@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/cafes' },
   openGraph: {
     title: `Our cafes · ${site.name}`,
-    description: 'Pick the one that suits your afternoon.',
+    description: 'A bakery for mornings, a kitchen for lunch. Pick the one that suits your day.',
     url: `${site.url}/cafes`,
   },
 };
@@ -24,8 +24,8 @@ export default function CafesPage() {
       <PageHeader
         label="Two cafes, one family"
         title="Our Cafes"
-        intro="Same teapots, same welcome. Pick the one that suits your afternoon."
-        motif="teapot"
+        intro="A bakery for mornings, a kitchen for lunch. Same welcome at both."
+        motif="cup"
       />
 
       <div className="shell py-14 sm:py-20">
@@ -36,9 +36,9 @@ export default function CafesPage() {
                 {/* The whole pane is one link to the cafe's own page. */}
                 <Link
                   href={cafePath(cafe)}
-                  className="plate scallop-top group flex h-full flex-col p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift focus-visible:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-jade sm:p-6"
+                  className="plate scallop-top group flex h-full flex-col p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift focus-visible:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:p-6"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-saucer bg-parchment-deep">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-tile bg-canvas-deep">
                     <Image
                       src={cafe.image}
                       alt={cafe.imageAlt}
@@ -49,15 +49,15 @@ export default function CafesPage() {
                     />
                   </div>
                   <div className="mt-6 flex flex-1 flex-col px-1 pb-2">
-                    <h2 className="font-serif text-[1.9rem] leading-tight transition-colors group-hover:text-jade-deep">
+                    <h2 className="font-serif text-[1.9rem] leading-tight transition-colors group-hover:text-primary-deep">
                       {cafe.name}
                     </h2>
                     <p className="mt-3 text-[0.98rem] leading-[1.8] text-ink-soft">
                       {cafe.description}
                     </p>
 
-                    <div className="mt-6 flex gap-3 border-t border-sage/20 pt-5">
-                      <PinIcon className="mt-0.5 h-5 w-5 shrink-0 text-sage-deep" />
+                    <div className="mt-6 flex gap-3 border-t border-secondary/20 pt-5">
+                      <PinIcon className="mt-0.5 h-5 w-5 shrink-0 text-secondary-deep" />
                       <address className="text-[0.93rem] not-italic leading-relaxed text-ink">
                         {addressLines(cafe).map((line) => (
                           <span key={line} className="block">
@@ -67,7 +67,7 @@ export default function CafesPage() {
                       </address>
                     </div>
 
-                    <span className="mt-auto inline-flex items-center gap-2 self-start pt-6 text-[0.95rem] font-semibold text-jade-deep">
+                    <span className="mt-auto inline-flex items-center gap-2 self-start pt-6 text-[0.95rem] font-semibold text-primary-deep">
                       Visit {cafe.shortName}
                       <ChevronIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </span>

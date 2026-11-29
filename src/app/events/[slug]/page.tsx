@@ -60,25 +60,25 @@ export default function EventDetailPage({ params }: Params) {
       <article>
         <div className="shell pt-28 sm:pt-32">
           <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-[0.78rem] text-ink-soft">
-            <Link href="/events" className="transition-colors hover:text-jade-deep">
+            <Link href="/events" className="transition-colors hover:text-primary-deep">
               Events
             </Link>
-            <ChevronIcon className="h-3 w-3 text-sage-deep" />
+            <ChevronIcon className="h-3 w-3 text-secondary-deep" />
             <span className="text-ink">{event.title}</span>
           </nav>
         </div>
 
         <header className="shell grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
           <Reveal>
-            <p className="label text-sage-deep">{event.kind}</p>
+            <p className="label text-secondary-deep">{event.kind}</p>
             <h1 className="mt-4 text-[2.4rem] leading-[1.08] sm:text-5xl">{event.title}</h1>
             <p className="mt-6 text-[1.05rem] leading-[1.8] text-ink-soft">{event.summary}</p>
 
             <dl className="mt-8 grid gap-5 sm:grid-cols-2">
               <div className="flex gap-3">
-                <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-sage-deep" />
+                <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-secondary-deep" />
                 <div>
-                  <dt className="label text-sage-deep">When</dt>
+                  <dt className="label text-secondary-deep">When</dt>
                   <dd className="mt-1 text-[0.95rem] text-ink">
                     {formatLongDate(event.date)}
                     <br />
@@ -87,9 +87,9 @@ export default function EventDetailPage({ params }: Params) {
                 </div>
               </div>
               <div className="flex gap-3">
-                <PinIcon className="mt-0.5 h-5 w-5 shrink-0 text-sage-deep" />
+                <PinIcon className="mt-0.5 h-5 w-5 shrink-0 text-secondary-deep" />
                 <div>
-                  <dt className="label text-sage-deep">Where</dt>
+                  <dt className="label text-secondary-deep">Where</dt>
                   <dd className="mt-1 text-[0.95rem] text-ink">
                     {site.name}
                     <br />
@@ -100,7 +100,7 @@ export default function EventDetailPage({ params }: Params) {
             </dl>
 
             {past ? (
-              <div className="mt-9 rounded-saucer border border-sage/30 bg-parchment-deep/60 p-5">
+              <div className="mt-9 rounded-tile border border-secondary/30 bg-canvas-deep/60 p-5">
                 <p className="font-serif text-[1.15rem] text-ink">This one has already happened.</p>
                 <p className="mt-1 text-[0.9rem] text-ink-soft">
                   Thank you to everyone who came. See what is coming up next.
@@ -115,7 +115,7 @@ export default function EventDetailPage({ params }: Params) {
                   Reserve a Spot
                 </ButtonLink>
                 <span className="text-[0.85rem] text-ink-soft">
-                  <span className="font-serif text-[1.15rem] text-jade-deep">
+                  <span className="font-serif text-[1.15rem] text-primary-deep">
                     {formatPrice(event.pricePerPerson)}
                   </span>{' '}
                   per guest · {event.spotsLeft} of {event.capacity} seats left
@@ -125,7 +125,7 @@ export default function EventDetailPage({ params }: Params) {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-plate border border-sage/30 shadow-lift">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-secondary/30 shadow-lift">
               <Image
                 src={event.image}
                 alt={`${event.title} at ${site.name}`}
@@ -144,7 +144,7 @@ export default function EventDetailPage({ params }: Params) {
               <p key={paragraph}>{paragraph}</p>
             ))}
 
-            <SectionDivider motif="sprig" className="my-10" />
+            <SectionDivider motif="spark" className="my-10" />
 
             <p className="italic">
               Running late or need to change the booking? Ring{' '}
@@ -152,7 +152,7 @@ export default function EventDetailPage({ params }: Params) {
                 <span key={cafe.id}>
                   {index > 0 ? ' or ' : null}
                   {cafe.name} on{' '}
-                  <a href={`tel:${cafe.phone.href}`} className="not-italic underline decoration-sage underline-offset-4">
+                  <a href={`tel:${cafe.phone.href}`} className="not-italic underline decoration-secondary underline-offset-4">
                     {cafe.phone.display}
                   </a>
                 </span>
@@ -167,16 +167,16 @@ export default function EventDetailPage({ params }: Params) {
               <ul className="mt-5 space-y-3">
                 {event.includes.map((line) => (
                   <li key={line} className="flex gap-3 text-[0.92rem] text-ink-soft">
-                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-sage-deep" />
+                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-secondary-deep" />
                     {line}
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-7 border-t border-sage/25 pt-6">
+              <div className="mt-7 border-t border-secondary/25 pt-6">
                 <div className="flex items-baseline justify-between">
-                  <span className="label text-sage-deep">Per guest</span>
-                  <span className="font-serif text-2xl text-jade-deep">
+                  <span className="label text-secondary-deep">Per guest</span>
+                  <span className="font-serif text-2xl text-primary-deep">
                     {formatPrice(event.pricePerPerson)}
                   </span>
                 </div>
@@ -186,9 +186,9 @@ export default function EventDetailPage({ params }: Params) {
                   </p>
                 ) : (
                   <>
-                    <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-parchment-deep">
+                    <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-canvas-deep">
                       <div
-                        className="h-full rounded-full bg-jade"
+                        className="h-full rounded-full bg-primary"
                         style={{
                           width: `${Math.round(((event.capacity - event.spotsLeft) / event.capacity) * 100)}%`,
                         }}
@@ -210,10 +210,10 @@ export default function EventDetailPage({ params }: Params) {
       </article>
 
       {others.length > 0 ? (
-        <section className="section border-t border-sage/20 bg-parchment-deep/50">
+        <section className="section border-t border-secondary/20 bg-canvas-deep/50">
           <div className="shell">
             <h2 className="text-center font-serif text-3xl">While you are looking</h2>
-            <SectionDivider motif="teapot" className="mx-auto mt-5 max-w-xs" />
+            <SectionDivider motif="cup" className="mx-auto mt-5 max-w-xs" />
             <div className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
               {others.map((item) => (
                 <EventCard key={item.slug} event={item} compact />

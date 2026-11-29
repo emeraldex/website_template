@@ -9,22 +9,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        parchment: {
-          DEFAULT: 'rgb(var(--parchment) / <alpha-value>)',
-          deep: 'rgb(var(--parchment-deep) / <alpha-value>)',
+        canvas: {
+          DEFAULT: 'rgb(var(--canvas) / <alpha-value>)',
+          deep: 'rgb(var(--canvas-deep) / <alpha-value>)',
         },
         /** Card faces, and light ink on dark surfaces. */
         paper: 'rgb(var(--paper) / <alpha-value>)',
-        jade: {
-          DEFAULT: 'rgb(var(--jade) / <alpha-value>)',
-          bright: 'rgb(var(--jade-bright) / <alpha-value>)',
-          soft: 'rgb(var(--jade-soft) / <alpha-value>)',
-          deep: 'rgb(var(--jade-deep) / <alpha-value>)',
+        primary: {
+          DEFAULT: 'rgb(var(--primary) / <alpha-value>)',
+          bright: 'rgb(var(--primary-bright) / <alpha-value>)',
+          soft: 'rgb(var(--primary-soft) / <alpha-value>)',
+          deep: 'rgb(var(--primary-deep) / <alpha-value>)',
         },
-        sage: {
-          DEFAULT: 'rgb(var(--sage) / <alpha-value>)',
-          soft: 'rgb(var(--sage-soft) / <alpha-value>)',
-          deep: 'rgb(var(--sage-deep) / <alpha-value>)',
+        secondary: {
+          DEFAULT: 'rgb(var(--secondary) / <alpha-value>)',
+          soft: 'rgb(var(--secondary-soft) / <alpha-value>)',
+          deep: 'rgb(var(--secondary-deep) / <alpha-value>)',
         },
         ink: {
           DEFAULT: 'rgb(var(--ink) / <alpha-value>)',
@@ -40,12 +40,12 @@ const config: Config = {
         wide: '0.08em',
       },
       borderRadius: {
-        plate: '2rem',
-        saucer: '1.25rem',
+        card: '2rem',
+        tile: '1.25rem',
       },
       boxShadow: {
-        china: '0 18px 40px -24px rgb(35 43 33 / 0.32)',
-        lift: '0 26px 60px -30px rgb(35 43 33 / 0.42)',
+        soft: '0 18px 40px -24px rgb(34 38 43 / 0.32)',
+        lift: '0 26px 60px -30px rgb(34 38 43 / 0.42)',
       },
       backgroundImage: {
         'linen': 'radial-gradient(circle at 1px 1px, rgb(var(--ink) / 0.06) 1px, transparent 0)',

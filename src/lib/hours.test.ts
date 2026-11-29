@@ -4,18 +4,18 @@ import { getCafe } from '@/data/cafes';
 
 describe('summariseHours', () => {
   it("collapses each cafe's week into runs of identical hours", () => {
-    expect(summariseHours(getCafe('kitchen')!.hours)).toEqual([
+    expect(summariseHours(getCafe('bakery')!.hours)).toEqual([
       { days: 'Mon', hours: 'Closed' },
       { days: 'Tue–Sun', hours: '8am – 7pm' },
     ]);
-    expect(summariseHours(getCafe('tearoom')!.hours)).toEqual([
+    expect(summariseHours(getCafe('kitchen')!.hours)).toEqual([
       { days: 'Mon', hours: 'Closed' },
       { days: 'Tue–Sun', hours: '11am – 7pm' },
     ]);
   });
 
   it('describes a week on one line', () => {
-    expect(describeHours(getCafe('kitchen')!.hours)).toBe('Tue–Sun 8am – 7pm · Mon closed');
+    expect(describeHours(getCafe('bakery')!.hours)).toBe('Tue–Sun 8am – 7pm · Mon closed');
   });
 
   it('merges a whole week of identical hours into one line', () => {

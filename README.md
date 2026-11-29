@@ -1,11 +1,11 @@
 # Cafe website template
 
-A starter for cafe and tea-room websites — menu, cafe pages, event bookings,
+A starter for cafe, coffee shop and bakery websites — menu, cafe pages, event bookings,
 events and a loyalty programme. Built with Next.js 14 (App Router), TypeScript,
 Tailwind and Framer Motion. Vercel-ready.
 
 It ships filled with demo content for a fictional two-cafe business,
-**Willow Lane** (Willow Lane Kitchen and Willow Lane Tea Room), so every page
+**Corner House** (Corner House Bakery and Corner House Kitchen), so every page
 looks finished from the first `npm run dev`. All of it is meant to be replaced:
 see the [rebranding checklist](#rebranding-checklist).
 
@@ -31,7 +31,7 @@ components. Work through it in this order:
 1. **[`src/data/site.ts`](src/data/site.ts):** name, tagline, description,
    live URL, year established, currency, locale, time zone, contact email,
    WhatsApp number, social links and price range. The `brand` block sets the
-   words the pages use: the kind of place ("tea room"), the hero line, the
+   words the pages use: the kind of place ("cafe"), the hero line, the
    loyalty programme's name and the search keywords.
 2. **[`src/data/cafes.ts`](src/data/cafes.ts):** one entry per location:
    name, address, phone, opening hours, page copy and gallery. Rename the ids
@@ -60,9 +60,9 @@ empty menu sections, bad phone formats and similar slips.
 | --- | --- |
 | `/` | Hero, story teaser, featured items, Instagram grid, events, loyalty, location |
 | `/cafes` | All the cafes; each pane links to the cafe's page |
-| `/cafes/kitchen`, `/cafes/tearoom` | One page per cafe: hero, story, highlights, address, hours and map, photo gallery with full-size viewer, link to the other cafe |
+| `/cafes/bakery`, `/cafes/kitchen` | One page per cafe: hero, story, highlights, address, hours and map, photo gallery with full-size viewer, link to the other cafe |
 | `/menu` | Categories and items — search, category tabs, tag filters, grid/list toggle, detail modal |
-| `/reservations` | Event booking request: date, number of pax, 1–4 consecutive one-hour time slots, guest details, occasion and cafe (`?cafe=tearoom` preselects one) |
+| `/reservations` | Event booking request: date, number of pax, 1–4 consecutive one-hour time slots, guest details, occasion and cafe (`?cafe=kitchen` preselects one) |
 | `/reservations/confirmation` | Booking reference and summary; sends the request on WhatsApp once a number is set, otherwise asks the guest to call |
 | `/events` | Upcoming list + month calendar, tap a day for what's on; then a private-events section per cafe (price per pax, group size, duration, what's included, extras, photo gallery) from [`src/data/event-packages.ts`](src/data/event-packages.ts) |
 | `/events/[slug]` | Event detail, inclusions, seats remaining, booking CTA |
@@ -76,35 +76,36 @@ Tokens live in one place: [`src/app/globals.css`](src/app/globals.css) declares 
 palette as CSS variables, and [`tailwind.config.ts`](tailwind.config.ts) maps them
 onto Tailwind colours. Change a hex there and the whole site follows.
 
-The demo palette: parchment paper, a jade accent, sage botanicals, dark green ink.
+The demo palette: a warm cream canvas, terracotta as the brand colour, slate blue
+for borders and quieter accents, and charcoal ink.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `parchment` | `#EAE3D3` | page base (`parchment-deep` `#DCD3BF` for section washes) |
-| `paper` | `#FBF7EE` | card faces, and light text on dark surfaces |
-| `jade` | `#1B7057` | primary accent — buttons, prices, active states |
-| `jade-bright` | `#2E9C7C` | the logo green itself; decorative fills only |
-| `sage` | `#7D9A63` | botanicals, hairlines, borders (`sage-deep` `#48602F` for text) |
-| `ink` | `#232B21` | body text, footer (`ink-soft` `#4E5947` for muted copy) |
+| `canvas` | `#F5F0E8` | page base (`canvas-deep` `#EAE2D5` for section washes) |
+| `paper` | `#FFFCF7` | card faces, and light text on dark surfaces |
+| `primary` | `#A3462A` | brand colour — buttons, prices, active states (`primary-soft` `#F6DDD0` for tints, `primary-deep` `#8A3920` for emphasis) |
+| `primary-bright` | `#D16A43` | the brighter terracotta; decorative fills only |
+| `secondary` | `#8496A3` | hairlines, borders, quieter accents (`secondary-deep` `#405566` for text, `secondary-soft` `#DDE4E9` for tints) |
+| `ink` | `#22262B` | body text, footer (`ink-soft` `#545B64` for muted copy) |
 
 Three splits, each because one token cannot cover both jobs:
 
-- **`parchment` / `paper`** — the page base can be re-tinted without dragging the
+- **`canvas` / `paper`** — the page base can be re-tinted without dragging the
   footer's light text along with it.
-- **`jade` / `jade-bright`** — the logo green carries paper text at only 3.2:1,
-  fine for a badge or icon but not for button text. `jade` is the darkened tone
-  that reaches 5.6:1 on buttons and still works as text on parchment (4.7:1).
-- **`sage` / `sage-deep`** — plain `sage` suits hairlines and text on the dark
-  ink surfaces (4.6:1); on parchment, text needs the deep tone (5.5:1).
+- **`primary` / `primary-bright`** — the bright terracotta carries paper text at
+  only 3.1:1, fine for a badge or icon but not for button text. `primary` is the
+  darker tone that reaches 5.9:1 on buttons and still works as text on canvas (5.3:1).
+- **`secondary` / `secondary-deep`** — plain `secondary` suits hairlines and text
+  on the dark ink surfaces (5.0:1); on canvas, text needs the deep tone (6.8:1).
 
 Playfair Display for headings, Lato for body, both via `next/font`. Shared pieces:
 `Button`/`ButtonLink`, `SectionDivider`, `PageHeader`, `Reveal`, `Field`, `Tag`,
-`MenuCard`, `EventCard`. Recurring motifs — `.plate` china cards, `.scallop-top`
-lace edges, teapot line-art dividers — are components or utility classes, not
-one-offs.
+`MenuCard`, `EventCard`. Recurring motifs — `.plate` cards, `.scallop-top`
+scalloped edges, line-art icon dividers (cup, mug, croissant, cake, sparkle) —
+are components or utility classes, not one-offs.
 
-Primary buttons are paper-on-jade. Jade is a dark accent, so the older
-dark-text-on-light-accent pattern would fail here (2.4:1).
+Primary buttons are paper-on-terracotta. `primary` is a deep tone, so dark text
+on it would fail contrast; keep light text on brand-coloured fills.
 
 ## Content and data
 
@@ -155,8 +156,9 @@ events list empties itself; replace them with real dates.
 ## Placeholder artwork
 
 `public/images/*.svg` is generated by
-[`scripts/generate-placeholders.mjs`](scripts/generate-placeholders.mjs) — hand-composed
-overhead flat-lays and shelf interiors in the brand palette, deterministic so
+[`scripts/generate-placeholders.mjs`](scripts/generate-placeholders.mjs) — flat,
+geometric overhead food and drink scenes and simple cafe interiors in the brand
+palette, deterministic so
 re-running produces identical files. To use a real photo, add the `.jpg`/`.webp`
 at the same aspect ratio and point the matching path in `src/data/` (or the
 component) at it. Once the SVGs are gone you can remove `dangerouslyAllowSVG`
@@ -200,21 +202,22 @@ menu is for browsing. Old `/order` links redirect to `/menu` (see
 - **Loyalty** — membership and points live in the guest's browser only; there is
   no account behind them. The pages say so, and the whole section can be
   switched off (see above).
-- **Which cafe serves what** — every demo menu item is labelled "Both
-  cafes". Mark an item served at one cafe with `availableAt: ['kitchen']` or
-  `availableAt: ['tearoom']` in [`src/data/menu.ts`](src/data/menu.ts); the card label, detail view and
-  the menu's cafe picker all follow.
+- **Which cafe serves what** — items served at both cafes leave `availableAt`
+  out and are labelled "Both cafes". Mark an item served at one cafe with
+  `availableAt: ['bakery']` or `availableAt: ['kitchen']` in
+  [`src/data/menu.ts`](src/data/menu.ts) (the demo does this for pastries and
+  mains); the card label, detail view and the menu's cafe picker all follow.
 
 ## Accessibility and SEO
 
 Keyboard-navigable forms with labels, hints and `role="alert"` errors; a visible
-sage focus ring; skip link; `prefers-reduced-motion` honoured globally and in
+slate-blue focus ring; skip link; `prefers-reduced-motion` honoured globally and in
 Framer Motion.
 
 **Contrast.** Every foreground/background pair in the palette clears WCAG AA.
-Body text is 11.4:1 on parchment and 13.7:1 on cards; the tightest pairs are
-`jade` as text on parchment (4.7:1) and `sage` on the ink footer (4.6:1). There
-is little headroom above 4.5, so re-check the numbers if you retune a token.
+Body text is 13.4:1 on canvas and 14.9:1 on cards; the tightest pairs are
+`primary` as text on the `canvas-deep` section wash (4.7:1) and `secondary` on
+the ink footer (5.0:1). Re-check the numbers if you retune a token.
 
 Per-page metadata and Open Graph tags, a generated OG share card
 ([`src/app/opengraph-image.tsx`](src/app/opengraph-image.tsx)), `sitemap.xml`,

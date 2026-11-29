@@ -15,13 +15,13 @@ export function EventsPreview() {
       <div className="shell">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-xl">
-            <p className="label text-sage-deep">What&apos;s on</p>
+            <p className="label text-secondary-deep">What&apos;s on</p>
             <h2 className="mt-4 text-4xl leading-tight sm:text-[2.6rem]">
               Coming up at the {site.brand.kind}
             </h2>
             <p className="mt-5 text-ink-soft">
-              Small gatherings, seasonal menus and the occasional afternoon of flour-dusted
-              chaos. Seats are limited by the size of our little room.
+              Workshops, seasonal menus, live music and the occasional late-night supper club.
+              Places are limited, so book early.
             </p>
           </div>
           <ButtonLink href="/events" variant="outline">

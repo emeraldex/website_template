@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { SectionDivider } from '@/components/ui/SectionDivider';
-import { CheckIcon, SprigIcon, TeacupIcon } from '@/components/icons';
+import { CheckIcon, SparkIcon, MugIcon } from '@/components/icons';
 import { nextTier, rewards, tierForPoints } from '@/data/loyalty';
 import {
   clearMember,
@@ -17,17 +17,17 @@ import { cx, formatDate } from '@/lib/format';
 import { site } from '@/data/site';
 
 const accent: Record<string, { text: string; stroke: string; soft: string }> = {
-  sage: { text: 'text-sage-deep', stroke: 'rgb(var(--sage))', soft: 'bg-sage-soft' },
-  jade: { text: 'text-jade-deep', stroke: 'rgb(var(--jade))', soft: 'bg-jade-soft' },
+  secondary: { text: 'text-secondary-deep', stroke: 'rgb(var(--secondary))', soft: 'bg-secondary-soft' },
+  primary: { text: 'text-primary-deep', stroke: 'rgb(var(--primary))', soft: 'bg-primary-soft' },
   ink: { text: 'text-paper', stroke: 'rgb(var(--ink))', soft: 'bg-ink' },
 };
 
 /** Demo visits, so "log a visit" has something plausible to add. */
 const sampleVisits: Array<Omit<Activity, 'date'>> = [
-  { label: 'Afternoon tea for two', points: 168 },
-  { label: 'Pot of house blend & a scone', points: 70 },
-  { label: 'Brunch, window table', points: 96 },
-  { label: 'Cake trolley, twice round', points: 72 },
+  { label: 'Breakfast for two', points: 108 },
+  { label: 'Flat white & a croissant', points: 40 },
+  { label: 'Lunch with friends', points: 96 },
+  { label: 'Coffee and cake', points: 48 },
 ];
 
 export function MemberDashboard() {
@@ -46,8 +46,8 @@ export function MemberDashboard() {
   if (!member) {
     return (
       <div className="plate p-12 text-center">
-        <TeacupIcon className="mx-auto h-12 w-12 text-sage-deep" />
-        <h1 className="mt-6 font-serif text-3xl">No cup with your name on it yet.</h1>
+        <MugIcon className="mx-auto h-12 w-12 text-secondary-deep" />
+        <h1 className="mt-6 font-serif text-3xl">You are not a member yet.</h1>
         <p className="mx-auto mt-4 max-w-md text-ink-soft">
           The {site.brand.loyaltyName} is in preview, so memberships are saved on this device only. Join and your dashboard
           appears here — points, tier and all.
@@ -97,7 +97,7 @@ export function MemberDashboard() {
         <div className="plate scallop-top p-8 sm:p-10">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="label text-sage-deep">{site.brand.loyaltyName} member</p>
+              <p className="label text-secondary-deep">{site.brand.loyaltyName} member</p>
               <h1 className="mt-3 font-serif text-4xl leading-tight">
                 Hello again, {member.name.split(' ')[0]}.
               </h1>
@@ -113,7 +113,7 @@ export function MemberDashboard() {
           <div className="mt-9 flex flex-col items-center gap-8 sm:flex-row sm:gap-10">
             <div className="relative h-36 w-36 shrink-0">
               <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
-                <circle cx="60" cy="60" r="54" fill="none" stroke="rgb(var(--parchment-deep))" strokeWidth="10" />
+                <circle cx="60" cy="60" r="54" fill="none" stroke="rgb(var(--canvas-deep))" strokeWidth="10" />
                 <motion.circle
                   cx="60"
                   cy="60"
@@ -132,7 +132,7 @@ export function MemberDashboard() {
                 <span className="font-serif text-3xl text-ink">
                   {member.points.toLocaleString()}
                 </span>
-                <span className="mt-1 text-[0.6rem] uppercase tracking-label text-sage-deep">points</span>
+                <span className="mt-1 text-[0.6rem] uppercase tracking-label text-secondary-deep">points</span>
               </div>
             </div>
 
@@ -151,10 +151,10 @@ export function MemberDashboard() {
               ) : (
                 <>
                   <p className="font-serif text-[1.3rem] leading-snug">
-                    Top of the shelf — you are Bouquet.
+                    Top tier — you are {tier.name}.
                   </p>
                   <p className="mt-2 text-[0.92rem] leading-relaxed text-ink-soft">
-                    Your teapot is the blue one with the chipped spout. We keep it aside.
+                    Thank you for being one of our regulars. Enjoy every perk on the list.
                   </p>
                 </>
               )}
@@ -177,14 +177,14 @@ export function MemberDashboard() {
           <ul className="mt-6 space-y-3.5">
             {tier.perks.map((perk) => (
               <li key={perk} className="flex gap-3 text-[0.92rem] leading-relaxed text-ink-soft">
-                <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-sage-deep" />
+                <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-secondary-deep" />
                 {perk}
               </li>
             ))}
           </ul>
 
-          <div className="mt-8 rounded-saucer border border-sage/25 bg-parchment-deep/60 p-6">
-            <p className="label text-sage-deep">Birthday month</p>
+          <div className="mt-8 rounded-tile border border-secondary/25 bg-canvas-deep/60 p-6">
+            <p className="label text-secondary-deep">Birthday month</p>
             <p className="mt-2 font-serif text-xl">{member.birthdayMonth}</p>
             <p className="mt-1 text-[0.85rem] text-ink-soft">
               We will have something warm waiting.
@@ -194,7 +194,7 @@ export function MemberDashboard() {
       </div>
 
       {/* ------------------------------------------------ rewards */}
-      <SectionDivider motif="teapot" label="Ready to redeem" className="mt-16" />
+      <SectionDivider motif="cup" label="Ready to redeem" className="mt-16" />
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {rewards.map((reward) => {
@@ -203,10 +203,10 @@ export function MemberDashboard() {
             <div
               key={reward.points}
               className={cx(
-                'rounded-plate border p-6 transition-colors',
+                'rounded-card border p-6 transition-colors',
                 available
-                  ? 'border-sage/45 bg-sage-soft/30'
-                  : 'border-sage/20 bg-paper/60',
+                  ? 'border-secondary/45 bg-secondary-soft/30'
+                  : 'border-secondary/20 bg-paper/60',
               )}
             >
               <div className="flex items-baseline justify-between gap-3">
@@ -216,7 +216,7 @@ export function MemberDashboard() {
                 <span
                   className={cx(
                     'text-[0.62rem] uppercase tracking-[0.14em]',
-                    available ? 'text-sage-deep' : 'text-ink-soft/60',
+                    available ? 'text-secondary-deep' : 'text-ink-soft/60',
                   )}
                 >
                   {available ? 'Ready' : `${(reward.points - member.points).toLocaleString()} to go`}
@@ -237,19 +237,19 @@ export function MemberDashboard() {
       </p>
 
       {/* ------------------------------------------------ activity */}
-      <SectionDivider motif="teacup" label="Your last few visits" className="mt-16" />
+      <SectionDivider motif="mug" label="Your last few visits" className="mt-16" />
 
-      <ul className="mt-10 divide-y divide-sage/20 overflow-hidden rounded-plate border border-sage/25 bg-paper">
+      <ul className="mt-10 divide-y divide-secondary/20 overflow-hidden rounded-card border border-secondary/25 bg-paper">
         {member.activity.slice(0, 8).map((entry, index) => (
           <li key={`${entry.date}-${index}`} className="flex items-center gap-5 px-6 py-5">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-sage/30 bg-parchment text-sage-deep">
-              <SprigIcon className="h-5 w-5" />
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-secondary/30 bg-canvas text-secondary-deep">
+              <SparkIcon className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[0.95rem] text-ink">{entry.label}</p>
               <p className="text-[0.78rem] text-ink-soft">{formatDate(entry.date.slice(0, 10))}</p>
             </div>
-            <span className="font-serif text-[1.05rem] text-jade-deep">+{entry.points}</span>
+            <span className="font-serif text-[1.05rem] text-primary-deep">+{entry.points}</span>
           </li>
         ))}
       </ul>

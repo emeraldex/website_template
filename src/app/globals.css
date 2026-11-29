@@ -2,33 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Drawn from the printed menu: parchment paper, the jade logo badge, sage
-   botanicals and dark green ink. Every pair below clears WCAG AA — the contrast
-   table in the README records the numbers. */
+/* A warm, modern neutral palette: cream canvas, terracotta as the brand
+   colour, slate blue for borders and quieter accents, and charcoal ink. Every
+   pair below clears WCAG AA — the contrast table in the README records the
+   numbers. */
 :root {
-  --parchment: 234 227 211; /* #EAE3D3 — menu paper */
-  --parchment-deep: 220 211 191; /* #DCD3BF — section wash */
+  --canvas: 245 240 232; /* #F5F0E8 — page base */
+  --canvas-deep: 234 226 213; /* #EAE2D5 — section wash */
   /* Card faces, and light text on the dark ink surfaces. Kept separate from the
-     page base so re-tinting the paper never drags the footer with it. */
-  --paper: 251 247 238; /* #FBF7EE */
+     page base so re-tinting the canvas never drags the footer with it. */
+  --paper: 255 252 247; /* #FFFCF7 */
 
-  /* Jade — the logo badge. `jade` is the workable brand tone: it carries paper
-     text as a button (5.6:1) and reads as text on parchment (4.7:1).
-     `jade-bright` is the literal logo green, kept for decorative fills where it
-     only has to clear the 3:1 graphical threshold. */
-  --jade: 27 112 87; /* #1B7057 */
-  --jade-bright: 46 156 124; /* #2E9C7C */
-  --jade-soft: 207 232 222; /* #CFE8DE */
-  --jade-deep: 21 101 78; /* #15654E */
+  /* Primary — terracotta, the brand colour. `primary` carries paper text as a
+     button (5.9:1) and reads as text on canvas (5.3:1). `primary-bright` is
+     for decorative fills that only have to clear the 3:1 graphical threshold. */
+  --primary: 163 70 42; /* #A3462A */
+  --primary-bright: 209 106 67; /* #D16A43 */
+  --primary-soft: 246 221 208; /* #F6DDD0 */
+  --primary-deep: 138 57 32; /* #8A3920 */
 
-  /* Sage — the botanical print, and every hairline and border on the site.
-     `sage` on ink is 4.6:1; `sage-deep` on parchment is 5.5:1. */
-  --sage: 125 154 99; /* #7D9A63 */
-  --sage-soft: 220 229 205; /* #DCE5CD */
-  --sage-deep: 72 96 47; /* #48602F */
+  /* Secondary — slate blue, for every hairline and border on the site and the
+     quieter accents. `secondary` on ink is 5.0:1; `secondary-deep` on canvas is 6.8:1. */
+  --secondary: 132 150 163; /* #8496A3 */
+  --secondary-soft: 221 228 233; /* #DDE4E9 */
+  --secondary-deep: 64 85 102; /* #405566 */
 
-  --ink: 35 43 33; /* #232B21 — menu body text, footer */
-  --ink-soft: 78 89 71; /* #4E5947 — muted copy */
+  --ink: 34 38 43; /* #22262B — body text, footer */
+  --ink-soft: 84 91 100; /* #545B64 — muted copy */
 }
 
 @layer base {
@@ -37,7 +37,7 @@
   }
 
   body {
-    @apply bg-parchment text-ink font-sans antialiased;
+    @apply bg-canvas text-ink font-sans antialiased;
     background-image: radial-gradient(circle at 1px 1px, rgb(var(--ink) / 0.045) 1px, transparent 0);
     background-size: 24px 24px;
   }
@@ -56,13 +56,13 @@
 
   /* A visible, on-brand focus ring for keyboard users everywhere. */
   :focus-visible {
-    @apply outline-none ring-2 ring-offset-2 ring-offset-parchment;
-    box-shadow: 0 0 0 3px rgb(var(--sage));
+    @apply outline-none ring-2 ring-offset-2 ring-offset-canvas;
+    box-shadow: 0 0 0 3px rgb(var(--secondary));
     border-radius: 0.35rem;
   }
 
   ::selection {
-    background: rgb(var(--jade-soft));
+    background: rgb(var(--primary-soft));
     color: rgb(var(--ink));
   }
 }
@@ -75,7 +75,7 @@
 
   /* A "china plate" card — soft, round, gently lifted. */
   .plate {
-    @apply rounded-plate border border-sage/25 bg-paper shadow-china;
+    @apply rounded-card border border-secondary/25 bg-paper shadow-soft;
   }
 
   /* Lace-inspired scalloped top edge, drawn with gradients (no textures). */
@@ -91,7 +91,7 @@
     background:
       radial-gradient(circle at 11px 12px, rgb(var(--paper)) 10.5px, transparent 11px)
       0 0 / 22px 12px repeat-x;
-    filter: drop-shadow(0 -1px 0 rgb(var(--sage) / 0.3));
+    filter: drop-shadow(0 -1px 0 rgb(var(--secondary) / 0.3));
     pointer-events: none;
   }
 
@@ -103,13 +103,13 @@
     bottom: -1px;
     height: 16px;
     background:
-      radial-gradient(circle at 14px 0, rgb(var(--parchment)) 13px, transparent 13.5px)
+      radial-gradient(circle at 14px 0, rgb(var(--canvas)) 13px, transparent 13.5px)
       0 0 / 28px 16px repeat-x;
     pointer-events: none;
   }
 
   .hairline {
-    @apply h-px w-full bg-gradient-to-r from-transparent via-sage/50 to-transparent;
+    @apply h-px w-full bg-gradient-to-r from-transparent via-secondary/50 to-transparent;
   }
 
   .prose-story p {
@@ -132,7 +132,7 @@
   }
   /* Drop caps for the story pages — a little printed-menu charm. */
   .dropcap::first-letter {
-    @apply float-left mr-2 mt-1 font-serif text-[3.4rem] leading-[0.78] text-jade-deep;
+    @apply float-left mr-2 mt-1 font-serif text-[3.4rem] leading-[0.78] text-primary-deep;
   }
 }
 

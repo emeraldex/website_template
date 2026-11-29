@@ -3,12 +3,12 @@ import { nextTier, rewards, tierForPoints, tiers } from '@/data/loyalty';
 
 describe('tierForPoints', () => {
   it.each([
-    [0, 'sprout'],
-    [1499, 'sprout'],
-    [1500, 'bloom'],
-    [3999, 'bloom'],
-    [4000, 'bouquet'],
-    [1_000_000, 'bouquet'],
+    [0, 'bronze'],
+    [1499, 'bronze'],
+    [1500, 'silver'],
+    [3999, 'silver'],
+    [4000, 'gold'],
+    [1_000_000, 'gold'],
   ])('%i points -> %s', (points, id) => {
     expect(tierForPoints(points).id).toBe(id);
   });
@@ -16,8 +16,8 @@ describe('tierForPoints', () => {
 
 describe('nextTier', () => {
   it('points at the next rung, and runs out at the top', () => {
-    expect(nextTier(0)?.id).toBe('bloom');
-    expect(nextTier(1500)?.id).toBe('bouquet');
+    expect(nextTier(0)?.id).toBe('silver');
+    expect(nextTier(1500)?.id).toBe('gold');
     expect(nextTier(4000)).toBeNull();
   });
 });

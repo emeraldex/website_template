@@ -1,15 +1,15 @@
 /**
  * Single source of truth for everything about the business itself.
  *
- * TEMPLATE: every value here is demo content for the fictional "Willow Lane".
+ * TEMPLATE: every value here is demo content for the fictional "Corner House".
  * Work through this file first when you set the site up for a real cafe — see
  * "Rebranding checklist" in the README.
  */
 export const site = {
-  name: 'Willow Lane',
-  tagline: 'A little corner of cozy, steeped with care.',
+  name: 'Corner House',
+  tagline: 'Good coffee, good food, good company.',
   description:
-    'A vintage English-style tea room — mismatched teapots, all-day brunch, warm scones and afternoon tea sets served under soft afternoon light.',
+    'A neighbourhood cafe and bakery: specialty coffee, pastries baked every morning, all-day breakfast and relaxed lunches, with room to stay a while.',
   url: 'https://website-template-eta-rouge.vercel.app', // set to the live domain
   established: 2014,
   currency: 'MYR',
@@ -18,17 +18,17 @@ export const site = {
   timeZone: 'Asia/Kuala_Lumpur',
   /**
    * Words used across the pages, so the copy follows the brand without editing
-   * components. `kind` reads naturally after "a" or "the" ("an English tea room
-   * in …", "Back to the tea room").
+   * components. `kind` reads naturally after "a" or "the" ("a neighbourhood
+   * cafe in …", "Back to the cafe").
    */
   brand: {
-    kind: 'tea room',
+    kind: 'cafe',
     /** Hero eyebrow: "<heroKicker> in <city>". */
-    heroKicker: 'An English tea room',
+    heroKicker: 'A neighbourhood cafe',
     /** Name of the loyalty programme, shown wherever it is mentioned. */
-    loyaltyName: 'Leaf Club',
+    loyaltyName: 'Regulars Club',
     /** Extra search keywords for the site's metadata. */
-    keywords: ['afternoon tea', 'English tea room', 'scones', 'cream tea', 'cafe', 'brunch'],
+    keywords: ['cafe', 'coffee', 'bakery', 'brunch', 'all-day breakfast', 'pastries'],
   },
   contact: {
     // Neighbourhood and city shared by the cafes; each cafe's full address is in cafes.ts.
@@ -50,7 +50,7 @@ export const site = {
     tiktok: 'https://tiktok.com/@example',
     facebook: 'https://facebook.com/example',
   },
-  priceRange: 'RM9–RM65',
+  priceRange: 'RM8–RM45',
   /**
    * Sections that make promises to customers. Set one to `false` and its pages,
    * menu link, footer link, home-page section and sitemap entry all disappear.

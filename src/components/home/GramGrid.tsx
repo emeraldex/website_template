@@ -4,23 +4,23 @@ import { InstagramIcon } from '@/components/icons';
 import { Reveal } from '@/components/ui/Reveal';
 
 const shots = [
-  { src: '/images/gram-1.svg', alt: 'Mini pavlovas with cream and berries' },
-  { src: '/images/gram-2.svg', alt: 'Cream tea: scones, clotted cream and jam beside a teapot' },
-  { src: '/images/gram-3.svg', alt: 'A slice of cake beside a teapot' },
-  { src: '/images/gram-4.svg', alt: 'Lunch served at the table with a pot of tea' },
-  { src: '/images/gram-5.svg', alt: 'A bowl of pasta on a floral table setting' },
-  { src: '/images/gram-6.svg', alt: 'A hot chocolate topped with marshmallows' },
-  { src: '/images/gram-7.svg', alt: 'Fish and chips with a striped teapot' },
-  { src: '/images/gram-8.svg', alt: 'The cake counter' },
+  { src: '/images/gram-1.svg', alt: 'A latte and a croissant' },
+  { src: '/images/gram-2.svg', alt: 'Avocado toast with a poached egg' },
+  { src: '/images/gram-3.svg', alt: 'A slice of chocolate layer cake' },
+  { src: '/images/gram-4.svg', alt: 'Two iced drinks with straws' },
+  { src: '/images/gram-5.svg', alt: 'A bowl of pasta' },
+  { src: '/images/gram-6.svg', alt: 'A tray of cinnamon buns' },
+  { src: '/images/gram-7.svg', alt: 'A grain bowl' },
+  { src: '/images/gram-8.svg', alt: 'A box of assorted pastries' },
 ];
 
 export function GramGrid() {
   return (
-    <section className="section border-y border-sage/20 bg-parchment-deep/50">
+    <section className="section border-y border-secondary/20 bg-canvas-deep/50">
       <div className="shell">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="label text-sage-deep">The pretty corners</p>
+            <p className="label text-secondary-deep">On our feed</p>
             <h2 className="mt-4 text-4xl leading-tight sm:text-[2.6rem]">
               Tagged from our tables
             </h2>
@@ -29,9 +29,9 @@ export function GramGrid() {
             href={site.social.instagram}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex items-center gap-2 border-b border-sage/50 pb-1 text-[0.92rem] text-ink transition-colors hover:text-jade-deep"
+            className="inline-flex items-center gap-2 border-b border-secondary/50 pb-1 text-[0.92rem] text-ink transition-colors hover:text-primary-deep"
           >
-            <InstagramIcon className="h-5 w-5 text-sage-deep" />
+            <InstagramIcon className="h-5 w-5 text-secondary-deep" />
             {site.social.instagramHandle}
           </a>
         </Reveal>
@@ -43,7 +43,7 @@ export function GramGrid() {
                 href={site.social.instagram}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="group relative block aspect-square overflow-hidden rounded-saucer border border-sage/25 bg-paper"
+                className="group relative block aspect-square overflow-hidden rounded-tile border border-secondary/25 bg-paper"
               >
                 <Image
                   src={shot.src}

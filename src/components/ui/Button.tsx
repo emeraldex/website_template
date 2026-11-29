@@ -6,12 +6,11 @@ type Variant = 'primary' | 'dark' | 'outline' | 'quiet';
 type Size = 'sm' | 'md' | 'lg';
 
 const variants: Record<Variant, string> = {
-  // Espresso on dusty rose clears AA — white on rose would not.
-  // Jade is a dark accent, so it carries paper text (5.6:1), not ink (2.4:1).
-  primary: 'bg-jade text-paper hover:bg-jade-deep border-jade hover:border-jade-deep',
+  // Primary is a deep terracotta, so it carries paper text (5.9:1).
+  primary: 'bg-primary text-paper hover:bg-primary-deep border-primary hover:border-primary-deep',
   dark: 'bg-ink text-paper hover:bg-ink-soft border-ink hover:border-ink-soft',
-  outline: 'bg-transparent text-ink border-sage hover:bg-sage-soft/60',
-  quiet: 'bg-paper text-ink border-sage/30 hover:border-sage hover:bg-parchment-deep',
+  outline: 'bg-transparent text-ink border-secondary hover:bg-secondary-soft/60',
+  quiet: 'bg-paper text-ink border-secondary/30 hover:border-secondary hover:bg-canvas-deep',
 };
 
 const sizes: Record<Size, string> = {
@@ -23,7 +22,7 @@ const sizes: Record<Size, string> = {
 const shared =
   'inline-flex items-center justify-center gap-2 rounded-full border font-sans tracking-wide ' +
   'transition-all duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 ' +
-  'disabled:pointer-events-none disabled:opacity-50 shadow-china hover:shadow-lift';
+  'disabled:pointer-events-none disabled:opacity-50 shadow-soft hover:shadow-lift';
 
 type BaseProps = {
   variant?: Variant;

@@ -6,7 +6,7 @@ import { JoinForm } from '@/components/loyalty/JoinForm';
 import { SectionDivider } from '@/components/ui/SectionDivider';
 import { Reveal } from '@/components/ui/Reveal';
 import { ButtonLink } from '@/components/ui/Button';
-import { CheckIcon, SprigIcon, TeacupIcon, TeapotIcon } from '@/components/icons';
+import { CheckIcon, SparkIcon, MugIcon, CupIcon } from '@/components/icons';
 import { POINTS_PER_RINGGIT, POINTS_PER_VISIT_BONUS, rewards, tiers } from '@/data/loyalty';
 import { site } from '@/data/site';
 import { cx } from '@/lib/format';
@@ -14,36 +14,36 @@ import { cx } from '@/lib/format';
 export const metadata: Metadata = {
   title: `The ${site.brand.loyaltyName}`,
   description:
-    `The ${site.name} loyalty programme — earn points on every pot, grow from Sprout to Bouquet, and keep a teapot on our shelf with your name on it.`,
+    `The ${site.name} loyalty programme — earn points on every visit, move up from ${tiers[0].name} to ${tiers[tiers.length - 1].name}, and swap points for free drinks and treats.`,
   alternates: { canonical: '/loyalty' },
   openGraph: {
     title: `The ${site.brand.loyaltyName} · ${site.name}`,
-    description: 'Every visit plants something. Sprout, Bloom, Bouquet.',
+    description: `Every visit counts. ${tiers.map((tier) => tier.name).join(', ')}.`,
     url: `${site.url}/loyalty`,
   },
 };
 
 const tierStyles: Record<string, { ring: string; badge: string }> = {
-  sage: { ring: 'border-sage/45', badge: 'bg-sage-soft text-sage-deep border-sage/40' },
-  jade: { ring: 'border-jade/45', badge: 'bg-jade-soft text-jade-deep border-jade/40' },
+  secondary: { ring: 'border-secondary/45', badge: 'bg-secondary-soft text-secondary-deep border-secondary/40' },
+  primary: { ring: 'border-primary/45', badge: 'bg-primary-soft text-primary-deep border-primary/40' },
   ink: { ring: 'border-ink/45', badge: 'bg-ink text-paper border-ink' },
 };
 
 const steps = [
   {
-    Icon: TeacupIcon,
-    title: 'Sip',
+    Icon: MugIcon,
+    title: 'Visit',
     body: `Earn ${POINTS_PER_RINGGIT} point for every RM1 you spend, plus ${POINTS_PER_VISIT_BONUS} points just for coming in.`,
   },
   {
-    Icon: SprigIcon,
-    title: 'Grow',
+    Icon: SparkIcon,
+    title: 'Earn',
     body: 'Points add up quietly in the background. Cross a threshold and you move up a tier — nothing to claim.',
   },
   {
-    Icon: TeapotIcon,
-    title: 'Bloom',
-    body: 'Swap points for scones, cake or a whole afternoon tea. Rewards never expire while you are visiting.',
+    Icon: CupIcon,
+    title: 'Enjoy',
+    body: 'Swap points for coffee, cake or a whole meal. Rewards never expire while you keep visiting.',
   },
 ];
 
@@ -53,9 +53,9 @@ export default function LoyaltyPage() {
     <>
       <PageHeader
         label={`The ${site.brand.loyaltyName}`}
-        title="Every visit plants something"
-        intro="Our loyalty programme is deliberately simple: come in, drink tea, watch it grow. No app, no plastic card — just your name at the counter."
-        motif="sprig"
+        title="Every visit counts"
+        intro="Our loyalty programme is deliberately simple: come in, collect points, enjoy the rewards. No app, no plastic card — just your name at the counter."
+        motif="spark"
       >
         <div className="flex flex-wrap justify-center gap-3">
           <ButtonLink href="#join">Join the {site.brand.loyaltyName}</ButtonLink>
@@ -69,7 +69,7 @@ export default function LoyaltyPage() {
       <section className="section">
         <div className="shell">
           <Reveal className="mx-auto max-w-xl text-center">
-            <p className="label text-sage-deep">How it works</p>
+            <p className="label text-secondary-deep">How it works</p>
             <h2 className="mt-4 text-4xl leading-tight sm:text-[2.6rem]">Three steps, no small print</h2>
           </Reveal>
 
@@ -77,10 +77,10 @@ export default function LoyaltyPage() {
             {steps.map(({ Icon, title, body }, index) => (
               <Reveal key={title} delay={index * 0.08} as="div">
                 <div className="plate h-full p-8 text-center">
-                  <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-sage/35 bg-parchment-deep/70 text-sage-deep">
+                  <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-secondary/35 bg-canvas-deep/70 text-secondary-deep">
                     <Icon className="h-7 w-7" />
                   </span>
-                  <p className="label mt-6 text-sage-deep">Step {index + 1}</p>
+                  <p className="label mt-6 text-secondary-deep">Step {index + 1}</p>
                   <h3 className="mt-2 font-serif text-2xl">{title}</h3>
                   <p className="mt-3 text-[0.93rem] leading-relaxed text-ink-soft">{body}</p>
                 </div>
@@ -91,12 +91,14 @@ export default function LoyaltyPage() {
       </section>
 
       {/* --------------------------------------------------- tiers */}
-      <section className="section border-y border-sage/20 bg-parchment-deep/50">
+      <section className="section border-y border-secondary/20 bg-canvas-deep/50">
         <div className="shell">
           <Reveal className="mx-auto max-w-xl text-center">
-            <p className="label text-sage-deep">The tiers</p>
-            <h2 className="mt-4 text-4xl leading-tight sm:text-[2.6rem]">Sprout, Bloom, Bouquet</h2>
-            <SectionDivider motif="sprig" className="mx-auto mt-8 max-w-[14rem]" />
+            <p className="label text-secondary-deep">The tiers</p>
+            <h2 className="mt-4 text-4xl leading-tight sm:text-[2.6rem]">
+              {tiers.map((tier) => tier.name).join(', ')}
+            </h2>
+            <SectionDivider motif="spark" className="mx-auto mt-8 max-w-[14rem]" />
           </Reveal>
 
           <div className="mt-14 grid gap-7 lg:grid-cols-3">
@@ -125,7 +127,7 @@ export default function LoyaltyPage() {
                   <ul className="mt-7 flex-1 space-y-3.5">
                     {tier.perks.map((perk) => (
                       <li key={perk} className="flex gap-3 text-[0.92rem] leading-relaxed text-ink-soft">
-                        <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-sage-deep" />
+                        <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-secondary-deep" />
                         {perk}
                       </li>
                     ))}
@@ -141,7 +143,7 @@ export default function LoyaltyPage() {
       <section className="section">
         <div className="shell grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <Reveal>
-            <p className="label text-sage-deep">What points get you</p>
+            <p className="label text-secondary-deep">What points get you</p>
             <h2 className="mt-4 text-4xl leading-tight sm:text-[2.5rem]">The rewards ladder</h2>
             <p className="mt-5 text-ink-soft">
               Redeem at the counter — just give your name. Points come off the moment you say yes.
@@ -151,12 +153,12 @@ export default function LoyaltyPage() {
               {rewards.map((reward) => (
                 <li
                   key={reward.points}
-                  className="flex items-center gap-5 rounded-saucer border border-sage/25 bg-paper px-6 py-5"
+                  className="flex items-center gap-5 rounded-tile border border-secondary/25 bg-paper px-6 py-5"
                 >
-                  <span className="font-serif text-2xl text-jade-deep">
+                  <span className="font-serif text-2xl text-primary-deep">
                     {reward.points.toLocaleString()}
                   </span>
-                  <span className="h-px flex-1 border-b border-dotted border-sage/50" aria-hidden />
+                  <span className="h-px flex-1 border-b border-dotted border-secondary/50" aria-hidden />
                   <span className="text-right text-[0.95rem] text-ink">{reward.label}</span>
                 </li>
               ))}
@@ -165,7 +167,7 @@ export default function LoyaltyPage() {
             {site.features.events ? (
               <p className="mt-7 text-[0.85rem] text-ink-soft">
                 Points on{' '}
-                <Link href="/events" className="underline decoration-sage underline-offset-4">
+                <Link href="/events" className="underline decoration-secondary underline-offset-4">
                   event tickets
                 </Link>{' '}
                 too — workshops earn double.

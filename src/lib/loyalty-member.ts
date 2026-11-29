@@ -59,7 +59,7 @@ export function createMember(input: MemberInput): Member {
     email: input.email,
     phone: input.phone || undefined,
     birthdayMonth: input.birthdayMonth,
-    memberId: `LEAF-${Math.abs(hash(input.email)) % 900000 + 100000}`,
+    memberId: `MBR-${Math.abs(hash(input.email)) % 900000 + 100000}`,
     joinedAt,
     points: WELCOME_POINTS,
     activity: [{ date: joinedAt, label: `Welcome to the ${site.brand.loyaltyName}`, points: WELCOME_POINTS }],
