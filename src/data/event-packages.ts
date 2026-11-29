@@ -1,4 +1,7 @@
-import type { CafeId } from '@/data/cafes';
+import { getCafe, type CafeId } from '@/data/cafes';
+
+/** A package shows the same photos as its cafe's page. */
+const galleryOf = (id: CafeId) => getCafe(id)?.gallery ?? [];
 
 /**
  * Private events at each cafe, shown on /events.
@@ -26,53 +29,39 @@ export type EventPackage = {
 
 export const eventPackages: EventPackage[] = [
   {
+    cafeId: 'bakery',
+    intro:
+      'Birthdays, baby showers and coffee mornings with pastries, cake and good coffee. We set the tables, keep the drinks coming and look after the details.',
+    pricePerPax: 40, // placeholder
+    minPax: 8, // placeholder
+    maxPax: 20, // placeholder
+    duration: '2 hours', // placeholder
+    services: [
+      'Reserved tables for your group',
+      'A pastry and sandwich platter to share',
+      'Free-flow coffee and tea',
+      'Simple table decoration',
+      'A host from our team throughout',
+    ],
+    extras: ['Celebration cake from our counter', 'Personalised cake message', 'Take-home boxes of cookies'],
+    gallery: galleryOf('bakery'),
+  },
+  {
     cafeId: 'kitchen',
     intro:
-      'Birthdays, team lunches and family get-togethers over hearty plates. We set the tables, keep the teapots coming and look after the details.',
-    pricePerPax: 45, // placeholder
+      'Team lunches, birthdays and family get-togethers over generous plates. Tell us about your group and we will plan the menu with you.',
+    pricePerPax: 55, // placeholder
     minPax: 10, // placeholder
     maxPax: 30, // placeholder
     duration: '3 hours', // placeholder
     services: [
       'Reserved tables for your group',
-      'Set lunch: soup, a main and a drink each',
-      'Free-flow tea and coffee',
+      'Set menu: a starter, a main and a drink each',
+      'Free-flow coffee, tea and iced water',
       'Simple table decoration',
       'A host from our team throughout',
     ],
-    extras: ['Celebration cake', 'Extra mains or sharing platters', 'Iced soda jugs'],
-    gallery: [
-      { src: '/images/kitchen-1.svg', alt: 'A pot of tea poured into a floral cup' },
-      { src: '/images/kitchen-2.svg', alt: 'A plate of fish and chips with a teapot behind' },
-      { src: '/images/kitchen-3.svg', alt: 'A slice of lasagna with salad' },
-      { src: '/images/kitchen-4.svg', alt: 'Hot chocolate topped with marshmallows' },
-      { src: '/images/kitchen-5.svg', alt: 'A golden chicken pie with salad' },
-      { src: '/images/kitchen-6.svg', alt: 'A bowl of stew with garlic bread' },
-    ],
-  },
-  {
-    cafeId: 'tearoom',
-    intro:
-      'Bridal showers, birthdays and quiet celebrations around a proper afternoon tea, with floral china and cakes from our counter.',
-    pricePerPax: 65, // placeholder
-    minPax: 8, // placeholder
-    maxPax: 20, // placeholder
-    duration: '2½ hours', // placeholder
-    services: [
-      'Reserved tables for your group',
-      'Three-tier afternoon tea for each guest',
-      'Free-flow loose-leaf tea',
-      'Floral china and table setting',
-      'A host from our team throughout',
-    ],
-    extras: ['Whole cake from our counter', 'Personalised cake message', 'Mini pavlovas for the table'],
-    gallery: [
-      { src: '/images/tearoom-1.svg', alt: 'Cream tea: two scones with clotted cream and jam beside a teapot' },
-      { src: '/images/tearoom-2.svg', alt: 'The cake counter with labelled cakes on tiered trays' },
-      { src: '/images/tearoom-3.svg', alt: 'A layered honey cake with a slice served beside it' },
-      { src: '/images/tearoom-4.svg', alt: 'Mini pavlovas topped with cream and berries' },
-      { src: '/images/tearoom-5.svg', alt: 'A bowl of pasta with a pot of tea' },
-      { src: '/images/tearoom-6.svg', alt: 'A three-tier afternoon tea stand' },
-    ],
+    extras: ['Celebration cake', 'Extra sharing platters', 'Jugs of iced drinks or juice'],
+    gallery: galleryOf('kitchen'),
   },
 ];

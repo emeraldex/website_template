@@ -1,13 +1,13 @@
 /** The loyalty programme (named in `site.brand.loyaltyName`) — points, tiers and the little perks that come with them. */
 
 export type LoyaltyTier = {
-  id: 'sprout' | 'bloom' | 'bouquet';
+  id: 'bronze' | 'silver' | 'gold';
   name: string;
   threshold: number;
   tagline: string;
   perks: string[];
   /** Tailwind-friendly accent used on cards and the dashboard ring. */
-  accent: 'sage' | 'jade' | 'ink';
+  accent: 'secondary' | 'primary' | 'ink';
 };
 
 export const POINTS_PER_RINGGIT = 1;
@@ -15,52 +15,52 @@ export const POINTS_PER_VISIT_BONUS = 20;
 
 export const tiers: LoyaltyTier[] = [
   {
-    id: 'sprout',
-    name: 'Sprout',
+    id: 'bronze',
+    name: 'Bronze',
     threshold: 0,
-    tagline: 'You have found us. Welcome in.',
-    accent: 'sage',
+    tagline: 'Welcome in. Every visit counts from today.',
+    accent: 'secondary',
     perks: [
       '1 point for every RM1 spent, plus 20 points each visit',
-      'A complimentary scone on your birthday month',
+      'A free pastry in your birthday month',
       'First look at new seasonal menus',
     ],
   },
   {
-    id: 'bloom',
-    name: 'Bloom',
+    id: 'silver',
+    name: 'Silver',
     threshold: 1500,
     tagline: 'A regular now. We know your order.',
-    accent: 'jade',
+    accent: 'primary',
     perks: [
-      'Everything in Sprout, plus 1.25 points per RM1',
-      'Free pot of house blend with any brunch, weekdays',
-      'Priority booking on afternoon tea events',
+      'Everything in Bronze, plus 1.25 points per RM1',
+      'A free coffee upgrade with any breakfast, weekdays',
+      'Early booking for events',
       '10% off workshop tickets',
     ],
   },
   {
-    id: 'bouquet',
-    name: 'Bouquet',
+    id: 'gold',
+    name: 'Gold',
     threshold: 4000,
-    tagline: 'Practically family. There is a cup with your name on it.',
+    tagline: 'Part of the furniture. Thank you for being here.',
     accent: 'ink',
     perks: [
-      'Everything in Bloom, plus 1.5 points per RM1',
-      'Your own teapot on the shelf, kept for you',
+      'Everything in Silver, plus 1.5 points per RM1',
+      'A free drink every month, any size',
       'Two guest passes to every seasonal launch',
-      'Complimentary cake on your birthday, whole not slice',
-      'The window table held for you, if you ask nicely',
+      'A whole cake on your birthday, not just a slice',
+      'Your favourite table held for you, when you ask ahead',
     ],
   },
 ];
 
 export const rewards = [
-  { points: 300, label: 'A pot of any house tea' },
-  { points: 600, label: 'Scones with clotted cream' },
-  { points: 1200, label: 'Any slice from the cake trolley' },
-  { points: 2500, label: 'Afternoon tea for one' },
-  { points: 5000, label: 'Afternoon tea for two, with fizz' },
+  { points: 300, label: 'Any coffee or tea' },
+  { points: 600, label: 'A pastry and a coffee' },
+  { points: 1200, label: 'Any slice from the cake counter' },
+  { points: 2500, label: 'Breakfast for one' },
+  { points: 5000, label: 'Lunch for two, with drinks' },
 ];
 
 export function tierForPoints(points: number): LoyaltyTier {

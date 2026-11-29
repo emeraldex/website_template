@@ -4,7 +4,7 @@ import { cafes } from '@/data/cafes';
 import { PinIcon } from '@/components/icons';
 import { cx } from '@/lib/format';
 
-/** Which cafe serves an item, as a small pill: "Both cafes" or "Tea Room only". */
+/** Which cafe serves an item, as a small pill: "Both cafes" or "Kitchen only". */
 export function CafeAvailability({ item, className }: { item: MenuItem; className?: string }) {
   const ids = servedAt(item);
   const everywhere = ids.length === cafes.length;
@@ -17,8 +17,8 @@ export function CafeAvailability({ item, className }: { item: MenuItem; classNam
       className={cx(
         'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-[3px] text-[0.62rem] uppercase tracking-[0.14em]',
         everywhere
-          ? 'border-sage/35 bg-paper text-sage-deep'
-          : 'border-jade/50 bg-paper font-semibold text-jade-deep',
+          ? 'border-secondary/35 bg-paper text-secondary-deep'
+          : 'border-primary/50 bg-paper font-semibold text-primary-deep',
         className,
       )}
     >

@@ -11,25 +11,24 @@ import { GridIcon, ListIcon, PinIcon, SearchIcon, CloseIcon } from '@/components
 import { cx } from '@/lib/format';
 
 /** Which piece of line-art divides each section. */
-const categoryMotif: Record<CategoryId, 'teapot' | 'teacup' | 'sprig' | 'scone' | 'cake'> = {
-  tea: 'teapot',
-  coffee: 'teacup',
-  chocolate: 'teacup',
-  matcha: 'teacup',
-  soda: 'teacup',
-  soup: 'sprig',
-  snacks: 'scone',
-  sandwiches: 'scone',
-  mains: 'sprig',
-  sides: 'sprig',
-  sweets: 'cake',
-};
+const categoryMotif: Record<CategoryId, 'cup' | 'mug' | 'spark' | 'croissant' | 'cake'> = {
+  coffee: 'cup',
+  tea: 'mug',
+  cold: 'mug',
+  breakfast: 'spark',
+  sandwiches: 'spark',
+  bowls: 'spark',
+  mains: 'spark',
+  sides: 'spark',
+  bakes: 'croissant',
+  desserts: 'cake',
+}
 
 const filterTags: MenuTag[] = ['recommended', 'vegetarian', 'chicken', 'beef', 'seafood', 'spicy'];
 
 /**
  * The menu itself: a cafe picker, category tabs, search, dietary filters and a
- * grid/list toggle. The cafe choice lives in the URL (`/menu?cafe=tearoom`)
+ * grid/list toggle. The cafe choice lives in the URL (`/menu?cafe=kitchen`)
  * so each cafe can link straight to its own menu.
  */
 export function MenuBrowser({ initialLayout = 'grid' }: { initialLayout?: 'grid' | 'row' }) {
@@ -97,7 +96,7 @@ export function MenuBrowser({ initialLayout = 'grid' }: { initialLayout?: 'grid'
       <div
         ref={barHidden.bar}
         className={cx(
-          'sticky top-[76px] z-30 -mx-5 border-y border-sage/20 bg-parchment/90 px-5 py-4 backdrop-blur-md transition-[transform,opacity] duration-300 ease-out sm:-mx-8 sm:px-8',
+          'sticky top-[76px] z-30 -mx-5 border-y border-secondary/20 bg-canvas/90 px-5 py-4 backdrop-blur-md transition-[transform,opacity] duration-300 ease-out sm:-mx-8 sm:px-8',
           barHidden.hidden && 'pointer-events-none -translate-y-full opacity-0',
         )}
       >
@@ -105,13 +104,13 @@ export function MenuBrowser({ initialLayout = 'grid' }: { initialLayout?: 'grid'
           <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
             <label className="relative w-full sm:w-auto">
               <span className="sr-only">Show the menu for</span>
-              <PinIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-sage-deep" />
+              <PinIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-secondary-deep" />
               <select
                 value={cafe}
                 onChange={(event) => chooseCafe(event.target.value as CafeId | 'all')}
                 className={cx(
-                  'w-full appearance-none rounded-full border bg-paper py-3 pl-11 pr-10 text-[0.92rem] focus:border-sage focus:outline-none sm:w-auto',
-                  cafe === 'all' ? 'border-sage/35 text-ink' : 'border-jade bg-jade-soft text-jade-deep',
+                  'w-full appearance-none rounded-full border bg-paper py-3 pl-11 pr-10 text-[0.92rem] focus:border-secondary focus:outline-none sm:w-auto',
+                  cafe === 'all' ? 'border-secondary/35 text-ink' : 'border-primary bg-primary-soft text-primary-deep',
                 )}
               >
                 <option value="all">Both cafes</option>
@@ -124,7 +123,7 @@ export function MenuBrowser({ initialLayout = 'grid' }: { initialLayout?: 'grid'
               <svg
                 aria-hidden
                 viewBox="0 0 12 12"
-                className="pointer-events-none absolute right-4 top-1/2 h-3 w-3 -translate-y-1/2 text-sage-deep"
+                className="pointer-events-none absolute right-4 top-1/2 h-3 w-3 -translate-y-1/2 text-secondary-deep"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.6"
@@ -134,18 +133,18 @@ export function MenuBrowser({ initialLayout = 'grid' }: { initialLayout?: 'grid'
             </label>
 
             <div className="relative min-w-0 flex-1">
-              <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-sage-deep" />
+              <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-secondary-deep" />
               <input
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Looking for something in particular?"
                 aria-label="Search the menu"
-                className="w-full rounded-full border border-sage/35 bg-paper py-3 pl-11 pr-4 text-[0.92rem] placeholder:text-ink-soft/50 focus:border-sage focus:outline-none"
+                className="w-full rounded-full border border-secondary/35 bg-paper py-3 pl-11 pr-4 text-[0.92rem] placeholder:text-ink-soft/50 focus:border-secondary focus:outline-none"
               />
             </div>
 
-            <div className="hidden items-center gap-1 rounded-full border border-sage/35 bg-paper p-1 sm:flex">
+            <div className="hidden items-center gap-1 rounded-full border border-secondary/35 bg-paper p-1 sm:flex">
               {(
                 [
                   ['grid', GridIcon, 'Grid view'],
@@ -159,7 +158,7 @@ export function MenuBrowser({ initialLayout = 'grid' }: { initialLayout?: 'grid'
                   aria-pressed={layout === value}
                   className={cx(
                     'grid h-9 w-9 place-items-center rounded-full transition-colors',
-                    layout === value ? 'bg-jade-soft text-jade-deep' : 'text-ink-soft hover:bg-parchment-deep',
+                    layout === value ? 'bg-primary-soft text-primary-deep' : 'text-ink-soft hover:bg-canvas-deep',
                   )}
                 >
                   <Icon className="h-[1.1rem] w-[1.1rem]" />
@@ -181,7 +180,7 @@ export function MenuBrowser({ initialLayout = 'grid' }: { initialLayout?: 'grid'
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="label mr-1 text-sage-deep">Filter</span>
+            <span className="label mr-1 text-secondary-deep">Filter</span>
             {filterTags.map((tag) => (
               <Chip key={tag} small active={tags.includes(tag)} onClick={() => toggleTag(tag)}>
                 {tagLabels[tag]}
@@ -195,7 +194,7 @@ export function MenuBrowser({ initialLayout = 'grid' }: { initialLayout?: 'grid'
                   setTags([]);
                   setCategory('all');
                 }}
-                className="ml-1 inline-flex items-center gap-1 text-[0.75rem] text-ink-soft underline decoration-sage/50 underline-offset-4 hover:text-jade-deep"
+                className="ml-1 inline-flex items-center gap-1 text-[0.75rem] text-ink-soft underline decoration-secondary/50 underline-offset-4 hover:text-primary-deep"
               >
                 <CloseIcon className="h-3 w-3" />
                 Clear
@@ -332,8 +331,8 @@ function Chip({
         'whitespace-nowrap rounded-full border transition-all duration-300',
         small ? 'px-3 py-1.5 text-[0.72rem]' : 'px-4 py-2 text-[0.85rem]',
         active
-          ? 'border-jade bg-jade-soft text-jade-deep'
-          : 'border-sage/30 bg-paper text-ink-soft hover:border-sage hover:text-ink',
+          ? 'border-primary bg-primary-soft text-primary-deep'
+          : 'border-secondary/30 bg-paper text-ink-soft hover:border-secondary hover:text-ink',
       )}
     >
       {children}

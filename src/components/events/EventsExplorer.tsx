@@ -54,11 +54,11 @@ export function EventsExplorer({
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="label text-sage-deep">
+        <p className="label text-secondary-deep">
           {events.length} {events.length === 1 ? 'gathering' : 'gatherings'} on the horizon
         </p>
 
-        <div className="flex items-center gap-1 rounded-full border border-sage/35 bg-paper p-1">
+        <div className="flex items-center gap-1 rounded-full border border-secondary/35 bg-paper p-1">
           {(
             [
               ['list', ListIcon, 'Upcoming'],
@@ -72,7 +72,7 @@ export function EventsExplorer({
               aria-pressed={view === value}
               className={cx(
                 'inline-flex items-center gap-2 rounded-full px-4 py-2 text-[0.82rem] transition-colors',
-                view === value ? 'bg-jade-soft text-jade-deep' : 'text-ink-soft hover:bg-parchment-deep',
+                view === value ? 'bg-primary-soft text-primary-deep' : 'text-ink-soft hover:bg-canvas-deep',
               )}
             >
               <Icon className="h-4 w-4" />
@@ -106,11 +106,11 @@ export function EventsExplorer({
             className="mt-10"
           >
             <div className="plate overflow-hidden p-0">
-              <div className="flex items-center justify-between gap-4 border-b border-sage/25 bg-parchment-deep/50 px-5 py-4">
+              <div className="flex items-center justify-between gap-4 border-b border-secondary/25 bg-canvas-deep/50 px-5 py-4">
                 <button
                   type="button"
                   onClick={() => setMonth((m) => subMonths(m, 1))}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-sage/35 bg-paper text-ink transition-colors hover:border-sage"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-secondary/35 bg-paper text-ink transition-colors hover:border-secondary"
                 >
                   <ChevronIcon className="h-4 w-4 rotate-180" />
                   <span className="sr-only">Previous month</span>
@@ -121,18 +121,18 @@ export function EventsExplorer({
                 <button
                   type="button"
                   onClick={() => setMonth((m) => addMonths(m, 1))}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-sage/35 bg-paper text-ink transition-colors hover:border-sage"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-secondary/35 bg-paper text-ink transition-colors hover:border-secondary"
                 >
                   <ChevronIcon className="h-4 w-4" />
                   <span className="sr-only">Next month</span>
                 </button>
               </div>
 
-              <div className="grid grid-cols-7 border-b border-sage/20 bg-paper">
+              <div className="grid grid-cols-7 border-b border-secondary/20 bg-paper">
                 {WEEKDAYS.map((day) => (
                   <div
                     key={day}
-                    className="py-3 text-center text-[0.6rem] uppercase tracking-[0.16em] text-sage-deep"
+                    className="py-3 text-center text-[0.6rem] uppercase tracking-[0.16em] text-secondary-deep"
                   >
                     <span aria-hidden>{day.slice(0, 1)}</span>
                     <span className="sr-only">{day}</span>
@@ -154,8 +154,8 @@ export function EventsExplorer({
                     <div
                       key={iso}
                       className={cx(
-                        'min-h-[5.5rem] border-b border-r border-sage/15 p-1.5 sm:min-h-[7rem] sm:p-2',
-                        outside && 'bg-parchment/60',
+                        'min-h-[5.5rem] border-b border-r border-secondary/15 p-1.5 sm:min-h-[7rem] sm:p-2',
+                        outside && 'bg-canvas/60',
                       )}
                     >
                       {items.length > 0 ? (
@@ -164,16 +164,16 @@ export function EventsExplorer({
                           onClick={() => setActiveDay(active ? null : iso)}
                           aria-expanded={active}
                           className={cx(
-                            'flex h-full w-full flex-col rounded-saucer border p-2 text-left transition-all duration-200',
+                            'flex h-full w-full flex-col rounded-tile border p-2 text-left transition-all duration-200',
                             active
-                              ? 'border-jade bg-jade-soft/70'
-                              : 'border-sage/30 bg-paper hover:-translate-y-0.5 hover:border-sage',
+                              ? 'border-primary bg-primary-soft/70'
+                              : 'border-secondary/30 bg-paper hover:-translate-y-0.5 hover:border-secondary',
                           )}
                         >
                           <span
                             className={cx(
                               'font-serif text-[0.95rem]',
-                              isToday(day) ? 'text-jade-deep' : 'text-ink',
+                              isToday(day) ? 'text-primary-deep' : 'text-ink',
                             )}
                           >
                             {format(day, 'd')}
@@ -182,7 +182,7 @@ export function EventsExplorer({
                             {items[0].title}
                           </span>
                           {items.length > 1 ? (
-                            <span className="mt-auto text-[0.6rem] text-jade-deep">
+                            <span className="mt-auto text-[0.6rem] text-primary-deep">
                               +{items.length - 1} more
                             </span>
                           ) : null}
@@ -192,7 +192,7 @@ export function EventsExplorer({
                           className={cx(
                             'block p-2 font-serif text-[0.95rem]',
                             outside ? 'text-ink-soft/30' : 'text-ink-soft/70',
-                            isToday(day) && 'text-jade-deep',
+                            isToday(day) && 'text-primary-deep',
                           )}
                         >
                           {format(day, 'd')}
@@ -222,8 +222,8 @@ export function EventsExplorer({
                           className="plate group flex flex-wrap items-center justify-between gap-4 p-5 transition-all hover:-translate-y-0.5 hover:shadow-lift"
                         >
                           <div>
-                            <p className="label text-sage-deep">{event.kind}</p>
-                            <h3 className="mt-1.5 font-serif text-[1.2rem] transition-colors group-hover:text-jade-deep">
+                            <p className="label text-secondary-deep">{event.kind}</p>
+                            <h3 className="mt-1.5 font-serif text-[1.2rem] transition-colors group-hover:text-primary-deep">
                               {event.title}
                             </h3>
                             <p className="mt-1 text-[0.82rem] text-ink-soft">
@@ -231,7 +231,7 @@ export function EventsExplorer({
                               {event.spotsLeft} seats left
                             </p>
                           </div>
-                          <span className="font-serif text-[1.1rem] text-jade-deep">
+                          <span className="font-serif text-[1.1rem] text-primary-deep">
                             {formatPrice(event.pricePerPerson)}
                           </span>
                         </Link>

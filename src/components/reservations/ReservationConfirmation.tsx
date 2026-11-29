@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ButtonLink } from '@/components/ui/Button';
 import { SectionDivider } from '@/components/ui/SectionDivider';
-import { ChatIcon, PhoneIcon, TeapotIcon } from '@/components/icons';
+import { ChatIcon, PhoneIcon, CupIcon } from '@/components/icons';
 import { site } from '@/data/site';
 import { getCafe } from '@/data/cafes';
 import { readReservation, type ReservationRecord } from '@/lib/reservation';
@@ -33,7 +33,7 @@ export function ReservationConfirmation() {
   if (!record) {
     return (
       <div className="plate p-12 text-center">
-        <TeapotIcon className="mx-auto h-12 w-12 text-sage-deep" />
+        <CupIcon className="mx-auto h-12 w-12 text-secondary-deep" />
         <h1 className="mt-6 font-serif text-3xl">We could not find that booking request.</h1>
         <p className="mx-auto mt-4 max-w-md text-ink-soft">
           It only lives in this browser tab, so it is lost if the tab was closed. Start again —
@@ -60,13 +60,13 @@ export function ReservationConfirmation() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 0.61, 0.36, 1] }}
-        className="plate scallop-top p-8 text-center sm:p-12"
+        className="plate p-8 text-center sm:p-12"
       >
-        <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-jade/40 bg-jade-soft text-jade-deep">
+        <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-primary/40 bg-primary-soft text-primary-deep">
           <StatusIcon className="h-7 w-7" />
         </span>
 
-        <p className="label mt-6 text-sage-deep">{live ? 'One last step' : 'Not sent yet'}</p>
+        <p className="label mt-6 text-secondary-deep">{live ? 'One last step' : 'Not sent yet'}</p>
         <h1 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">
           {live ? `Almost there, ${first}.` : `Your booking request is ready, ${first}.`}
         </h1>
@@ -93,12 +93,12 @@ export function ReservationConfirmation() {
           </ButtonLink>
         </div>
 
-        <div className="mx-auto mt-10 inline-flex flex-col items-center rounded-plate border border-sage/40 bg-parchment-deep/60 px-10 py-6">
-          <span className="label text-sage-deep">Your reference</span>
+        <div className="mx-auto mt-10 inline-flex flex-col items-center rounded-card border border-secondary/40 bg-canvas-deep/60 px-10 py-6">
+          <span className="label text-secondary-deep">Your reference</span>
           <span className="mt-2 font-serif text-3xl tracking-wide text-ink">{record.reference}</span>
         </div>
 
-        <dl className="mx-auto mt-10 grid max-w-2xl gap-px overflow-hidden rounded-plate border border-sage/25 bg-sage/25 sm:grid-cols-2 [&>div:first-child]:sm:col-span-2">
+        <dl className="mx-auto mt-10 grid max-w-2xl gap-px overflow-hidden rounded-card border border-secondary/25 bg-secondary/25 sm:grid-cols-2 [&>div:first-child]:sm:col-span-2">
           {[
             ['Cafe', cafe?.name ?? record.cafe],
             ['Date', formatLongDate(record.date)],
@@ -107,13 +107,13 @@ export function ReservationConfirmation() {
             ['Occasion', record.occasion],
           ].map(([term, value]) => (
             <div key={term} className="bg-paper px-6 py-5 text-left">
-              <dt className="label text-sage-deep">{term}</dt>
+              <dt className="label text-secondary-deep">{term}</dt>
               <dd className="mt-1.5 font-serif text-[1.15rem] text-ink">{value}</dd>
             </div>
           ))}
           {record.notes ? (
             <div className="bg-paper px-6 py-5 text-left sm:col-span-2">
-              <dt className="label text-sage-deep">Your note to us</dt>
+              <dt className="label text-secondary-deep">Your note to us</dt>
               <dd className="mt-1.5 text-[0.95rem] italic leading-relaxed text-ink-soft">
                 “{record.notes}”
               </dd>
@@ -124,8 +124,8 @@ export function ReservationConfirmation() {
 
       {live ? (
         <div className="mt-16">
-          <SectionDivider motif="teacup" label="The message we will send" />
-          <pre className="mx-auto mt-10 max-w-2xl whitespace-pre-wrap rounded-plate border border-sage/30 bg-paper p-7 font-sans text-[0.92rem] leading-relaxed text-ink shadow-china">
+          <SectionDivider motif="mug" label="The message we will send" />
+          <pre className="mx-auto mt-10 max-w-2xl whitespace-pre-wrap rounded-card border border-secondary/30 bg-paper p-7 font-sans text-[0.92rem] leading-relaxed text-ink shadow-soft">
             {message}
           </pre>
           <p className="mx-auto mt-4 max-w-2xl text-center text-[0.8rem] text-ink-soft">

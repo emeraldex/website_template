@@ -16,7 +16,7 @@ const booking: ReservationRecord = {
   hours: 3,
   pax: 12,
   occasion: 'Birthday',
-  cafe: 'tearoom',
+  cafe: 'kitchen',
   notes: 'Window table if possible',
   reference: 'TT-CL6210',
   placedAt: '2026-11-24T09:00:00.000Z',
@@ -48,8 +48,8 @@ describe('reservationRequestText', () => {
   const text = reservationRequestText(booking);
 
   it('asks for an event at the chosen cafe', () => {
-    expect(text).toContain("I'd like to book an event at Willow Lane Tea Room.");
-    expect(text).toContain("Cafe: Willow Lane Tea Room");
+    expect(text).toContain("I'd like to book an event at Corner House Kitchen.");
+    expect(text).toContain("Cafe: Corner House Kitchen");
   });
 
   it('carries everything the cafe needs to confirm', () => {

@@ -1,7 +1,7 @@
 /**
  * Hand-drawn line-art icon set. Everything is stroke-based and inherits
- * `currentColor`, so icons sit naturally in gold rules, sage bullets or
- * espresso text without extra styling.
+ * `currentColor`, so icons sit naturally in hairlines, accent bullets or
+ * body text without extra styling.
  */
 type IconProps = {
   className?: string;
@@ -19,49 +19,44 @@ const base = (className?: string) => ({
   focusable: false as const,
 });
 
-export function TeapotIcon({ className, strokeWidth = 1.4 }: IconProps) {
+/** The logo mark: a coffee cup on a saucer. */
+export function CupIcon({ className, strokeWidth = 1.4 }: IconProps) {
   return (
     <svg {...base(className)} strokeWidth={strokeWidth}>
-      <path d="M7 16c0-4.4 4-7.5 9-7.5s9 3.1 9 7.5-4 8-9 8-9-3.6-9-8Z" />
-      <path d="M7 14.5c-2.2.3-3.6 1.3-4.5 2.8 1 1.6 2.4 2.6 4.5 3" />
-      <path d="M25 12.6c2.6.4 4 2 4 4.2 0 2.1-1.3 3.5-3.4 4" />
-      <path d="M11 9.6c3.2-1.7 6.8-1.7 10 0" />
-      <path d="M16 8.5V6" />
-      <circle cx="16" cy="5" r="1.2" />
-      <path d="M11 24.5h10" />
+      <path d="M7 12h15v5.5c0 4.1-3.4 7.5-7.5 7.5S7 21.6 7 17.5V12Z" />
+      <path d="M22 13.5h1.5a3.5 3.5 0 0 1 0 7H21" />
+      <path d="M4 27.5h21" />
+      <path d="M12 8.5c1.2-1.1-.5-2.2.5-3.5M17 8.5c1.2-1.1-.5-2.2.5-3.5" />
     </svg>
   );
 }
 
-export function TeacupIcon({ className, strokeWidth = 1.4 }: IconProps) {
+export function MugIcon({ className, strokeWidth = 1.4 }: IconProps) {
   return (
     <svg {...base(className)} strokeWidth={strokeWidth}>
-      <path d="M6.5 12.5h15v4.2c0 4-3.4 7.3-7.5 7.3S6.5 20.7 6.5 16.7V12.5Z" />
-      <path d="M21.5 14.5c2.6 0 4 1.3 4 3.3s-1.5 3.2-4 3.2" />
-      <path d="M5 27h20" />
-      <path d="M12 9c1.4-1.2-.6-2.4.6-3.8M17 9c1.4-1.2-.6-2.4.6-3.8" className="opacity-70" />
+      <path d="M7 10h14v13a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V10Z" />
+      <path d="M21 13h2.5a3 3 0 0 1 3 3v1.5a3 3 0 0 1-3 3H21" />
+      <path d="M7 14h14" className="opacity-60" />
+      <path d="M12 6.5c1-1-.4-2 .5-3M16.5 6.5c1-1-.4-2 .5-3" className="opacity-70" />
     </svg>
   );
 }
 
-export function SconeIcon({ className, strokeWidth = 1.4 }: IconProps) {
+export function CroissantIcon({ className, strokeWidth = 1.4 }: IconProps) {
   return (
     <svg {...base(className)} strokeWidth={strokeWidth}>
-      <path d="M4 22c0-5.5 5.4-10 12-10s12 4.5 12 10" />
-      <path d="M3 22h26" />
-      <path d="M9 17c4.6-2.6 9.4-2.6 14 0" />
+      <path d="M4 19c1.5-6 6.5-10 12-10s10.5 4 12 10c-2 1.6-4.4 2-6.5 1.2L16 24l-5.5-3.8C8.4 21 6 20.6 4 19Z" />
+      <path d="M10.5 20.2 12 11.5M21.5 20.2 20 11.5M16 24V9" />
     </svg>
   );
 }
 
-export function SprigIcon({ className, strokeWidth = 1.4 }: IconProps) {
+/** A small four-point sparkle — the recurring accent on bullets and dividers. */
+export function SparkIcon({ className, strokeWidth = 1.4 }: IconProps) {
   return (
     <svg {...base(className)} strokeWidth={strokeWidth}>
-      <path d="M16 29V7" />
-      <path d="M16 22c-4 0-6-1.8-6-5 3.6-.4 6 1.4 6 5Z" />
-      <path d="M16 17c4 0 6-1.8 6-5-3.6-.4-6 1.4-6 5Z" />
-      <path d="M16 12c-3.4 0-5-1.6-5-4.4 3 0 5 1.6 5 4.4Z" />
-      <circle cx="16" cy="5" r="2" />
+      <path d="M16 4c.9 6.2 3.8 9.1 10 10-6.2.9-9.1 3.8-10 10-.9-6.2-3.8-9.1-10-10 6.2-.9 9.1-3.8 10-10Z" />
+      <path d="M25 22.5c.3 2 1.2 2.9 3.2 3.2-2 .3-2.9 1.2-3.2 3.2-.3-2-1.2-2.9-3.2-3.2 2-.3 2.9-1.2 3.2-3.2Z" />
     </svg>
   );
 }
@@ -219,17 +214,3 @@ export function FacebookIcon({ className, strokeWidth = 1.4 }: IconProps) {
     </svg>
   );
 }
-
-export const categoryIcons = {
-  tea: TeapotIcon,
-  coffee: TeacupIcon,
-  chocolate: TeacupIcon,
-  matcha: TeacupIcon,
-  soda: TeacupIcon,
-  soup: SconeIcon,
-  snacks: SconeIcon,
-  sandwiches: SconeIcon,
-  mains: CakeIcon,
-  sides: SprigIcon,
-  sweets: CakeIcon,
-} as const;

@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/Button';
 import { Field, Input, Select } from '@/components/ui/Field';
-import { SprigIcon } from '@/components/icons';
+import { SparkIcon } from '@/components/icons';
 import {
   createMember,
   memberSchema,
@@ -38,14 +38,14 @@ export function JoinForm() {
       id="join"
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="plate scallop-top scroll-mt-28 p-7 sm:p-10"
+      className="plate scroll-mt-28 p-7 sm:p-10"
     >
       <div className="flex items-center gap-3">
-        <span className="grid h-11 w-11 place-items-center rounded-full border border-sage/40 bg-sage-soft text-sage-deep">
-          <SprigIcon className="h-5 w-5" />
+        <span className="grid h-11 w-11 place-items-center rounded-full border border-secondary/40 bg-secondary-soft text-secondary-deep">
+          <SparkIcon className="h-5 w-5" />
         </span>
         <div>
-          <h2 className="font-serif text-2xl leading-tight">Plant your first leaf</h2>
+          <h2 className="font-serif text-2xl leading-tight">Join in a minute</h2>
           <p className="text-[0.85rem] text-ink-soft">
             {WELCOME_POINTS} points land the moment you join.
           </p>

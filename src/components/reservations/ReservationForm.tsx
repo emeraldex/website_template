@@ -8,7 +8,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { Field, Input, Select, Textarea } from '@/components/ui/Field';
 import { SectionDivider } from '@/components/ui/SectionDivider';
-import { CheckIcon, ClockIcon, CloseIcon, SprigIcon } from '@/components/icons';
+import { CheckIcon, ClockIcon, CloseIcon, SparkIcon } from '@/components/icons';
 import { cafes, getCafe, type CafeId } from '@/data/cafes';
 import { eventPackages } from '@/data/event-packages';
 import {
@@ -125,9 +125,9 @@ export function ReservationForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="plate scallop-top p-7 sm:p-10">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="plate p-7 sm:p-10">
       <fieldset className="border-0 p-0">
-        <legend className="label text-sage-deep">Step one · when and how many</legend>
+        <legend className="label text-secondary-deep">Step one · when and how many</legend>
 
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           <Field label="Date" htmlFor="date" required error={errors.date?.message}>
@@ -163,8 +163,8 @@ export function ReservationForm() {
 
         <div className="mt-8">
           <p id="slots-label" className="label flex items-center gap-2 text-ink">
-            <ClockIcon className="h-4 w-4 text-sage-deep" />
-            Time slots<span className="text-jade-deep">*</span>
+            <ClockIcon className="h-4 w-4 text-secondary-deep" />
+            Time slots<span className="text-primary-deep">*</span>
           </p>
 
           {!date ? (
@@ -172,11 +172,11 @@ export function ReservationForm() {
               Choose a date and we will show you the available time slots.
             </p>
           ) : closedEverywhere ? (
-            <p className="mt-4 rounded-saucer border border-jade/40 bg-jade-soft/40 p-4 text-[0.9rem] text-ink">
-              Both cafes are closed on {weekday}s — the kettles need a day off too. Try another day?
+            <p className="mt-4 rounded-tile border border-primary/40 bg-primary-soft/40 p-4 text-[0.9rem] text-ink">
+              Both cafes are closed on {weekday}s — the team needs a day off too. Try another day?
             </p>
           ) : chosenClosed && chosen ? (
-            <p className="mt-4 rounded-saucer border border-jade/40 bg-jade-soft/40 p-4 text-[0.9rem] text-ink">
+            <p className="mt-4 rounded-tile border border-primary/40 bg-primary-soft/40 p-4 text-[0.9rem] text-ink">
               {chosen.name} is closed on {weekday}s. Try another day, or choose the other cafe below.
             </p>
           ) : (
@@ -189,7 +189,7 @@ export function ReservationForm() {
                 {MAX_EVENT_HOURS} hours.
               </p>
               {cleared && chosen ? (
-                <p role="status" className="mt-3 rounded-saucer border border-sage/30 bg-parchment p-3 text-[0.82rem] text-ink-soft">
+                <p role="status" className="mt-3 rounded-tile border border-secondary/30 bg-canvas p-3 text-[0.82rem] text-ink-soft">
                   We cleared your time slots because {chosen.name} isn’t open for all of them. Please
                   pick again.
                 </p>
@@ -216,12 +216,12 @@ export function ReservationForm() {
                         }}
                         className={cx(
                           'w-full rounded-full border px-3 py-2.5 text-[0.85rem] tabular-nums transition-all duration-200',
-                          !available && 'cursor-not-allowed border-sage/15 bg-parchment text-ink-soft/40 line-through',
-                          available && inRange && 'border-jade bg-jade-soft font-semibold text-jade-deep',
+                          !available && 'cursor-not-allowed border-secondary/15 bg-canvas text-ink-soft/40 line-through',
+                          available && inRange && 'border-primary bg-primary-soft font-semibold text-primary-deep',
                           available &&
                             !inRange &&
-                            'border-sage/35 bg-paper text-ink hover:-translate-y-0.5 hover:border-sage',
-                          inRange && (isFirst || isLast) && 'shadow-china',
+                            'border-secondary/35 bg-paper text-ink hover:-translate-y-0.5 hover:border-secondary',
+                          inRange && (isFirst || isLast) && 'shadow-soft',
                         )}
                       >
                         {formatTime(slot.start)} – {formatTime(slot.end)}
@@ -234,8 +234,8 @@ export function ReservationForm() {
               <div
                 aria-live="polite"
                 className={cx(
-                  'mt-4 flex flex-wrap items-center justify-between gap-3 rounded-saucer border px-4 py-3 text-[0.9rem]',
-                  range ? 'border-jade/40 bg-jade-soft/40 text-ink' : 'border-sage/25 bg-parchment text-ink-soft',
+                  'mt-4 flex flex-wrap items-center justify-between gap-3 rounded-tile border px-4 py-3 text-[0.9rem]',
+                  range ? 'border-primary/40 bg-primary-soft/40 text-ink' : 'border-secondary/25 bg-canvas text-ink-soft',
                 )}
               >
                 {range && selectedStart && selectedEnd ? (
@@ -250,7 +250,7 @@ export function ReservationForm() {
                     <button
                       type="button"
                       onClick={() => setRange(null)}
-                      className="inline-flex items-center gap-1 text-[0.8rem] text-ink-soft underline decoration-sage/50 underline-offset-4 hover:text-jade-deep"
+                      className="inline-flex items-center gap-1 text-[0.8rem] text-ink-soft underline decoration-secondary/50 underline-offset-4 hover:text-primary-deep"
                     >
                       <CloseIcon className="h-3 w-3" />
                       Clear
@@ -264,7 +264,7 @@ export function ReservationForm() {
               <input type="hidden" {...register('time')} />
               <input type="hidden" {...register('hours')} />
               {errors.time || errors.hours ? (
-                <p role="alert" className="mt-3 text-[0.78rem] font-medium text-jade-deep">
+                <p role="alert" className="mt-3 text-[0.78rem] font-medium text-primary-deep">
                   {errors.time?.message ?? errors.hours?.message}
                 </p>
               ) : null}
@@ -273,10 +273,10 @@ export function ReservationForm() {
         </div>
       </fieldset>
 
-      <SectionDivider motif="teacup" className="my-10" />
+      <SectionDivider motif="mug" className="my-10" />
 
       <fieldset className="border-0 p-0">
-        <legend className="label text-sage-deep">Step two · about your event</legend>
+        <legend className="label text-secondary-deep">Step two · about your event</legend>
 
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           <Field label="Name" htmlFor="name" required error={errors.name?.message}>
@@ -332,7 +332,7 @@ export function ReservationForm() {
         {/* ------------------------------------------------ cafe */}
         <div className="mt-6" role="radiogroup" aria-labelledby="cafe-label" aria-describedby={errors.cafe ? 'cafe-error' : undefined}>
           <p id="cafe-label" className="label text-ink">
-            Cafe<span className="ml-1 text-jade-deep">*</span>
+            Cafe<span className="ml-1 text-primary-deep">*</span>
           </p>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
             {cafes.map((option) => {
@@ -342,8 +342,8 @@ export function ReservationForm() {
                 <label
                   key={option.id}
                   className={cx(
-                    'relative flex cursor-pointer gap-4 rounded-saucer border bg-paper p-3 pr-4 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-jade',
-                    selected ? 'border-jade bg-jade-soft/40' : 'border-sage/35 hover:border-sage',
+                    'relative flex cursor-pointer gap-4 rounded-tile border bg-paper p-3 pr-4 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary',
+                    selected ? 'border-primary bg-primary-soft/40' : 'border-secondary/35 hover:border-secondary',
                   )}
                 >
                   <input
@@ -352,7 +352,7 @@ export function ReservationForm() {
                     className="sr-only"
                     {...register('cafe')}
                   />
-                  <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[0.9rem] bg-parchment-deep">
+                  <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[0.9rem] bg-canvas-deep">
                     <Image src={option.image} alt="" fill sizes="64px" className="object-cover" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -369,7 +369,7 @@ export function ReservationForm() {
                     aria-hidden
                     className={cx(
                       'mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full border',
-                      selected ? 'border-jade bg-jade text-paper' : 'border-sage/50 bg-paper',
+                      selected ? 'border-primary bg-primary text-paper' : 'border-secondary/50 bg-paper',
                     )}
                   >
                     {selected ? <CheckIcon className="h-3 w-3" strokeWidth={2.4} /> : null}
@@ -379,13 +379,13 @@ export function ReservationForm() {
             })}
           </div>
           {errors.cafe ? (
-            <p id="cafe-error" role="alert" className="mt-2 text-[0.78rem] font-medium text-jade-deep">
+            <p id="cafe-error" role="alert" className="mt-2 text-[0.78rem] font-medium text-primary-deep">
               {errors.cafe.message}
             </p>
           ) : null}
           {pkg && outsideRange ? (
-            <p className="mt-3 flex gap-3 rounded-saucer border border-sage/30 bg-parchment p-4 text-[0.85rem] text-ink-soft">
-              <SprigIcon className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
+            <p className="mt-3 flex gap-3 rounded-tile border border-secondary/30 bg-canvas p-4 text-[0.85rem] text-ink-soft">
+              <SparkIcon className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
               <span>
                 Events at {getCafe(pkg.cafeId)?.shortName} are usually for {pkg.minPax}–{pkg.maxPax} pax.
                 Send the request anyway and we will see what we can do.

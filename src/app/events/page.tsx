@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/events' },
   openGraph: {
     title: `Events · ${site.name}`,
-    description: 'Small gatherings, seasonal menus and flour-dusted mornings.',
+    description: 'Workshops, seasonal menus, live music and private celebrations.',
     url: `${site.url}/events`,
   },
 };
@@ -44,7 +44,7 @@ export default function EventsPage() {
       <PageHeader
         label="What's on"
         title="Gatherings, big and very small"
-        intro="Our room is small, so everything here is intentionally intimate. Book early — seats go quickly."
+        intro="Workshops, tastings, live music and seasonal launches. Places are limited, so book early."
         motif="cake"
       />
 
@@ -52,8 +52,8 @@ export default function EventsPage() {
         {list.length > 0 ? (
           <EventsExplorer events={list} initialMonth={list[0].date} />
         ) : (
-          <div className="plate scallop-top mx-auto max-w-2xl p-10 text-center sm:p-14">
-            <CakeIcon className="mx-auto h-12 w-12 text-sage-deep" />
+          <div className="plate mx-auto max-w-2xl p-10 text-center sm:p-14">
+            <CakeIcon className="mx-auto h-12 w-12 text-secondary-deep" />
             <h2 className="mt-6 font-serif text-3xl leading-tight">Nothing on the calendar just yet.</h2>
             <p className="mx-auto mt-4 max-w-md text-ink-soft">
               We are planning the next one. Follow along on Instagram to hear first — or if you
@@ -72,9 +72,9 @@ export default function EventsPage() {
       </div>
 
       {/* ------------------------------------------------ private events */}
-      <section id="private-events" className="section scroll-mt-24 border-t border-sage/20 bg-paper/60">
+      <section id="private-events" className="section scroll-mt-24 border-t border-secondary/20 bg-paper/60">
         <Reveal className="shell mx-auto max-w-2xl text-center">
-          <p className="label text-sage-deep">Host your own</p>
+          <p className="label text-secondary-deep">Host your own</p>
           <h2 className="mt-4 text-4xl leading-tight sm:text-[2.6rem]">Private events at our cafes</h2>
           <p className="mx-auto mt-5 max-w-xl text-ink-soft">
             Birthdays, showers, team lunches and family gatherings. Choose the cafe that suits your

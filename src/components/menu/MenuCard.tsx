@@ -7,7 +7,7 @@ import { isPriceOnRequest } from '@/data/menu';
 import { site } from '@/data/site';
 
 /**
- * The china-plate menu card. Presentational only — it takes an optional
+ * The menu card. Presentational only — it takes an optional
  * `onSelect` that opens the detail modal, so one card serves the menu and the
  * home page. The title carries a stretched overlay, so the whole card is the
  * click target without wrapping it in a button.
@@ -31,7 +31,7 @@ export function MenuCard({
         <button
           type="button"
           onClick={() => onSelect?.(item)}
-          className="text-left after:absolute after:inset-0 after:rounded-plate after:content-['']"
+          className="text-left after:absolute after:inset-0 after:rounded-card after:content-['']"
         >
           {item.name}
           <span className="sr-only"> — see full description</span>
@@ -45,9 +45,9 @@ export function MenuCard({
   const image = (
     <div
       className={cx(
-        'relative shrink-0 overflow-hidden bg-parchment-deep',
+        'relative shrink-0 overflow-hidden bg-canvas-deep',
         layout === 'grid'
-          ? 'aspect-[4/3] w-full rounded-saucer'
+          ? 'aspect-[4/3] w-full rounded-tile'
           : 'h-24 w-24 rounded-full sm:h-28 sm:w-28',
       )}
     >
@@ -67,8 +67,8 @@ export function MenuCard({
     <div className={cx('flex flex-1 flex-col', layout === 'grid' && 'mt-5')}>
       <div className="flex items-baseline gap-3">
         {title}
-        <span className="h-px flex-1 translate-y-[-2px] border-b border-dotted border-sage/60" aria-hidden />
-        <span className="shrink-0 font-serif text-[1.1rem] text-jade-deep">
+        <span className="h-px flex-1 translate-y-[-2px] border-b border-dotted border-secondary/60" aria-hidden />
+        <span className="shrink-0 font-serif text-[1.1rem] text-primary-deep">
           {isPriceOnRequest(item) ? 'As displayed' : formatPrice(item.price)}
         </span>
       </div>
@@ -83,7 +83,7 @@ export function MenuCard({
   return (
     <article
       className={cx(
-        'plate scallop-top group relative h-full p-5 transition-all duration-500',
+        'plate group relative h-full p-5 transition-all duration-500',
         clickable && 'hover:-translate-y-1 hover:shadow-lift focus-within:-translate-y-1',
       )}
     >

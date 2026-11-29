@@ -9,15 +9,15 @@ export function FeaturedMenu() {
     <section className="section">
       <div className="shell">
         <Reveal className="mx-auto max-w-xl text-center">
-          <p className="label text-sage-deep">What we are known for</p>
+          <p className="label text-secondary-deep">What we are known for</p>
           <h2 className="mt-4 text-4xl leading-tight sm:text-[2.7rem]">
             The ones people come back for
           </h2>
           <p className="mt-5 text-ink-soft">
             A short list from a long menu. Everything is made in-house, most of it before
-            you are awake.
+            the doors open.
           </p>
-          <SectionDivider motif="scone" className="mx-auto mt-8 max-w-[16rem]" />
+          <SectionDivider motif="croissant" className="mx-auto mt-8 max-w-[16rem]" />
         </Reveal>
 
         <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">

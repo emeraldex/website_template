@@ -3,13 +3,13 @@
  * (/cafes/<id>), Visit Us, the home page and the footer, and used for the
  * structured data search engines read.
  *
- * TEMPLATE: two fictional venues. Names, phones, addresses, hours, copy and
- * gallery are all demo content. Add or remove a cafe by editing this list and
- * the `CafeId` union below.
+ * TEMPLATE: two fictional venues, a bakery and a kitchen. Names, phones,
+ * addresses, hours, copy and gallery are all demo content. Add or remove a
+ * cafe by editing this list and the `CafeId` union below.
  */
 import type { HoursEntry } from '@/lib/hours';
 
-export type CafeId = 'kitchen' | 'tearoom';
+export type CafeId = 'bakery' | 'kitchen';
 
 /** Monday first. Both demo cafes rest on Mondays. */
 function week(open: string, close: string): HoursEntry[] {
@@ -21,7 +21,7 @@ function week(open: string, close: string): HoursEntry[] {
 export type Cafe = {
   id: CafeId;
   name: string;
-  /** Used on menu labels, e.g. "Tea Room only". */
+  /** Used on menu labels, e.g. "Kitchen only". */
   shortName: string;
   description: string;
   image: string;
@@ -49,30 +49,30 @@ export type Cafe = {
 
 export const cafes: Cafe[] = [
   {
-    id: 'kitchen',
-    name: 'Willow Lane Kitchen',
-    shortName: 'Kitchen',
+    id: 'bakery',
+    name: 'Corner House Bakery',
+    shortName: 'Bakery',
     description:
-      'Easy, all-day comfort food and a pot of something hot. Come for soups, pies, pasta and fish and chips, and stay for an iced soda or a matcha latte with friends.',
-    image: '/images/kitchen-1.svg',
-    imageAlt: 'A pot of tea poured into a floral cup',
-    tagline: 'Hearty lunches and a long list of drinks.',
+      'Coffee, fresh pastries and an easy breakfast from early morning. Grab something on the way to work, or stay a while with a flat white and a cinnamon bun.',
+    image: '/images/bakery-1.svg',
+    imageAlt: 'Croissants and a latte on a table',
+    tagline: 'Good coffee and something fresh from the oven.',
     story: [
-      'Willow Lane Kitchen is where we go for a proper lunch. Lasagna straight from the oven, chicken pie under a golden crust, fish and chips with tartar sauce, and a bowl of stew on a rainy afternoon.',
-      'There is always a teapot on the go, and a long list of drinks for anyone just popping in: loose-leaf teas, lattes, hot chocolate piled with marshmallows, matcha and iced sodas.',
+      'Corner House Bakery opens early. The first trays of croissants, buns and loaves come out of the oven before the doors open, and the coffee machine is warm by the time the first regulars arrive.',
+      'Come in for a quick coffee and a pastry, a slice of cake in the afternoon, or a loaf to take home. There is a simple breakfast menu too, served until the kitchen next door takes over.',
     ],
     highlights: [
-      { title: 'Hearty mains', body: 'Lasagna, pies, stew and fish and chips from our kitchen.' },
-      { title: 'Lighter bites', body: 'Sandwiches, quiche, soup and garlic bread for smaller appetites.' },
-      { title: 'Something to sip', body: 'Loose-leaf teas, coffee, matcha, hot chocolate and iced sodas.' },
+      { title: 'Baked every morning', body: 'Croissants, buns, cookies and loaves, made here each day.' },
+      { title: 'Coffee done properly', body: 'Espresso drinks, filter coffee and teas, with plant milks on request.' },
+      { title: 'The cake counter', body: 'Layer cakes, tarts and slices that change with the week.' },
     ],
     gallery: [
-      { src: '/images/kitchen-1.svg', alt: 'A pot of tea poured into a floral cup' },
-      { src: '/images/kitchen-2.svg', alt: 'A plate of fish and chips with a teapot behind' },
-      { src: '/images/kitchen-3.svg', alt: 'A slice of lasagna with salad' },
-      { src: '/images/kitchen-4.svg', alt: 'Hot chocolate topped with marshmallows' },
-      { src: '/images/kitchen-5.svg', alt: 'A golden chicken pie with salad' },
-      { src: '/images/kitchen-6.svg', alt: 'A bowl of stew with garlic bread' },
+      { src: '/images/bakery-1.svg', alt: 'Croissants and a latte on a table' },
+      { src: '/images/bakery-2.svg', alt: 'The pastry counter with rows of pastries and cakes' },
+      { src: '/images/bakery-3.svg', alt: 'A slice of layer cake on a plate' },
+      { src: '/images/bakery-4.svg', alt: 'A loaf of sourdough with a few slices cut' },
+      { src: '/images/bakery-5.svg', alt: 'A flat white and a cinnamon bun' },
+      { src: '/images/bakery-6.svg', alt: 'Cookies and muffins on a tray' },
     ],
     phone: { display: '03-0000 0001', href: '+60300000001' }, // placeholder
     hours: week('08:00', '19:00'),
@@ -85,30 +85,30 @@ export const cafes: Cafe[] = [
     },
   },
   {
-    id: 'tearoom',
-    name: 'Willow Lane Tea Room',
-    shortName: 'Tea Room',
+    id: 'kitchen',
+    name: 'Corner House Kitchen',
+    shortName: 'Kitchen',
     description:
-      'Our English tea room, with mismatched teapots on the shelves. Settle in for warm scones with clotted cream, a slice of cake and a proper afternoon tea.',
-    image: '/images/tearoom-1.svg',
-    imageAlt: 'Cream tea: two scones with clotted cream and jam beside a teapot',
-    tagline: 'Floral china and a cake counter worth the trip.',
+      'Relaxed, all-day plates from lunchtime on: big breakfasts, bowls, sandwiches and pasta, with a full drinks list. Good for a quick lunch or a long catch-up.',
+    image: '/images/kitchen-1.svg',
+    imageAlt: 'A breakfast plate with a cup of coffee',
+    tagline: 'Generous plates and a table for everyone.',
     story: [
-      'Willow Lane Tea Room is our English tea room: floral china, mismatched teapots on the shelves and a cake counter that is hard to walk past.',
-      'Come for a cream tea of warm scones with clotted cream and jam, pick something from the cake counter, or settle in with a slice of honey cake. There is lunch too, like our herb carbonara.',
+      'Corner House Kitchen is where we cook. Breakfast plates that run all day, fresh bowls and salads, sandwiches on good bread, a couple of pastas and a soup that changes with the season.',
+      'The tables are big enough for friends, families and laptops alike, and the drinks list covers everything from coffee and tea to iced drinks and fresh juice.',
     ],
     highlights: [
-      { title: 'Cream tea', body: 'Two homemade scones with clotted cream and jam, and a pot of tea.' },
-      { title: 'The cake counter', body: 'Small cakes, pavlovas and whole cakes by the slice.' },
-      { title: 'Afternoon tea', body: 'Tiers of sandwiches, scones and sweets. Ask us about the day’s set.' },
+      { title: 'All-day breakfast', body: 'Eggs, toast and the works, served until closing.' },
+      { title: 'Fresh and filling', body: 'Grain bowls, salads, soups and sandwiches for lighter appetites.' },
+      { title: 'Plenty to drink', body: 'Coffee, tea, iced drinks, sodas and fresh juice.' },
     ],
     gallery: [
-      { src: '/images/tearoom-1.svg', alt: 'Cream tea: two scones with clotted cream and jam beside a teapot' },
-      { src: '/images/tearoom-2.svg', alt: 'The cake counter with labelled cakes on tiered trays' },
-      { src: '/images/tearoom-3.svg', alt: 'A layered honey cake with a slice served beside it' },
-      { src: '/images/tearoom-4.svg', alt: 'Mini pavlovas topped with cream and berries' },
-      { src: '/images/tearoom-5.svg', alt: 'A bowl of pasta with a pot of tea' },
-      { src: '/images/tearoom-6.svg', alt: 'A three-tier afternoon tea stand' },
+      { src: '/images/kitchen-1.svg', alt: 'A breakfast plate with a cup of coffee' },
+      { src: '/images/kitchen-2.svg', alt: 'A bowl of pasta' },
+      { src: '/images/kitchen-3.svg', alt: 'A grain bowl with vegetables' },
+      { src: '/images/kitchen-4.svg', alt: 'A sandwich with fries' },
+      { src: '/images/kitchen-5.svg', alt: 'A bowl of soup with bread' },
+      { src: '/images/kitchen-6.svg', alt: 'Iced drinks in tall glasses' },
     ],
     phone: { display: '03-0000 0002', href: '+60300000002' }, // placeholder
     hours: week('11:00', '19:00'),

@@ -44,7 +44,7 @@ export function restaurantSchema() {
         url: `${site.url}${cafePath(cafe)}`,
         parentOrganization: { '@id': `${site.url}/#brand` },
         telephone: cafe.phone.href,
-        servesCuisine: ['Afternoon Tea', 'British', 'Brunch', 'Desserts'],
+        servesCuisine: ['Coffee', 'Breakfast', 'Brunch', 'Bakery', 'Desserts'],
         priceRange: site.priceRange,
         image: cafe.gallery.map((photo) => `${site.url}${photo.src}`),
         address: postalAddress(cafe),
