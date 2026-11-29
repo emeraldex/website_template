@@ -10,7 +10,7 @@ export function EventCard({ event, compact = false }: { event: CafeEvent; compac
   const almostGone = event.spotsLeft <= Math.ceil(event.capacity * 0.25);
 
   return (
-    <article className="plate scallop-top group relative flex h-full flex-col overflow-hidden p-0">
+    <article className="plate group relative flex h-full flex-col overflow-hidden p-0">
       <div className={cx('relative w-full overflow-hidden', compact ? 'aspect-[16/9]' : 'aspect-[3/2]')}>
         <Image
           src={event.image}

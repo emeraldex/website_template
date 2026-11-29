@@ -193,7 +193,7 @@ export default function AboutPage() {
       {/* ------------------------------------------------ closing CTA */}
       <section className="section pt-0">
         <div className="shell">
-          <Reveal className="plate scallop-top p-10 text-center sm:p-14">
+          <Reveal className="plate p-10 text-center sm:p-14">
             <CupIcon className="mx-auto h-12 w-12 text-secondary-deep" />
             <h2 className="mt-6 text-3xl leading-tight sm:text-[2.4rem]">
               Come and say hello.

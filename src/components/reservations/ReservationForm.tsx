@@ -125,7 +125,7 @@ export function ReservationForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="plate scallop-top p-7 sm:p-10">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="plate p-7 sm:p-10">
       <fieldset className="border-0 p-0">
         <legend className="label text-secondary-deep">Step one · when and how many</legend>
 

@@ -73,39 +73,9 @@
     @apply font-sans text-[0.68rem] uppercase tracking-label text-ink-soft;
   }
 
-  /* A "china plate" card — soft, round, gently lifted. */
+  /* A card — soft, round, gently lifted. */
   .plate {
     @apply rounded-card border border-secondary/25 bg-paper shadow-soft;
-  }
-
-  /* Lace-inspired scalloped top edge, drawn with gradients (no textures). */
-  .scallop-top {
-    position: relative;
-  }
-  .scallop-top::before {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    top: -11px;
-    height: 12px;
-    background:
-      radial-gradient(circle at 11px 12px, rgb(var(--paper)) 10.5px, transparent 11px)
-      0 0 / 22px 12px repeat-x;
-    filter: drop-shadow(0 -1px 0 rgb(var(--secondary) / 0.3));
-    pointer-events: none;
-  }
-
-  /* Scalloped bottom hem for hero/section wash blocks. */
-  .scallop-bottom::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    bottom: -1px;
-    height: 16px;
-    background:
-      radial-gradient(circle at 14px 0, rgb(var(--canvas)) 13px, transparent 13.5px)
-      0 0 / 28px 16px repeat-x;
-    pointer-events: none;
   }
 
   .hairline {

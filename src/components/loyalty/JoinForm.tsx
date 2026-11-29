@@ -38,7 +38,7 @@ export function JoinForm() {
       id="join"
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="plate scallop-top scroll-mt-28 p-7 sm:p-10"
+      className="plate scroll-mt-28 p-7 sm:p-10"
     >
       <div className="flex items-center gap-3">
         <span className="grid h-11 w-11 place-items-center rounded-full border border-secondary/40 bg-secondary-soft text-secondary-deep">

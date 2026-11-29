@@ -9,7 +9,7 @@ export function VisitStrip() {
   return (
     <section className="section">
       <div className="shell">
-        <Reveal className="plate scallop-top overflow-hidden p-0">
+        <Reveal className="plate overflow-hidden p-0">
           <div className="grid lg:grid-cols-2">
             <div className="p-8 sm:p-12">
               <p className="label text-secondary-deep">Come and find us</p>

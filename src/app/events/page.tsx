@@ -52,7 +52,7 @@ export default function EventsPage() {
         {list.length > 0 ? (
           <EventsExplorer events={list} initialMonth={list[0].date} />
         ) : (
-          <div className="plate scallop-top mx-auto max-w-2xl p-10 text-center sm:p-14">
+          <div className="plate mx-auto max-w-2xl p-10 text-center sm:p-14">
             <CakeIcon className="mx-auto h-12 w-12 text-secondary-deep" />
             <h2 className="mt-6 font-serif text-3xl leading-tight">Nothing on the calendar just yet.</h2>
             <p className="mx-auto mt-4 max-w-md text-ink-soft">

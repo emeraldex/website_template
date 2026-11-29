@@ -83,7 +83,7 @@ export function MenuCard({
   return (
     <article
       className={cx(
-        'plate scallop-top group relative h-full p-5 transition-all duration-500',
+        'plate group relative h-full p-5 transition-all duration-500',
         clickable && 'hover:-translate-y-1 hover:shadow-lift focus-within:-translate-y-1',
       )}
     >

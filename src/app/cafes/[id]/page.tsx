@@ -138,7 +138,7 @@ export default function CafePage({ params }: { params: { id: string } }) {
           <Reveal delay={0.1}>
             <aside
               aria-labelledby="visit-heading"
-              className="plate scallop-top overflow-hidden p-0 lg:sticky lg:top-28"
+              className="plate overflow-hidden p-0 lg:sticky lg:top-28"
             >
               <div className="p-7">
                 <h2 id="visit-heading" className="label text-secondary-deep">
@@ -236,7 +236,7 @@ export default function CafePage({ params }: { params: { id: string } }) {
             <Reveal>
               <Link
                 href={cafePath(other)}
-                className="plate scallop-top group grid items-center gap-6 p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift sm:grid-cols-[14rem_1fr_auto] sm:p-6"
+                className="plate group grid items-center gap-6 p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift sm:grid-cols-[14rem_1fr_auto] sm:p-6"
               >
                 <span className="relative block aspect-[4/3] overflow-hidden rounded-tile bg-canvas-deep">
                   <Image

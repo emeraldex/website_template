@@ -36,7 +36,7 @@ export default function CafesPage() {
                 {/* The whole pane is one link to the cafe's own page. */}
                 <Link
                   href={cafePath(cafe)}
-                  className="plate scallop-top group flex h-full flex-col p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift focus-visible:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:p-6"
+                  className="plate group flex h-full flex-col p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift focus-visible:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:p-6"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-tile bg-canvas-deep">
                     <Image

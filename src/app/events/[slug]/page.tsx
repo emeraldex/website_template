@@ -162,7 +162,7 @@ export default function EventDetailPage({ params }: Params) {
           </div>
 
           <aside className="lg:sticky lg:top-28 lg:h-fit">
-            <div className="plate scallop-top p-7">
+            <div className="plate p-7">
               <h2 className="font-serif text-xl">What is included</h2>
               <ul className="mt-5 space-y-3">
                 {event.includes.map((line) => (

@@ -94,7 +94,7 @@ export function MemberDashboard() {
     <div>
       <div className="grid gap-7 lg:grid-cols-[1.1fr_1fr]">
         {/* ------------------------------------------------ points card */}
-        <div className="plate scallop-top p-8 sm:p-10">
+        <div className="plate p-8 sm:p-10">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="label text-secondary-deep">{site.brand.loyaltyName} member</p>

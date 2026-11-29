@@ -193,7 +193,7 @@ export default function ContactPage() {
       {/* ------------------------------------------------ CTA */}
       <section className="section">
         <div className="shell">
-          <Reveal className="plate scallop-top p-10 text-center sm:p-14">
+          <Reveal className="plate p-10 text-center sm:p-14">
             <h2 className="text-3xl leading-tight sm:text-[2.3rem]">Planning a celebration?</h2>
             <p className="mx-auto mt-4 max-w-lg text-ink-soft">
               Book a private event at either cafe: birthdays, showers, team lunches and family

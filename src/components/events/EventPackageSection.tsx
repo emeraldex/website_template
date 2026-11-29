@@ -96,7 +96,7 @@ export function EventPackageSection({
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="plate scallop-top h-full p-7 sm:p-8">
+            <div className="plate h-full p-7 sm:p-8">
               <h3 className="label text-secondary-deep">What&apos;s included</h3>
               <ul className="mt-5 space-y-3.5">
                 {pkg.services.map((service) => (

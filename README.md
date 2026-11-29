@@ -100,8 +100,8 @@ Three splits, each because one token cannot cover both jobs:
 
 Playfair Display for headings, Lato for body, both via `next/font`. Shared pieces:
 `Button`/`ButtonLink`, `SectionDivider`, `PageHeader`, `Reveal`, `Field`, `Tag`,
-`MenuCard`, `EventCard`. Recurring motifs — `.plate` cards, `.scallop-top`
-scalloped edges, line-art icon dividers (cup, mug, croissant, cake, sparkle) —
+`MenuCard`, `EventCard`. Recurring motifs — `.plate` cards and line-art icon
+dividers (cup, mug, croissant, cake, sparkle) —
 are components or utility classes, not one-offs.
 
 Primary buttons are paper-on-terracotta. `primary` is a deep tone, so dark text

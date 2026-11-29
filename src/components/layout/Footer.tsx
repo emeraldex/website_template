@@ -22,16 +22,6 @@ const socials = [
 export function Footer() {
   return (
     <footer className="relative mt-24 bg-ink text-paper/85">
-      {/* scalloped hem, drawn in the cream of the page above */}
-      <div
-        className="absolute inset-x-0 -top-[15px] h-4"
-        aria-hidden
-        style={{
-          background:
-            'radial-gradient(circle at 14px 16px, rgb(var(--ink)) 13px, transparent 13.5px) 0 0 / 28px 16px repeat-x',
-        }}
-      />
-
       <div className="shell py-16">
         <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr] lg:gap-16">
           <div>
