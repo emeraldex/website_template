@@ -35,8 +35,8 @@ export const site = {
     area: 'Old Town',
     city: 'Kuala Lumpur',
     // Each cafe's phone and opening hours live in cafes.ts.
-    email: 'hello@example.com',
-    reservationsEmail: 'events@example.com',
+    email: 'hi@mycafe.com',
+    reservationsEmail: 'hi@mycafe.com',
     /**
      * WhatsApp number that receives booking requests, digits only with the
      * country code — e.g. '60123456789'. While empty, the booking flow says
