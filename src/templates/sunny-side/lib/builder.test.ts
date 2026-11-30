@@ -15,43 +15,43 @@ const plain: Stack = { base: 'buttermilk', height: 2, toppings: [], sauces: [], 
 
 describe('stack price', () => {
   it('starts at the base price for a plain two-stack', () => {
-    expect(totalCents(plain)).toBe(1200);
-    expect(priceLines(plain)).toEqual([{ label: '2-pancake stack', cents: 1200 }]);
+    expect(totalCents(plain)).toBe(2200);
+    expect(priceLines(plain)).toEqual([{ label: '2-pancake stack', cents: 2200 }]);
   });
 
-  it('adds $3 per extra pancake', () => {
-    expect(totalCents({ ...plain, height: 5 })).toBe(2100);
+  it('adds RM 3 per extra pancake', () => {
+    expect(totalCents({ ...plain, height: 5 })).toBe(3100);
   });
 
   it('adds the batter surcharge as its own line', () => {
     const lines = priceLines({ ...plain, base: 'matcha' });
-    expect(lines[1]).toEqual({ label: 'Matcha batter', cents: 150 });
-    expect(totalCents({ ...plain, base: 'matcha' })).toBe(1350);
+    expect(lines[1]).toEqual({ label: 'Matcha batter', cents: 250 });
+    expect(totalCents({ ...plain, base: 'matcha' })).toBe(2450);
   });
 
   it('includes the first sauce and charges for the second', () => {
     const stack = { ...plain, sauces: ['maple', 'berry'] };
     expect(priceLines(stack).slice(1)).toEqual([
       { label: 'Maple syrup', cents: 0, note: 'included' },
-      { label: 'Berry coulis (extra sauce)', cents: 100 },
+      { label: 'Berry coulis (extra sauce)', cents: 200 },
     ]);
-    expect(totalCents(stack)).toBe(1300);
+    expect(totalCents(stack)).toBe(2400);
   });
 
   it('adds toppings and the side without floating-point drift', () => {
     const stack: Stack = {
       base: 'red-velvet',
       height: 4,
-      toppings: ['berries', 'banana', 'sprinkles', 'bacon'],
+      toppings: ['berries', 'banana', 'sprinkles', 'beef-bacon'],
       sauces: ['caramel'],
       side: 'iced-latte',
     };
-    // 12 + 2×3 + 1.5 + (2.5 + 1.5 + 1 + 4.5) + 0 + 6 = 35
-    expect(totalCents(stack)).toBe(3500);
+    // 22 + 2×3 + 2.5 + (4.5 + 2.5 + 2 + 7.5) + 0 + 8 = 55
+    expect(totalCents(stack)).toBe(5500);
   });
 
   it('ignores unknown ids and clamps the height', () => {
-    expect(totalCents({ ...plain, toppings: ['nope'], height: 9 })).toBe(2100);
+    expect(totalCents({ ...plain, toppings: ['nope'], height: 9 })).toBe(3100);
     expect(clampHeight(1)).toBe(2);
     expect(clampHeight(7)).toBe(5);
   });
@@ -87,7 +87,8 @@ describe('summary', () => {
     expect(text).toContain('Toppings: Mixed berries, Whipped cream');
     expect(text).toContain('Sauces: Maple syrup');
     expect(text).toContain('Side: none');
-    expect(text).toContain('Total: $19.00');
+    // 22 + 3 + 4.5 + 3 = 32.50; en-MY writes "RM" then a non-breaking space.
+    expect(text).toContain('Total: RM\u00a032.50');
   });
 
   it('gives each fresh stack its own arrays', () => {

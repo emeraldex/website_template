@@ -70,9 +70,10 @@ export default function MenuPage() {
 
       <div className="ss-shell pt-4">
         <MenuBrowser />
+        {/* TEMPLATE: if you charge SST or a service charge, say so here (e.g. "Prices exclude 6% SST"). */}
         <p className="mt-10 max-w-2xl text-sm text-ink-soft">
           Badges are a guide, not a guarantee: our kitchen handles nuts, gluten, dairy and eggs. Tell us about
-          allergies when you order. Prices in Australian dollars.
+          allergies when you order. Prices in Malaysian ringgit (RM).
         </p>
       </div>
 

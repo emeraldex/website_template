@@ -33,7 +33,7 @@ export const art = {
   },
   pancakes: food('pancakes', 'Illustration of a stack of pancakes with a pat of butter, maple syrup and blueberries on a plate.'),
   waffles: food('waffles', 'Illustration of a golden waffle topped with whipped cream and a strawberry.'),
-  eggPlate: food('egg-plate', 'Illustration of a plate with a sunny-side-up egg, a slice of toast and two strips of bacon.'),
+  eggPlate: food('egg-plate', 'Illustration of a plate with a sunny-side-up egg, a slice of toast and two grilled chicken sausages.'),
   avoToast: food('avo-toast', 'Illustration of a slice of sourdough toast topped with smashed avocado and chilli flakes.'),
   shakshuka: food('shakshuka', 'Illustration of a skillet of red tomato sauce with three baked eggs and green herbs.'),
   burrito: food('burrito', 'Illustration of a breakfast burrito wrapped in foil, cut open to show egg, beans and salsa.'),

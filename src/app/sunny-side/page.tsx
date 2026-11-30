@@ -29,8 +29,8 @@ const grams = [art.gram1, art.gram2, art.gram3, art.gram4];
 const familyPerks = [
   { emoji: '🪑', text: 'High chairs and booster seats, just tick the box when you book' },
   { emoji: '🥞', text: 'Mini stacks and babyccinos on the kids menu' },
-  { emoji: '🛝', text: 'Room for prams, plus crayons at the counter' },
-  { emoji: '🐶', text: 'Dogs welcome on the sunny patio' },
+  { emoji: '🛝', text: 'Room for strollers, plus crayons at the counter' },
+  { emoji: '🤲', text: 'Muslim-friendly: no pork, no alcohol, and a surau a short walk away' },
 ];
 
 export default function HomePage() {
@@ -44,9 +44,16 @@ export default function HomePage() {
           <Pop className="ss-area-hero">
             <section className="ss-tile flex flex-col bg-secondary sm:min-h-[30rem] lg:min-h-[34rem]" aria-labelledby="ss-hero-title">
               <div className="relative z-10 max-w-[34rem] p-6 sm:p-9">
-                <Sticker tone="paper" rotate={-4}>
-                  ☀️ {site.contact.suburb}, {site.contact.city}
-                </Sticker>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Sticker tone="paper" rotate={-4}>
+                    ☀️ {site.contact.suburbShort}, {site.contact.city}
+                  </Sticker>
+                  {/* TEMPLATE: keep only if `site.halal` is true for your kitchen. */}
+                  <Sticker tone="mint" rotate={3}>
+                    <span title={site.halal}>✓ {site.halalBadge}</span>
+                    <span className="sr-only">: {site.halal}</span>
+                  </Sticker>
+                </div>
                 <h1 id="ss-hero-title" className="mt-5 text-[2.7rem] leading-[0.98] sm:text-6xl lg:text-[4.1rem]">
                   Brunch all day, <span className="ss-highlight">dessert</span> all the time.
                 </h1>

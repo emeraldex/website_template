@@ -19,6 +19,21 @@ export function Footer() {
               <span className="font-serif text-3xl font-semibold text-secondary">{site.name}</span>
             </p>
             <p className="mt-4 max-w-xs text-lg">{site.tagline}</p>
+            {/* TEMPLATE: keep only if `site.halal` is true for your kitchen. */}
+            <p
+              className="mt-4 inline-flex max-w-xs items-start gap-2 rounded-2xl border-2 px-3 py-2 text-sm font-semibold"
+              style={{ borderColor: 'rgb(var(--mint))' }}
+            >
+              <span aria-hidden style={{ color: 'rgb(var(--mint))' }}>
+                ✓
+              </span>
+              <span>
+                <span className="font-bold" style={{ color: 'rgb(var(--mint))' }}>
+                  {site.halalBadge}.
+                </span>{' '}
+                {site.halal}
+              </span>
+            </p>
           </div>
 
           <div>
@@ -76,7 +91,7 @@ export function Footer() {
           </div>
         </div>
         <p className="ss-shell mt-12 text-sm text-[#B9BBCC]">
-          © {site.established}–present {site.name}. A demo template: the cafe, address, menu, prices and reviews are
+          © {site.established}–present {site.name}. A demo template: the cafe, address, menu, prices, halal statement and reviews are
           made up.
         </p>
       </div>

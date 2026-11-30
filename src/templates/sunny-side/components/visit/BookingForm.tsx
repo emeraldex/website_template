@@ -416,7 +416,7 @@ export function BookingForm() {
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel"
-                placeholder="0400 000 000"
+                placeholder="012-345 6789"
                 className={fieldClass}
                 aria-invalid={errors.phone ? true : undefined}
                 aria-describedby={errors.phone ? 'ss-phone-error' : undefined}
@@ -432,7 +432,7 @@ export function BookingForm() {
                 id="ss-notes"
                 rows={3}
                 className={cx(fieldClass, 'resize-y')}
-                placeholder="Birthday, allergies, a pram…"
+                placeholder="Birthday, allergies, a stroller…"
                 aria-invalid={errors.notes ? true : undefined}
                 aria-describedby={errors.notes ? 'ss-notes-error' : undefined}
                 {...register('notes')}

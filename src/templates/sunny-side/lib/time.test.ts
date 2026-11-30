@@ -19,13 +19,21 @@ const at = (date: string, time: string): CafeNow => {
 
 describe('cafeNow', () => {
   it('reads the wall clock in the cafe time zone, not UTC', () => {
-    // 22:30 UTC on Sunday 6 Dec is 09:30 Monday 7 Dec in Melbourne (AEDT, UTC+11).
-    const now = cafeNow(new Date('2026-12-06T22:30:00Z'), 'Australia/Melbourne');
-    expect(now).toEqual({ date: '2026-12-07', weekday: 0, minutes: 9 * 60 + 30 });
+    // 22:30 UTC on Sunday 6 Dec is 06:30 Monday 7 Dec in Kuala Lumpur (MYT, UTC+8, no DST).
+    const now = cafeNow(new Date('2026-12-06T22:30:00Z'), 'Asia/Kuala_Lumpur');
+    expect(now).toEqual({ date: '2026-12-07', weekday: 0, minutes: 6 * 60 + 30 });
+  });
+
+  it('defaults to the cafe time zone (UTC+8 all year round)', () => {
+    // 00:30 UTC on Monday 7 Dec is 08:30 the same morning in Kuala Lumpur.
+    expect(cafeNow(new Date('2026-12-07T00:30:00Z'))).toEqual({ date: '2026-12-07', weekday: 0, minutes: 8 * 60 + 30 });
+    // No daylight saving: mid-year is the same offset.
+    expect(cafeNow(new Date('2027-06-07T00:30:00Z')).minutes).toBe(8 * 60 + 30);
   });
 
   it('handles midnight without reporting hour 24', () => {
-    const now = cafeNow(new Date('2026-12-06T13:00:00Z'), 'Australia/Melbourne');
+    // 16:00 UTC on 6 Dec is midnight on 7 Dec in Kuala Lumpur.
+    const now = cafeNow(new Date('2026-12-06T16:00:00Z'), 'Asia/Kuala_Lumpur');
     expect(now.minutes).toBe(0);
     expect(now.date).toBe('2026-12-07');
   });

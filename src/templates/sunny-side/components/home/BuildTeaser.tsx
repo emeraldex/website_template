@@ -9,9 +9,9 @@ import type { Stack } from '@/templates/sunny-side/lib/builder';
 const DEMOS: Stack[] = [
   { base: 'buttermilk', height: 3, toppings: ['berries', 'cream'], sauces: ['maple'], side: 'none' },
   { base: 'matcha', height: 4, toppings: ['banana', 'coconut'], sauces: ['caramel'], side: 'iced-latte' },
-  { base: 'chocolate', height: 2, toppings: ['marshmallow', 'sprinkles'], sauces: ['fudge'], side: 'babyccino' },
+  { base: 'chocolate', height: 2, toppings: ['mochi', 'sprinkles'], sauces: ['fudge'], side: 'babyccino' },
   { base: 'red-velvet', height: 5, toppings: ['cream', 'berries', 'sprinkles'], sauces: ['berry'], side: 'fruit' },
-  { base: 'buckwheat', height: 3, toppings: ['egg', 'bacon'], sauces: ['maple'], side: 'hashbrown' },
+  { base: 'buckwheat', height: 3, toppings: ['egg', 'beef-bacon'], sauces: ['maple'], side: 'hashbrown' },
 ];
 
 export function BuildTeaser({ className }: { className?: string }) {

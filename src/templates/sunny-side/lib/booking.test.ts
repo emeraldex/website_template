@@ -74,7 +74,7 @@ const valid: BookingInput = {
   seating: 'patio',
   highChair: true,
   name: 'Sam Example',
-  phone: '0400 000 000',
+  phone: '012-345 6789',
   notes: 'Birthday!',
 };
 
@@ -100,8 +100,8 @@ describe('WhatsApp hand-off', () => {
   });
 
   it('builds a wa.me link with the message encoded', () => {
-    const link = whatsappLink('Hi there & thanks', '+61 400 000 000');
-    expect(link).toBe('https://wa.me/61400000000?text=Hi%20there%20%26%20thanks');
+    const link = whatsappLink('Hi there & thanks', '+60 12-345 6789');
+    expect(link).toBe('https://wa.me/60123456789?text=Hi%20there%20%26%20thanks');
   });
 
   it('writes a message with every detail the cafe needs', () => {
@@ -111,7 +111,7 @@ describe('WhatsApp hand-off', () => {
     expect(text).toContain('Party: 4 guests');
     expect(text).toContain('Seating: Patio');
     expect(text).toContain('High chair needed: yes');
-    expect(text).toContain('Phone: 0400 000 000');
+    expect(text).toContain('Phone: 012-345 6789');
     expect(text).toContain('Notes: Birthday!');
   });
 

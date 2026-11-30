@@ -53,8 +53,9 @@ const F = {
   avoDeep: '#5E9E3C',
   bread: '#E9B872',
   crumb: '#F8DDA6',
-  bacon: '#E0645A',
-  baconFat: '#FFC2B4',
+  sausage: '#D9824A',
+  sausageShine: '#F6C08E',
+  grill: '#8E4A24',
   yolk: '#FFB627',
   choc: '#6B3F2A',
   chocTop: '#86553A',
@@ -230,12 +231,16 @@ function friedEgg(r, rad = 120, face = false) {
     detail(c, face ? smile(rad * 0.08, rad * 0.02, rad * 0.2) : `<ellipse cx="${f(-rad * 0.08)}" cy="${f(-rad * 0.2)}" rx="${f(rad * 0.12)}" ry="${f(rad * 0.08)}" fill="${P.white}"/>`);
 }
 
-function bacon(len = 220) {
-  const d = `M${-len / 2} 0q${len / 8}-28 ${len / 4} 0t${len / 4} 0t${len / 4} 0t${len / 4} 0`;
+/** A grilled chicken sausage: a fat capsule with grill marks and a highlight. */
+function sausage(len = 200) {
+  const half = len / 2;
   return (c) =>
-    `<path d="${d}" fill="none" stroke="${INK}" stroke-width="50" stroke-linecap="round"/>` +
-    `<path d="${d}" fill="none" stroke="${c(F.bacon)}" stroke-width="36" stroke-linecap="round"/>` +
-    detail(c, `<path d="${d}" fill="none" stroke="${F.baconFat}" stroke-width="9" stroke-linecap="round"/>`);
+    `<rect x="${-half}" y="-22" width="${len}" height="44" rx="22" fill="${c(F.sausage)}" ${line}/>` +
+    detail(
+      c,
+      `<path d="M${-half + 26} -9h${len - 70}" stroke="${F.sausageShine}" stroke-width="7" stroke-linecap="round"/>` +
+        [-0.25, 0, 0.25].map((t) => `<path d="M${f(t * len - 8)} 14l16-26" stroke="${F.grill}" stroke-width="6" stroke-linecap="round"/>`).join(''),
+    );
 }
 
 function eggPlate(seed) {
@@ -246,8 +251,8 @@ function eggPlate(seed) {
     detail(c, `<circle r="190" fill="none" stroke="${P.mint}" stroke-width="8"/>`) +
     g(-95, 40, 1, -18, toast()(c)) +
     g(70, -40, 1, 0, egg(c)) +
-    g(60, 130, 0.8, 8, bacon()(c)) +
-    g(70, 170, 0.8, 4, bacon()(c));
+    g(60, 128, 0.8, 8, sausage()(c)) +
+    g(70, 172, 0.8, 4, sausage()(c));
 }
 
 function toast() {

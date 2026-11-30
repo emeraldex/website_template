@@ -7,14 +7,21 @@ const currency = new Intl.NumberFormat(site.locale, {
   maximumFractionDigits: 2,
 });
 
-/** "$12.50" (en-AU formats AUD with a plain $ sign). */
+const wholeCurrency = new Intl.NumberFormat(site.locale, {
+  style: 'currency',
+  currency: site.currency,
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
+});
+
+/** "RM 12.50" (en-MY puts a non-breaking space after "RM"). */
 export function formatPrice(amount: number) {
   return currency.format(amount);
 }
 
-/** Menu prices: "$19", or "$5.50" when there are cents. */
+/** Menu prices: "RM 26", or "RM 5.50" when there are sen. */
 export function formatMenuPrice(amount: number) {
-  return Number.isInteger(amount) ? `$${amount}` : formatPrice(amount);
+  return Number.isInteger(amount) ? wholeCurrency.format(amount) : formatPrice(amount);
 }
 
 /** "8am", "4.30pm" from "08:00" / "16:30". */

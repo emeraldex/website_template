@@ -59,13 +59,13 @@ export function dateChipParts(iso: string) {
 
 export const seatingOptions = [
   { id: 'indoor', label: 'Indoors', emoji: '🪴', hint: 'Cosy booths by the window' },
-  { id: 'patio', label: 'Patio', emoji: '☀️', hint: 'Sunny, dog-friendly' },
+  { id: 'patio', label: 'Patio', emoji: '☀️', hint: 'Bright and breezy, with ceiling fans' },
   { id: 'any', label: 'No preference', emoji: '🤷', hint: 'Wherever is free' },
 ] as const;
 
 export type SeatingId = (typeof seatingOptions)[number]['id'];
 
-/** Australian-ish phone numbers, loosely: 8–15 digits once spaces, dashes and brackets are dropped. */
+/** Malaysian-style phone numbers, loosely: 8–15 digits once spaces, dashes and brackets are dropped. */
 const phonePattern = /^\+?[\d\s()-]+$/;
 
 export const bookingSchema = z.object({

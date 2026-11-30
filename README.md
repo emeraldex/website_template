@@ -64,6 +64,17 @@ and don't use `@tailwind` or `@layer` outside `globals.css`.
 bottom-left corner leads back to the picker
 ([`src/templates/gallery/TemplateSwitcher.tsx`](src/templates/gallery/TemplateSwitcher.tsx)).
 
+### Halal and Muslim-friendly content
+
+All three templates are written for the Malaysian market: every demo cafe is
+in Kuala Lumpur, prices are in ringgit, and every menu, illustration and page
+is halal and Muslim-friendly (no pork, no alcohol, no non-halal gelatine, no
+pet-friendly messaging). Each template's `data/site.ts` has a `halal`
+statement that is shown on the site. **Keep it only if it is true for the
+cafe**, name the real certification (for example JAKIM) if there is one, and
+never imply a certificate the cafe does not hold. Ember and Sunny Side have
+tests that fail if pork, alcohol or similar words creep back into the menu.
+
 ### Using one template as a real cafe's site
 
 1. Copy the template's three folders (`src/app/<slug>/`,
@@ -297,8 +308,8 @@ Per-page metadata and Open Graph tags, a generated OG share card
 # Ember
 
 A dark, typographic site for a specialty coffee roastery and late-night
-espresso bar, at `/ember`. Demo brand: Ember Coffee Roasters in Collingwood,
-Melbourne (fictional address, AUD prices, `Australia/Melbourne` time).
+espresso bar, at `/ember`. Demo brand: Ember Coffee Roasters in Bangsar,
+Kuala Lumpur (fictional address, prices in RM, `Asia/Kuala_Lumpur` time).
 
 | Route | What it does |
 | --- | --- |
@@ -323,8 +334,8 @@ comes from `scripts/placeholders-ember.mjs`.
 # Sunny Side
 
 A bright, sticker-style site for a single brunch and dessert cafe, at
-`/sunny-side`. Demo brand: Sunny Side Cafe in Fitzroy, Melbourne (fictional
-address, AUD prices, `Australia/Melbourne` time).
+`/sunny-side`. Demo brand: Sunny Side Cafe in Taman Tun Dr Ismail (TTDI),
+Kuala Lumpur (fictional address, prices in RM, `Asia/Kuala_Lumpur` time).
 
 | Route | What it does |
 | --- | --- |

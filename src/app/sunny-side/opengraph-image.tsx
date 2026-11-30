@@ -61,7 +61,7 @@ export default async function OpenGraphImage() {
               transform: 'rotate(-4deg)',
             }}
           >
-            {`Brunch & dessert · ${site.contact.suburb}`}
+            {`Brunch & dessert · ${site.contact.city}`}
           </div>
           <div style={{ fontSize: 104, fontWeight: 800, lineHeight: 1, marginTop: 28, letterSpacing: -2 }}>{site.name}</div>
           <div style={{ fontSize: 40, fontWeight: 600, marginTop: 20 }}>{site.tagline}</div>

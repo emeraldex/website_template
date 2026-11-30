@@ -14,7 +14,7 @@ import { formatPrice } from '@/templates/sunny-side/lib/format';
 
 /**
  * Price maths and rules for the build-your-own stack. Prices are summed in
- * whole cents so a stack never costs $17.499999.
+ * whole sen (cents) so a stack never costs RM 27.499999.
  */
 
 export type Stack = {
@@ -107,5 +107,5 @@ export function stackSummary(stack: Stack) {
   ].join('\n');
 }
 
-/** "From $12" for teasers. */
+/** "RM 22.00", the price of the smallest plain stack, for teasers. */
 export const startingPrice = () => formatPrice(stackPricing.basePrice);

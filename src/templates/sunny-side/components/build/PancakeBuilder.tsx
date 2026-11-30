@@ -38,7 +38,7 @@ const STEPS = [
 ] as const;
 
 const money = (cents: number) => formatPrice(cents / 100);
-const plus = (dollars: number) => (dollars > 0 ? `+${formatPrice(dollars)}` : 'included');
+const plus = (amount: number) => (amount > 0 ? `+${formatPrice(amount)}` : 'included');
 
 function StepHeading({ n, title, hint }: { n: number; title: string; hint?: ReactNode }) {
   return (

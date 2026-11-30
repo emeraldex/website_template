@@ -135,24 +135,24 @@ function ToppingArt({ kind, x, y }: { kind: ToppingKind; x: number; y: number })
           ))}
         </g>
       );
-    case 'marshmallow':
+    case 'mochi':
       return (
         <g>
           {[-18, 0, 18].map((dx, i) => (
             <g key={dx}>
-              <rect x={x + dx - 10} y={y - 14 - (i % 2) * 6} width={20} height={18} rx={6} fill="#FFFFFF" {...thin} />
-              <rect x={x + dx - 10} y={y - 14 - (i % 2) * 6} width={20} height={7} rx={3} fill="#E0A030" />
+              <rect x={x + dx - 10} y={y - 14 - (i % 2) * 6} width={20} height={18} rx={8} fill={['#FFB4C8', '#FFFFFF', '#A8D98A'][i]} {...thin} />
+              <circle cx={x + dx - 3} cy={y - 9 - (i % 2) * 6} r={2.5} fill="#FFFFFF" />
             </g>
           ))}
         </g>
       );
-    case 'bacon': {
+    case 'beef-bacon': {
       const d = `M${x - 30} ${y}q8-10 15 0t15 0t15 0t15 0`;
       return (
         <g transform={`rotate(-12 ${x} ${y})`}>
           <path d={d} fill="none" stroke={INK} strokeWidth={17} strokeLinecap="round" />
-          <path d={d} fill="none" stroke="#E0645A" strokeWidth={11} strokeLinecap="round" />
-          <path d={d} fill="none" stroke="#FFC2B4" strokeWidth={3} strokeLinecap="round" />
+          <path d={d} fill="none" stroke="#A8442E" strokeWidth={11} strokeLinecap="round" />
+          <path d={d} fill="none" stroke="#E8A27E" strokeWidth={3} strokeLinecap="round" />
         </g>
       );
     }
@@ -209,7 +209,9 @@ function SideArt({ kind }: { kind: string }) {
           <ellipse cx={x} cy={y + 22} rx={46} ry={11} fill="#FFFFFF" {...ink} />
           <path d={`M${x - 30} ${y - 18}h60q0 40-30 40t-30-40Z`} fill="#7FDDB8" {...ink} />
           <ellipse cx={x} cy={y - 18} rx={30} ry={9} fill="#FFF8EC" {...thin} />
-          <rect x={x - 8} y={y - 32} width={16} height={14} rx={5} fill="#FFB4C8" {...thin} />
+          {[-12, -2, 9, 4, -7].map((dx, i) => (
+            <circle key={i} cx={x + dx} cy={y - 18 + (i % 2 ? -3 : 2)} r={2.5} fill="#6B3F2A" />
+          ))}
         </g>
       );
     case 'iced-latte':

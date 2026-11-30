@@ -5,6 +5,7 @@
  * quotes. Replace them with real reviews (with permission) before launch, or
  * remove the reviews tile. Never publish made-up reviews as genuine.
  */
+import { site } from '@/templates/sunny-side/data/site';
 
 export type Review = { quote: string; name: string; context: string; stars: 1 | 2 | 3 | 4 | 5 };
 
@@ -42,13 +43,29 @@ export const faqs: Faq[] = [
     id: 'kids',
     question: 'Are kids welcome?',
     answer:
-      'Always. We have high chairs, a kids menu with mini stacks and babyccinos, crayons at the counter and room for prams. Tick "high chair needed" when you book and we will have one waiting.',
+      'Always. We have high chairs, a kids menu with mini stacks and babyccinos, crayons at the counter and room for strollers. Tick "high chair needed" when you book and we will have one waiting.',
   },
   {
-    id: 'dogs',
-    question: 'Can I bring my dog?',
+    // TEMPLATE: demo answer built from `site.halal`. Keep it only if it is
+    // true for your kitchen. If you are halal-certified (e.g. by JAKIM), say
+    // so here and show the real certificate at the counter.
+    id: 'halal',
+    question: 'Is your food halal?',
+    answer: `${site.halal} Our chicken and beef bacon come from halal-certified suppliers, and our cakes, desserts and sauces are made without alcohol. Ask at the counter if you would like to see our suppliers' certificates.`,
+  },
+  {
+    // TEMPLATE: demo answer. Replace with where your nearest surau or mosque
+    // actually is, or say plainly if there is none nearby.
+    id: 'surau',
+    question: 'Is there a prayer room (surau)?',
     answer:
-      'Well-behaved dogs are very welcome on the patio, with a water bowl and a free puppuccino. Inside is for assistance dogs only.',
+      'We do not have a prayer room inside the cafe, but there is a surau a short walk away. Ask us and we will point the way, and we are happy to hold your table while you pray.',
+  },
+  {
+    id: 'pets',
+    question: 'Can I bring my pet?',
+    answer:
+      'We are a pet-free cafe, inside and on the patio, so everyone can relax and eat comfortably. Assistance animals are always welcome.',
   },
   {
     id: 'wifi',
@@ -60,7 +77,7 @@ export const faqs: Faq[] = [
     id: 'parking',
     question: 'Where can I park?',
     answer:
-      'There is two-hour street parking on Sample Lane and a public car park around the corner. We have bike racks out front, and the tram stops a short walk away.',
+      'There is metered street parking along Jalan Contoh (pay with the council parking app) and a covered car park around the corner. Weekend mornings fill up fast, so a Grab drop-off is often easiest.',
   },
   {
     id: 'walk-ins',
@@ -82,7 +99,7 @@ export const marqueeWords = [
   'Smoothie bowls',
   'Iced matcha',
   'Kids welcome',
-  'Dogs on the patio',
+  'Muslim-friendly',
   'Cake for breakfast',
   'Eggs every way',
 ];

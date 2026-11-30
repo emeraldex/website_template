@@ -30,11 +30,11 @@ const title = `${site.name} · ${site.tagline}`;
 export const metadata: Metadata = {
   title: { default: title, template: `%s · ${site.name}` },
   description: site.description,
-  keywords: ['brunch', 'pancakes', 'dessert cafe', 'family friendly cafe', 'smoothie bowls', site.contact.suburb, site.contact.city],
+  keywords: ['brunch', 'pancakes', 'dessert cafe', 'family friendly cafe', 'Muslim-friendly cafe', 'smoothie bowls', site.contact.suburb, site.contact.suburbShort, site.contact.city],
   alternates: { canonical: route() },
   openGraph: {
     type: 'website',
-    locale: 'en_AU',
+    locale: 'en_MY',
     url: route(),
     siteName: site.name,
     title,

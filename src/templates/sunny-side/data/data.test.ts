@@ -3,10 +3,11 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { art } from '@/templates/sunny-side/data/art';
 import { bases, defaultStack, sauces, sides, stackPricing, toppings, MAX_TOPPINGS, MAX_SAUCES } from '@/templates/sunny-side/data/builder';
-import { faqs, reviews } from '@/templates/sunny-side/data/content';
+import { faqs, marqueeWords, reviews } from '@/templates/sunny-side/data/content';
 import { booking, weekHours } from '@/templates/sunny-side/data/hours';
 import { dietFilters, featuredSpecial, filterMenu, menuCategories, menuItems } from '@/templates/sunny-side/data/menu';
-import { basePath, route, site } from '@/templates/sunny-side/data/site';
+import { basePath, fullAddress, route, site } from '@/templates/sunny-side/data/site';
+import { formatMenuPrice, formatPrice } from '@/templates/sunny-side/lib/format';
 
 const publicDir = join(process.cwd(), 'public');
 const unique = (ids: string[]) => new Set(ids).size === ids.length;
@@ -24,6 +25,26 @@ describe('site', () => {
 
   it('keeps the WhatsApp number digits-only (or empty)', () => {
     expect(site.contact.whatsapp).toMatch(/^\d*$/);
+  });
+
+  it('is set in Malaysia: Kuala Lumpur time, ringgit and Malaysian English', () => {
+    expect(site.timeZone).toBe('Asia/Kuala_Lumpur');
+    expect(site.currency).toBe('MYR');
+    expect(site.locale).toBe('en-MY');
+    expect(site.contact.country).toBe('MY');
+    expect(fullAddress).toBe('3, Jalan Contoh, Taman Tun Dr Ismail, 60000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur');
+    expect(site.contact.phone.href).toMatch(/^tel:\+60\d{8,10}$/);
+  });
+
+  it('formats prices in ringgit', () => {
+    expect(formatPrice(32.5)).toBe('RM\u00a032.50');
+    expect(formatMenuPrice(26)).toBe('RM\u00a026');
+    expect(formatMenuPrice(3.5)).toBe('RM\u00a03.50');
+  });
+
+  it('carries a halal statement for the footer and FAQ', () => {
+    expect(site.halal).toMatch(/halal/i);
+    expect(site.halalBadge.length).toBeGreaterThan(0);
   });
 });
 
@@ -111,8 +132,27 @@ describe('builder options', () => {
 describe('content', () => {
   it('covers the FAQ topics guests ask about', () => {
     const ids = faqs.map((f) => f.id);
-    for (const topic of ['kids', 'dogs', 'wifi', 'parking']) expect(ids).toContain(topic);
+    for (const topic of ['kids', 'halal', 'surau', 'pets', 'wifi', 'parking']) expect(ids).toContain(topic);
     expect(unique(ids)).toBe(true);
+  });
+
+  it('keeps every guest-facing word halal and Muslim-friendly', () => {
+    const words = [
+      ...menuItems.flatMap((i) => [i.name, i.description]),
+      ...[...bases, ...toppings, ...sauces, ...sides].map((x) => x.name),
+      ...faqs.flatMap((f) => [f.question, f.answer]),
+      ...reviews.map((r) => r.quote),
+      ...marqueeWords,
+      ...Object.values(art).map((a) => a.alt),
+    ]
+      .join(' ')
+      // Allowed only as part of the promise itself ("No pork, no alcohol").
+      .replace(/\b(no|without) (pork|alcohol)\b/gi, '')
+      // "Beef bacon" is the halal alternative; plain bacon is not.
+      .replace(/\bbeef bacon\b/gi, '');
+    expect(words).not.toMatch(
+      /\b(pork|bacon|ham|lard|alcohol|wine|beer|rum|liqueur|cocktail|boozy|gelatine?|marshmallows?|dogs?|puppuccino)\b/i,
+    );
   });
 
   it('marks reviews as demo placeholders', () => {

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: route('/visit') },
   openGraph: {
     title: `Visit & book · ${site.name}`,
-    description: 'Opening hours, directions, table booking and answers about kids, dogs, Wi-Fi and parking.',
+    description: 'Opening hours, directions, table booking and answers about kids, halal food, prayer rooms, Wi-Fi and parking.',
     url: route('/visit'),
   },
 };
@@ -54,7 +54,7 @@ export default function VisitPage() {
             Right now
           </h2>
           <OpenStatus size="lg" className="mt-3" />
-          <p className="mt-4 text-sm font-semibold">Times are {site.contact.city} time.</p>
+          <p className="mt-4 text-sm font-semibold">Times are Malaysia time (GMT+8).</p>
         </section>
 
         <section className="ss-tile h-auto bg-paper p-6" aria-labelledby="ss-hours-title">
@@ -73,9 +73,11 @@ export default function VisitPage() {
           <address className="mt-3 text-lg not-italic font-semibold leading-relaxed">
             {site.name}
             <br />
-            {site.contact.street}
+            {site.contact.street}, {site.contact.suburb}
             <br />
-            {site.contact.suburb} {site.contact.region} {site.contact.postcode}
+            {site.contact.postcode} {site.contact.city}
+            <br />
+            {site.contact.region}
           </address>
           <p className="mt-3">
             <a href={site.contact.phone.href} className="font-bold underline decoration-2 underline-offset-4">
@@ -87,7 +89,7 @@ export default function VisitPage() {
               Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
-          <p className="mt-4 text-sm">Two-hour street parking, bike racks out front, tram a short walk away.</p>
+          <p className="mt-4 text-sm">Metered street parking out front, a covered car park around the corner, and an easy Grab drop-off.</p>
         </section>
       </div>
 
@@ -117,7 +119,7 @@ export default function VisitPage() {
             Questions, answered
           </h2>
           <p className="mt-3 text-ink-soft">
-            Kids, dogs, Wi-Fi, parking: the things people ask us at the counter every day.
+            Kids, halal food, prayer times, parking: the things people ask us at the counter every day.
           </p>
         </div>
         <Faq />
