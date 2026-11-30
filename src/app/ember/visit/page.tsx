@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { fullAddress, mapUrl, route, site } from '@/templates/ember/data/site';
+import { addressLocality, fullAddress, mapUrl, route, site } from '@/templates/ember/data/site';
 import { PageIntro } from '@/templates/ember/components/PageIntro';
 import { OpenStatus } from '@/templates/ember/components/OpenStatus';
 import { HoursTable } from '@/templates/ember/components/visit/HoursTable';
@@ -23,12 +23,12 @@ export default function VisitPage() {
       <PageIntro
         index="03"
         label="Find us"
-        title="Kiln St,"
+        title="Bangsar,"
         accent="after dark"
         aside={<OpenStatus size="lg" className="mt-6" />}
       >
-        A converted panel-beater’s workshop with the roaster in the front window. Walk-ins welcome until
-        close; laptops welcome until 6pm.
+        A converted shophouse with the roaster in the front window. Walk-ins welcome until close;
+        laptops welcome until 6pm.
       </PageIntro>
 
       <section aria-label="Address and contact" className="em-shell grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
@@ -37,7 +37,7 @@ export default function VisitPage() {
           <address className="mt-4 not-italic">
             <span className="block font-serif text-5xl uppercase leading-[0.95] sm:text-6xl">{site.address.street}</span>
             <span className="mt-2 block text-xl text-ink-soft">
-              {site.address.suburb} {site.address.region} {site.address.postcode}
+              {addressLocality}
             </span>
           </address>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -84,12 +84,21 @@ export default function VisitPage() {
               </dd>
             </div>
           </dl>
+          {/* TEMPLATE: Muslim-friendly details. Keep only what is true for the real cafe. */}
+          <div className="mt-10 border-t border-ink/15 pt-8">
+            <p className="em-label">Muslim-friendly</p>
+            <ul className="mt-4 space-y-2 text-ink-soft">
+              <li>{site.halal}</li>
+              <li>A surau is a short walk away; ask the bar for directions.</li>
+            </ul>
+          </div>
           <div className="mt-10 border-t border-ink/15 pt-8">
             <p className="em-label">Getting here</p>
             <ul className="mt-4 space-y-2 text-ink-soft">
-              <li>Tram 86 to Smith St, then a three-minute walk.</li>
-              <li>Bike racks out front; street parking after 7pm.</li>
+              <li>LRT to Bangsar station, then a ten-minute walk or a short e-hailing ride.</li>
+              <li>Street parking along the row; easier after 7pm.</li>
               <li>Step-free entrance and an accessible bathroom.</li>
+              <li>A pet-free cafe; assistance animals are always welcome.</li>
             </ul>
           </div>
         </Reveal>
@@ -97,7 +106,7 @@ export default function VisitPage() {
         <Reveal delay={0.08} className="lg:col-span-7">
           <div className="flex items-end justify-between gap-4 border-b-2 border-primary pb-3">
             <h2 className="text-5xl sm:text-6xl">Hours</h2>
-            <p className="em-mono pb-1 text-[0.72rem] uppercase tracking-[0.12em] text-ink-soft">{site.address.suburb} time</p>
+            <p className="em-mono pb-1 text-[0.72rem] uppercase tracking-[0.12em] text-ink-soft">{site.address.city} time</p>
           </div>
           <HoursTable />
           <p className="mt-4 text-sm text-ink-soft">

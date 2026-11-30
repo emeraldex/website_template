@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { hours } from '@/templates/ember/data/hours';
-import { fullAddress, mapUrl, navLinks, route, site } from '@/templates/ember/data/site';
+import { addressLocality, fullAddress, mapUrl, navLinks, route, site } from '@/templates/ember/data/site';
 import { formatRange } from '@/templates/ember/lib/hours';
 import { OpenStatus } from '@/templates/ember/components/OpenStatus';
 import { FlameIcon } from '@/templates/ember/components/icons';
@@ -15,6 +15,10 @@ export function Footer() {
             <p className="mt-4 max-w-sm text-lg leading-snug text-ink">
               {site.tagline} Beans roasted on site every Tuesday and Friday.
             </p>
+            <p className="mt-5 max-w-sm border-l-2 border-primary pl-3 text-[0.92rem] leading-snug text-ink-soft">
+              <span className="em-label mr-2 text-primary">Halal</span>
+              {site.halal}
+            </p>
             <OpenStatus className="mt-6" />
           </div>
           <div className="md:col-span-3">
@@ -22,7 +26,7 @@ export function Footer() {
             <address className="mt-4 not-italic leading-relaxed text-ink-soft">
               {site.address.street}
               <br />
-              {site.address.suburb} {site.address.region} {site.address.postcode}
+              {addressLocality}
             </address>
             <a
               href={mapUrl}

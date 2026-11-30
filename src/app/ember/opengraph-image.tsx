@@ -37,7 +37,7 @@ export default async function OpenGraphImage() {
           </div>
         </div>
         <div style={{ display: 'flex', fontSize: 22, letterSpacing: 4, textTransform: 'uppercase', color: '#B3A899' }}>
-          {`${site.address.suburb} · open till 1am Fri & Sat`}
+          {`${site.address.area}, ${site.address.city} · open till 1am Fri & Sat`}
         </div>
       </div>
     ),

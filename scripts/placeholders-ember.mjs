@@ -7,6 +7,9 @@
  * menu-category still lifes and the three brew devices. Every image carries a
  * fine film grain and a warm glow, so the set reads as one series.
  *
+ * The template is for a halal, Muslim-friendly cafe: keep alcohol imagery out
+ * (no bottles on a back bar, stemware, beer taps or cocktail garnishes).
+ *
  * Output is deterministic (seeded RNG, fixed number formatting): re-running
  * yields byte-identical files. Each SVG is self-contained: no fonts, images,
  * scripts or external references. The few words on the bag labels use the
@@ -266,7 +269,10 @@ function counter() {
     Array.from({ length: 9 }, (_, i) => {
       const x = 180 + i * 64;
       const col = [C.ember, C.brass, '#6E4A86', '#E9D49A', '#3E8C86', '#C8452F', '#E8A3A0', C.bone, C.ember][i];
-      return `<rect x="${x}" y="${y - 70}" width="46" height="70" rx="4" fill="${C.char2}"/><rect x="${x + 8}" y="${y - 44}" width="30" height="26" fill="${col}" opacity=".85"/>`;
+      // A squat coffee bag with a crimped, folded top and a one-way valve, so
+      // the shelves read as retail coffee, not a back bar of bottles.
+      const crimp = Array.from({ length: 5 }, (_, k) => `L${x + 2 + k * 9 + 4.5} ${y - 74}L${x + 2 + (k + 1) * 9} ${y - 70}`).join('');
+      return `<path d="M${x} ${y - 58}L${x + 2} ${y - 70}${crimp}L${x + 48} ${y - 58}V${y - 3}Q${x + 48} ${y} ${x + 45} ${y}H${x + 1}Q${x - 2} ${y} ${x - 2} ${y - 3}Z" fill="${C.char2}"/><path d="M${x} ${y - 58}H${x + 48}" stroke="${C.char3}" stroke-width="3"/><circle cx="${x + 23}" cy="${y - 50}" r="3" fill="${C.char3}"/><rect x="${x + 6}" y="${y - 40}" width="34" height="24" fill="${col}" opacity=".85"/>`;
     }).join('');
   const lamp = (x) => `
     <path d="M${x} 0V150" stroke="${C.char3}" stroke-width="3"/>
@@ -378,30 +384,38 @@ function menuSlow() {
   return frame(800, 600, 53, inner, { glow: [0.42, 0.5, 0.5], glowOpacity: 0.42 });
 }
 
+/**
+ * "After dark" category: a tall iced latte with a straw, coffee swirling down
+ * into the milk. Kept clearly a coffee drink: no citrus garnish, stemware or
+ * bottles, so nothing reads as a cocktail (the template is for a halal cafe).
+ */
 function menuAfterDark() {
   const r = rng(57);
   const cubes = [
-    [-34, -200, 12],
-    [26, -170, -18],
-    [-20, -120, 30],
-    [30, -250, 8],
+    [-34, -250, 12],
+    [26, -220, -18],
+    [-20, -170, 30],
+    [30, -290, 8],
   ].map(([x, y, rot]) => g(x, y, `<rect x="-26" y="-26" width="52" height="52" rx="10" fill="${C.glass}" fill-opacity=".14" stroke="${C.glass}" stroke-opacity=".5" stroke-width="3"/>`, rot)).join('');
   const glass = `
     <path d="M-80 -330H80L68 -10Q66 0 56 0H-56Q-66 0 -68 -10Z" fill="${C.glass}" fill-opacity=".08"/>
-    <path d="M-76 -230H76L68 -10Q66 0 56 0H-56Q-66 0 -68 -10Z" fill="#E7C9A2" fill-opacity=".22"/>
-    <path d="M-79 -290H79L77 -230H-77Z" fill="${C.coffee}"/>
-    <path d="M-79 -290H79" stroke="${C.crema}" stroke-width="8"/>
+    <path d="M-77 -250H77L68 -10Q66 0 56 0H-56Q-66 0 -68 -10Z" fill="${C.boneDim}" fill-opacity=".72"/>
+    <path d="M-78 -300H78L77 -250Q40 -226 0 -244T-77 -232Z" fill="${C.coffee}"/>
+    <path d="M-77 -238Q-40 -214 -10 -230T40 -196Q60 -180 70 -150L72 -120Q40 -150 10 -170T-60 -200Z" fill="${C.crema}" fill-opacity=".75"/>
+    <path d="M-40 -180Q-20 -150 10 -140T60 -110" fill="none" stroke="${C.cremaLight}" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-78 -300H78" stroke="${C.bone}" stroke-opacity=".5" stroke-width="5"/>
     ${cubes}
     <path d="M-80 -330H80L68 -10Q66 0 56 0H-56Q-66 0 -68 -10Z" fill="none" stroke="${C.glass}" stroke-opacity=".6" stroke-width="5"/>
     <path d="M40 -330L60 -10" stroke="${C.ember}" stroke-width="10" opacity=".5"/>
-    <path d="M20 -300L70 -420" stroke="${C.ember}" stroke-width="12" stroke-linecap="round"/>
-    ${g(-70, -330, `<circle r="44" fill="${C.emberBright}"/><circle r="36" fill="#FFC38E"/>${[0, 45, 90, 135].map((a) => `<path d="M0 0L${f(36 * Math.cos((a * Math.PI) / 180))} ${f(36 * Math.sin((a * Math.PI) / 180))}M0 0L${f(-36 * Math.cos((a * Math.PI) / 180))} ${f(-36 * Math.sin((a * Math.PI) / 180))}" stroke="${C.emberBright}" stroke-width="4"/>`).join('')}`, -20)}`;
+    <path d="M12 -60L44 -440" stroke="${C.bone}" stroke-width="16" stroke-linecap="round"/>
+    <path d="M14 -80L44 -440" stroke="${C.ember}" stroke-width="5" stroke-dasharray="18 18"/>`;
   const inner = `
     <rect y="500" width="800" height="100" fill="${C.deep}"/>
     <path d="M0 500H800" stroke="${C.brass}" stroke-opacity=".45" stroke-width="2"/>
     <ellipse cx="400" cy="506" rx="160" ry="14" fill="#000" opacity=".6" filter="url(#soft)"/>
     ${g(400, 500, glass, 0, 1.05)}
-    ${scatterBeans(r, 620, 530, 50, 12, 4)}`;
+    ${scatterBeans(r, 620, 530, 50, 12, 4)}
+    ${scatterBeans(r, 190, 530, 40, 10, 3)}`;
   return frame(800, 600, 57, inner, { glow: [0.5, 0.42, 0.45], glowOpacity: 0.55 });
 }
 

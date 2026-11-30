@@ -62,7 +62,8 @@ export default function MenuPage() {
         <MenuBoard />
         <p className="mt-16 max-w-2xl text-sm text-ink-soft">
           VG vegan · GF gluten-free. Oat, almond and lactose-free milk available. Our kitchen handles
-          nuts, gluten and dairy; tell the bar about allergies. Prices in AUD, including GST.
+          nuts, gluten and dairy; tell the bar about allergies. {site.halal} Prices in Malaysian ringgit (RM).
+          {/* TEMPLATE: if the business charges SST or a service charge, say so here. */}
         </p>
       </div>
 

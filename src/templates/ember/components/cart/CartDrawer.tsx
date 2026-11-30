@@ -121,7 +121,7 @@ function CartView({ onCheckout }: { onCheckout: () => void }) {
           <span className="em-label">Subtotal</span>
           <span className="em-mono text-xl text-ink">{formatPrice(subtotal)}</span>
         </div>
-        <p className="mt-1 text-[0.8rem] text-ink-soft">Prices include GST. Pickup only, from {site.address.street}.</p>
+        <p className="mt-1 text-[0.8rem] text-ink-soft">Prices in ringgit (RM). Pickup only, from {site.address.street}.</p>
         <button type="button" onClick={onCheckout} className="em-btn em-btn-primary mt-4 w-full">
           Choose pickup time
         </button>
@@ -203,7 +203,7 @@ function CheckoutView({ onBack, onDone }: { onBack: () => void; onDone: (c: Conf
         </select>
         <p id="em-pickup-help" className="mt-1.5 text-[0.82rem] text-ink-soft">
           {errors.pickup?.message ??
-            `Times in ${site.address.suburb} time, ${pickupLeadMinutes} minutes out at the earliest, until ${lastOrderMinutes} minutes before close.`}
+            `Times in ${site.address.city} time, ${pickupLeadMinutes} minutes out at the earliest, until ${lastOrderMinutes} minutes before close.`}
         </p>
       </div>
       <div className="mt-5">

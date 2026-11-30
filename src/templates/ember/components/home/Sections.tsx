@@ -68,7 +68,7 @@ export function OrderSteps() {
   const steps = [
     { n: '01', title: 'Build it', body: 'Size, milk, an extra shot. The price updates as you go.' },
     { n: '02', title: 'Pick a time', body: 'Choose a pickup slot from ten minutes out, right up to last orders.' },
-    { n: '03', title: 'Pay & collect', body: 'Give your name at the pickup shelf. Pay at the counter, tap or cash.' },
+    { n: '03', title: 'Pay & collect', body: 'Give your name at the pickup shelf. Pay at the counter by card, DuitNow QR or cash.' },
   ];
   return (
     <section aria-labelledby="em-order-title" className="border-y border-ink/10 bg-canvas-deep py-20 sm:py-28">
@@ -152,12 +152,12 @@ export function LateNight() {
             Open till <span className="text-primary">1am</span>
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
-            Friday and Saturday the lights stay low and the machine stays on. Espresso tonics,
-            affogato, decaf that tastes like coffee, and a quiet corner to finish the chapter.
+            Friday and Saturday the lights stay low and the machine stays on. Iced lattes, affogato,
+            decaf that tastes like coffee, and a quiet corner for a late catch-up or the last chapter.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <Link href={route('/visit')} className="em-btn em-btn-ghost">
-              Find us in {site.address.suburb}
+              Find us in {site.address.area}
             </Link>
             <OpenStatus />
           </div>
@@ -166,7 +166,7 @@ export function LateNight() {
           <div className="relative aspect-[16/10] overflow-hidden border border-ink/15">
             <Image
               src="/images/ember/counter.svg"
-              alt="Illustration: the espresso bar at night, an orange neon sign reading “Open late” above shelves of coffee bags and three bar stools."
+              alt="Illustration: the espresso bar at night, an orange neon sign reading “Open late” above shelves of coffee bags, with three high stools at the counter."
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"

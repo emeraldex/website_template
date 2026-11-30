@@ -2,7 +2,7 @@
  * The bean shop.
  *
  * TEMPLATE: demo coffees. Regions are real coffee regions; the lot names,
- * producers' details and prices are invented. Prices are in cents. Each coffee
+ * producers' details and prices are invented. Prices are in sen (ringgit cents). Each coffee
  * has a bag illustration at /images/ember/bean-<id>.svg (scripts/placeholders-ember.mjs).
  */
 
@@ -46,7 +46,7 @@ export type Bean = {
   description: string;
   /** Recommended brew method, shown on the card. */
   bestFor: string;
-  /** Price per bag, in cents. */
+  /** Price per bag, in sen (7200 = RM 72.00). */
   prices: { '250g': number; '1kg': number };
   image: string;
   imageAlt: string;
@@ -81,7 +81,7 @@ export const beans: Bean[] = [
     notes: ['Jasmine', 'Bergamot', 'White peach'],
     description: 'Floral and tea-like. The one we reach for on the V60 at 11pm.',
     bestFor: 'Filter',
-    prices: { '250g': 2400, '1kg': 8400 },
+    prices: { '250g': 7200, '1kg': 24000 },
     image: '/images/ember/bean-guji.svg',
     imageAlt: bagAlt('Wildflower', 'pale gold'),
   },
@@ -98,7 +98,7 @@ export const beans: Bean[] = [
     notes: ['Blackcurrant', 'Pink grapefruit', 'Cane sugar'],
     description: 'Juicy and bright, with a savoury-sweet tomato-leaf edge.',
     bestFor: 'Filter or AeroPress',
-    prices: { '250g': 2600, '1kg': 9200 },
+    prices: { '250g': 8800, '1kg': 30000 },
     image: '/images/ember/bean-nyeri.svg',
     imageAlt: bagAlt('Blackcurrant Hill', 'deep purple'),
   },
@@ -115,7 +115,7 @@ export const beans: Bean[] = [
     notes: ['Red apple', 'Caramel', 'Cacao nib'],
     description: 'Round and sweet. Good black, very good with milk.',
     bestFor: 'Filter or espresso',
-    prices: { '250g': 2200, '1kg': 7800 },
+    prices: { '250g': 6800, '1kg': 23000 },
     image: '/images/ember/bean-huila.svg',
     imageAlt: bagAlt('El Mirador', 'red'),
   },
@@ -131,8 +131,8 @@ export const beans: Bean[] = [
     roast: 3,
     notes: ['Milk chocolate', 'Hazelnut', 'Blood orange'],
     description: 'Balanced, nutty, endlessly drinkable. A Sunday coffee.',
-    bestFor: 'Espresso or plunger',
-    prices: { '250g': 2100, '1kg': 7400 },
+    bestFor: 'Espresso or French press',
+    prices: { '250g': 6500, '1kg': 22000 },
     image: '/images/ember/bean-huehue.svg',
     imageAlt: bagAlt('Volcán', 'teal'),
   },
@@ -148,8 +148,8 @@ export const beans: Bean[] = [
     roast: 4,
     notes: ['Roasted peanut', 'Dark chocolate', 'Molasses'],
     description: 'Heavy body, low acidity, built for milk and late nights.',
-    bestFor: 'Espresso or plunger',
-    prices: { '250g': 1900, '1kg': 6600 },
+    bestFor: 'Espresso or French press',
+    prices: { '250g': 5800, '1kg': 19500 },
     image: '/images/ember/bean-cerrado.svg',
     imageAlt: bagAlt('Low Light', 'brass'),
   },
@@ -166,7 +166,7 @@ export const beans: Bean[] = [
     notes: ['Dark cherry', 'Cocoa', 'Brown sugar'],
     description: 'Our house espresso. Syrupy on its own, loud through milk.',
     bestFor: 'Espresso',
-    prices: { '250g': 2000, '1kg': 7000 },
+    prices: { '250g': 6000, '1kg': 20000 },
     image: '/images/ember/bean-night-shift.svg',
     imageAlt: bagAlt('Night Shift', 'ember orange'),
   },
@@ -182,8 +182,8 @@ export const beans: Bean[] = [
     roast: 5,
     notes: ['Bittersweet cocoa', 'Smoke', 'Toffee'],
     description: 'Our darkest roast, for moka pots and stovetop loyalists.',
-    bestFor: 'Moka pot or plunger',
-    prices: { '250g': 1800, '1kg': 6200 },
+    bestFor: 'Moka pot or French press',
+    prices: { '250g': 5500, '1kg': 18500 },
     image: '/images/ember/bean-furnace.svg',
     imageAlt: bagAlt('Furnace', 'charcoal and orange'),
   },
@@ -200,7 +200,7 @@ export const beans: Bean[] = [
     notes: ['Toffee', 'Stone fruit', 'Panela'],
     description: 'A decaf that tastes like coffee. For the 1am espresso.',
     bestFor: 'Espresso or filter',
-    prices: { '250g': 2200, '1kg': 7800 },
+    prices: { '250g': 6800, '1kg': 23000 },
     image: '/images/ember/bean-afterglow.svg',
     imageAlt: bagAlt('Afterglow', 'pink'),
   },

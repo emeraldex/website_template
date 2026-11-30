@@ -24,7 +24,7 @@ export function Hero() {
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-ink/15 pb-4">
           <OpenStatus size="lg" />
           <p className="em-label">
-            {site.address.suburb}, Melbourne · Est. {site.established}
+            {site.address.area}, {site.address.city} · Est. {site.established}
           </p>
         </div>
 

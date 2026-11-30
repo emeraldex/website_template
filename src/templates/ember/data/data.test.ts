@@ -20,6 +20,33 @@ describe('site', () => {
   it('has a valid timezone', () => {
     expect(() => new Intl.DateTimeFormat('en', { timeZone: site.timeZone })).not.toThrow();
   });
+
+  it('is set up for Kuala Lumpur: ringgit, en-MY and Malaysian time', () => {
+    expect(site.currency).toBe('MYR');
+    expect(site.locale).toBe('en-MY');
+    expect(site.timeZone).toBe('Asia/Kuala_Lumpur');
+    expect(site.address.countryCode).toBe('MY');
+  });
+
+  it('has a halal statement to show in the footer and on the visit page', () => {
+    expect(site.halal.length).toBeGreaterThan(20);
+  });
+});
+
+describe('halal-friendly content', () => {
+  // Words that should never appear in the menu, beans or guides of a halal cafe.
+  // "Bourbon" is a coffee variety, so it is not on this list.
+  const banned = /\b(pork|ham|bacon|lard|gelatine?|rum|wine|beer|liqueur|cocktail|martini|boozy|whisk(e)?y|brandy|vodka|gin|dogs?|pet-friendly)\b/i;
+
+  it('keeps pork, alcohol and dogs out of the menu, beans and guides', () => {
+    const text = [
+      ...menuCategories.flatMap((c) => [c.name, c.blurb, c.imageAlt]),
+      ...menuItems.flatMap((m) => [m.name, m.description]),
+      ...beans.flatMap((b) => [b.name, b.description, b.imageAlt, ...b.notes]),
+      ...guides.flatMap((g) => [g.name, g.summary, g.imageAlt, ...g.steps.map((s) => s.detail)]),
+    ];
+    for (const line of text) expect(line).not.toMatch(banned);
+  });
 });
 
 describe('hours', () => {

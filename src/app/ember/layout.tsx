@@ -37,10 +37,10 @@ export const metadata: Metadata = {
     template: `%s · ${site.shortName} Coffee Roasters`,
   },
   description: site.description,
-  keywords: [...site.keywords, site.name, `coffee ${site.address.suburb}`],
+  keywords: [...site.keywords, site.name, `coffee ${site.address.area}`, `coffee ${site.address.city}`],
   openGraph: {
     type: 'website',
-    locale: 'en_AU',
+    locale: 'en_MY',
     url: route(),
     siteName: site.name,
     title,
@@ -73,10 +73,10 @@ function schema() {
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.address.street,
-      addressLocality: site.address.suburb,
-      addressRegion: site.address.region,
+      addressLocality: `${site.address.area}, ${site.address.city}`,
+      addressRegion: site.address.state,
       postalCode: site.address.postcode,
-      addressCountry: 'AU',
+      addressCountry: site.address.countryCode,
     },
     openingHours: hours
       .map((h, i) => (h.open && h.close ? `${DAY_CODES[i]} ${h.open}-${h.close}` : null))

@@ -31,14 +31,20 @@ describe('formatClock', () => {
 
 describe('zonedNow', () => {
   it('reads the weekday and time in the roastery timezone, not UTC', () => {
-    // 2026-11-30 is a Monday. 14:30 UTC is 01:30 Tuesday in Melbourne (UTC+11 in summer).
-    const z = zonedNow(new Date('2026-11-30T14:30:00Z'), 'Australia/Melbourne');
+    // 2026-11-30 is a Monday. 17:30 UTC is 01:30 Tuesday in Kuala Lumpur (UTC+8).
+    const z = zonedNow(new Date('2026-11-30T17:30:00Z'), 'Asia/Kuala_Lumpur');
     expect(z.day).toBe(1);
     expect(z.minutes).toBe(90);
   });
 
+  it('uses the same UTC+8 offset all year (Malaysia has no daylight saving)', () => {
+    // 2026-06-15 is also a Monday: 17:30 UTC is still 01:30 Tuesday.
+    const z = zonedNow(new Date('2026-06-15T17:30:00Z'), 'Asia/Kuala_Lumpur');
+    expect(z).toEqual({ day: 1, minutes: 90, weekMinute: MINUTES_PER_DAY + 90 });
+  });
+
   it('handles midnight without reporting hour 24', () => {
-    const z = zonedNow(new Date('2026-11-29T13:00:00Z'), 'Australia/Melbourne'); // 00:00 Mon
+    const z = zonedNow(new Date('2026-11-29T16:00:00Z'), 'Asia/Kuala_Lumpur'); // 00:00 Mon
     expect(z).toEqual({ day: 0, minutes: 0, weekMinute: 0 });
   });
 });

@@ -25,25 +25,25 @@ const item = (id: string) => {
 describe('drink pricing', () => {
   it('uses the base price with the default options', () => {
     const flatWhite = item('flat-white');
-    expect(drinkUnitPrice(flatWhite, defaultSelection(flatWhite))).toBe(550);
+    expect(drinkUnitPrice(flatWhite, defaultSelection(flatWhite))).toBe(1400);
   });
 
   it('adds size, milk and extras', () => {
     const flatWhite = item('flat-white');
     const price = drinkUnitPrice(flatWhite, { size: 'large', milk: 'oat', extras: ['extra-shot', 'vanilla'] });
-    expect(price).toBe(550 + 100 + 80 + 60 + 60);
+    expect(price).toBe(1400 + 200 + 200 + 200 + 200);
   });
 
   it('takes money off for a small and ignores options the drink does not offer', () => {
     const latte = item('latte');
-    expect(drinkUnitPrice(latte, { size: 'small' })).toBe(500);
+    expect(drinkUnitPrice(latte, { size: 'small' })).toBe(1300);
     const espresso = item('espresso');
-    expect(drinkUnitPrice(espresso, { milk: 'oat', size: 'large' })).toBe(450);
+    expect(drinkUnitPrice(espresso, { milk: 'oat', size: 'large' })).toBe(1000);
   });
 
   it('prices the pour-over by origin', () => {
     const pourOver = item('pour-over');
-    expect(drinkUnitPrice(pourOver, { origin: 'nyeri' })).toBe(950);
+    expect(drinkUnitPrice(pourOver, { origin: 'nyeri' })).toBe(2000);
   });
 });
 
@@ -59,7 +59,7 @@ describe('cart lines', () => {
   it('describes bean bags by size and grind', () => {
     const bean = getBean('guji')!;
     const line = beanLine(bean, '1kg', 'filter', 2);
-    expect(line.unitPrice).toBe(8400);
+    expect(line.unitPrice).toBe(24000);
     expect(line.details).toEqual(['1kg', 'Filter / V60']);
     expect(line.qty).toBe(2);
   });
@@ -76,7 +76,7 @@ describe('cartReducer', () => {
     lines = cartReducer(lines, { type: 'add', line: bag });
     expect(lines).toHaveLength(2);
     expect(cartCount(lines)).toBe(3);
-    expect(cartSubtotal(lines)).toBe(2 * 630 + 2600);
+    expect(cartSubtotal(lines)).toBe(2 * 1600 + 8800);
   });
 
   it('changes quantities, clamps them, and removes at zero', () => {
@@ -106,9 +106,11 @@ describe('parseStoredCart', () => {
 
 describe('formatting', () => {
   it('formats prices, deltas and durations', () => {
-    expect(formatPrice(550)).toBe('$5.50');
-    expect(formatDelta(80)).toBe('+$0.80');
-    expect(formatDelta(-50)).toBe('−$0.50');
+    // en-MY formats ringgit as "RM", a no-break space, then the amount.
+    expect(formatPrice(1400)).toBe('RM\u00a014.00');
+    expect(formatPrice(5)).toBe('RM\u00a00.05');
+    expect(formatDelta(200)).toBe('+RM\u00a02.00');
+    expect(formatDelta(-100)).toBe('−RM\u00a01.00');
     expect(formatDelta(0)).toBe('');
     expect(formatDuration(95)).toBe('1:35');
   });

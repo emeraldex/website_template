@@ -16,7 +16,7 @@ export function HoursTable() {
 
   return (
     <table className="w-full">
-      <caption className="sr-only">Opening hours, {site.address.suburb} time</caption>
+      <caption className="sr-only">Opening hours, {site.address.city} time</caption>
       <thead className="sr-only">
         <tr>
           <th scope="col">Day</th>

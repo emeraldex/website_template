@@ -7,12 +7,12 @@ const money = new Intl.NumberFormat(site.locale, {
   maximumFractionDigits: 2,
 });
 
-/** 550 → "$5.50". All prices in this template are integer cents. */
+/** 1400 → "RM 14.00" (en-MY puts a no-break space after "RM"). All prices in this template are integer sen. */
 export function formatPrice(cents: number) {
   return money.format(cents / 100);
 }
 
-/** 550 → "+$5.50", -50 → "−$0.50", 0 → "". For option deltas. */
+/** 200 → "+RM 2.00", -100 → "−RM 1.00", 0 → "". For option deltas. */
 export function formatDelta(cents: number) {
   if (cents === 0) return '';
   return `${cents > 0 ? '+' : '−'}${formatPrice(Math.abs(cents))}`;

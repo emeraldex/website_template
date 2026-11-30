@@ -28,35 +28,49 @@ export const site = {
   // TEMPLATE: the live domain. Used for absolute URLs in structured data.
   url: 'https://website-template-eta-rouge.vercel.app',
   established: 2019,
-  currency: 'AUD',
-  locale: 'en-AU',
+  currency: 'MYR',
+  locale: 'en-MY',
   /**
    * The roastery's own timezone. "Open now" and pickup times are worked out
    * here, not in the visitor's browser timezone or the server's (UTC).
    */
-  timeZone: 'Australia/Melbourne',
+  timeZone: 'Asia/Kuala_Lumpur',
   address: {
-    street: '48 Kiln Street',
-    suburb: 'Collingwood',
-    region: 'VIC',
-    postcode: '3066',
-    country: 'Australia',
+    street: '48, Jalan Contoh', // placeholder
+    area: 'Bangsar',
+    postcode: '59100',
+    city: 'Kuala Lumpur',
+    state: 'Wilayah Persekutuan Kuala Lumpur',
+    country: 'Malaysia',
+    /** ISO 3166 code, for structured data. */
+    countryCode: 'MY',
   },
   contact: {
-    phone: '+61 3 9000 0148',
-    phoneDisplay: '(03) 9000 0148',
+    phone: '+60300000148', // placeholder
+    phoneDisplay: '03-0000 0148', // placeholder
     email: 'hello@embercoffee.example',
     wholesaleEmail: 'wholesale@embercoffee.example',
   },
+  /**
+   * Shown in the footer and on the visit page.
+   *
+   * TEMPLATE: keep this line only if it is true for the real business. If the
+   * cafe holds a halal certificate (for example from JAKIM or the state
+   * religious authority), say so here and show the real certification as the
+   * certificate allows. Don't add a logo or certificate number you don't hold.
+   */
+  halal: 'All our food and drinks are made with halal-certified ingredients. No pork, no alcohol.',
   social: {
     instagram: 'https://instagram.com/example',
     instagramHandle: '@embercoffee',
   },
-  priceRange: '$4–$48',
+  priceRange: 'RM 8–RM 300',
   keywords: [
     'specialty coffee',
     'coffee roastery',
     'late night coffee',
+    'halal cafe',
+    'Muslim-friendly cafe',
     'espresso bar',
     'single origin coffee beans',
     'order ahead coffee',
@@ -64,7 +78,10 @@ export const site = {
 } as const;
 
 /** One line, for the footer and the map link. */
-export const fullAddress = `${site.address.street}, ${site.address.suburb} ${site.address.region} ${site.address.postcode}`;
+export const fullAddress = `${site.address.street}, ${site.address.area}, ${site.address.postcode} ${site.address.city}`;
+
+/** The second address line, e.g. "Bangsar, 59100 Kuala Lumpur". */
+export const addressLocality = `${site.address.area}, ${site.address.postcode} ${site.address.city}`;
 
 /** A Google Maps search for the address: no API key, no embedded iframe. */
 export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(

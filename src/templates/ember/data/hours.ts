@@ -19,8 +19,8 @@ export const hours: DayHours[] = [
   { day: 'Tuesday', open: '07:00', close: '23:00', note: 'Roast day' },
   { day: 'Wednesday', open: '07:00', close: '23:00' },
   { day: 'Thursday', open: '07:00', close: '00:00' },
-  { day: 'Friday', open: '07:00', close: '01:00', note: 'Roast day · late bar' },
-  { day: 'Saturday', open: '08:00', close: '01:00', note: 'Late bar' },
+  { day: 'Friday', open: '07:00', close: '01:00', note: 'Roast day · open late' },
+  { day: 'Saturday', open: '08:00', close: '01:00', note: 'Open late' },
   { day: 'Sunday', open: '08:00', close: '21:00' },
 ];
 

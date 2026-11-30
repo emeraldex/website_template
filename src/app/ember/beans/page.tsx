@@ -5,7 +5,7 @@ import { PageIntro } from '@/templates/ember/components/PageIntro';
 import { BeanShop } from '@/templates/ember/components/beans/BeanShop';
 import { BrewGuides } from '@/templates/ember/components/beans/BrewGuides';
 
-const description = `Single-origin coffees and house blends roasted in ${site.address.suburb}: roast levels, tasting notes and grind options, plus V60, AeroPress and French press brew guides with a step timer.`;
+const description = `Single-origin coffees and house blends roasted in ${site.address.area}, ${site.address.city}: roast levels, tasting notes and grind options, plus V60, AeroPress and French press brew guides with a step timer.`;
 
 export const metadata: Metadata = {
   title: 'Beans & brew guides',
