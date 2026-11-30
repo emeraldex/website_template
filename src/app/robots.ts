@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
-import { site } from '@/data/site';
+import { gallery } from '@/templates/registry';
+import { route } from '@/templates/corner-house/data/site';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,8 +8,8 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
       // Confirmation screens are personal and worthless to a crawler.
-      disallow: ['/reservations/confirmation', '/loyalty/dashboard'],
+      disallow: [route('/reservations/confirmation'), route('/loyalty/dashboard')],
     },
-    sitemap: `${site.url}/sitemap.xml`,
+    sitemap: `${gallery.url}/sitemap.xml`,
   };
 }

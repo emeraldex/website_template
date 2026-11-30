@@ -1,31 +1,22 @@
-import { ButtonLink } from '@/components/ui/Button';
-import { SectionDivider } from '@/components/ui/SectionDivider';
-import { CupIcon } from '@/components/icons';
-import { site } from '@/data/site';
+import Link from 'next/link';
 
-export const metadata = {
-  title: 'Page not found',
-};
+export const metadata = { title: 'Page not found' };
 
+/** Shown for any URL that no template claims. */
 export default function NotFound() {
   return (
-    <div className="shell flex min-h-[70dvh] flex-col items-center justify-center py-32 text-center">
-      <CupIcon className="h-16 w-16 text-secondary-deep" />
-      <p className="label mt-8 text-secondary-deep">Page not found</p>
-      <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">
-        We looked everywhere.
-      </h1>
-      <p className="mt-5 max-w-md text-ink-soft">
-        That page has moved or never existed. Let us point you somewhere
-        more useful.
+    <main className="flex min-h-dvh flex-col items-center justify-center bg-stone-50 px-6 text-center font-[system-ui,sans-serif] text-stone-900">
+      <p className="text-sm font-medium uppercase tracking-[0.2em] text-stone-500">404</p>
+      <h1 className="mt-4 text-3xl font-semibold sm:text-4xl">This page doesn&apos;t exist.</h1>
+      <p className="mt-3 max-w-md text-stone-600">
+        It may have moved when the templates got their own addresses.
       </p>
-      <SectionDivider motif="mug" className="mt-9 w-full max-w-xs" />
-      <div className="mt-9 flex flex-wrap justify-center gap-3">
-        <ButtonLink href="/">Back to the {site.brand.kind}</ButtonLink>
-        <ButtonLink href="/menu" variant="outline">
-          Peek at the menu
-        </ButtonLink>
-      </div>
-    </div>
+      <Link
+        href="/"
+        className="mt-8 rounded-full bg-stone-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-stone-700"
+      >
+        See all templates
+      </Link>
+    </main>
   );
 }
