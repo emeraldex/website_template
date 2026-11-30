@@ -1,0 +1,95 @@
+/**
+ * The templates this app hosts, in the order the landing page shows them.
+ *
+ * Each template lives in its own folders and is reached at `/<slug>`:
+ *   src/app/<slug>/         its routes (with its own layout, fonts and theme)
+ *   src/templates/<slug>/   its components, data and helpers
+ *   public/images/<slug>/   its placeholder artwork
+ *
+ * To spin a template out into its own site, copy those folders, set its
+ * `basePath` to '' in its data/site.ts, and move its routes to the app root.
+ */
+export type TemplateInfo = {
+  slug: string;
+  /** The demo brand the template ships with. */
+  name: string;
+  /** One line on the kind of cafe it suits. */
+  kind: string;
+  description: string;
+  /** What makes this template different, shown as a short list. */
+  features: string[];
+  /** A few hex colours from its palette, for the landing page swatches. */
+  swatches: string[];
+  /** Display and body typefaces, as shown on the landing page. */
+  fonts: string;
+  /** Screenshot of the template's home page, shown on the landing page. */
+  preview: string;
+  /** Every static page, relative to the template root, for the sitemap. */
+  pages: string[];
+};
+
+export const gallery = {
+  name: 'Cafe Website Templates',
+  description:
+    'Three ready-to-brand website templates for Malaysian cafes, each with its own layout, theme and features. All demo menus and content are halal and Muslim-friendly. Pick one to explore it.',
+  /** The live deployment, used for absolute URLs (sitemap, share cards). */
+  url: 'https://website-template-eta-rouge.vercel.app',
+} as const;
+
+export const templates: TemplateInfo[] = [
+  {
+    slug: 'corner-house',
+    name: 'Corner House',
+    kind: 'Neighbourhood cafe & bakery with more than one location',
+    description:
+      'A warm, editorial multi-page site for a cafe group: per-location pages, a filterable menu, events with private-event booking, and a points-based loyalty programme.',
+    features: [
+      'Separate pages for each location, with hours and maps',
+      'Menu filters by location, dietary tag and search',
+      'Events calendar and private-event booking via WhatsApp',
+      'Loyalty programme with tiers and a member dashboard',
+    ],
+    swatches: ['#F5F0E8', '#A3462A', '#8496A3', '#22262B'],
+    fonts: 'Playfair Display & Lato',
+    preview: '/previews/corner-house.jpg',
+    pages: ['', '/about', '/cafes', '/menu', '/events', '/reservations', '/loyalty', '/contact'],
+  },
+  {
+    slug: 'ember',
+    name: 'Ember',
+    kind: 'Specialty coffee roastery & late-night espresso bar',
+    description:
+      'A dark, bold, typographic site for a roastery: order ahead for pickup, a single-origin bean shop, and interactive brew guides.',
+    features: [
+      'Order ahead: build a drink, add to cart, get a pickup time',
+      'Bean shop with roast levels and tasting notes',
+      'Brew guides with a step-by-step timer',
+      'Live “open now” status for late-night hours',
+    ],
+    swatches: ['#14110F', '#F3EDE4', '#FF6A2B', '#B8A07A'],
+    fonts: 'Anton, Space Grotesk & JetBrains Mono',
+    preview: '/previews/ember.jpg',
+    pages: ['', '/menu', '/beans', '/visit'],
+  },
+  {
+    slug: 'sunny-side',
+    name: 'Sunny Side',
+    kind: 'Bright, playful brunch & dessert cafe',
+    description:
+      'A colourful, sticker-style single-location site built around a bento-grid home page, a build-your-own customiser and easy table booking.',
+    features: [
+      'Bento-grid home page with live “open now” tile',
+      'Build-your-own pancake stack with a live price',
+      'Menu with dietary filters and emoji badges',
+      'Table booking with party size and time slots',
+    ],
+    swatches: ['#FFF8EC', '#FFD23F', '#FF6B57', '#2B2D42'],
+    fonts: 'Fredoka & Nunito',
+    preview: '/previews/sunny-side.jpg',
+    pages: ['', '/menu', '/build', '/visit'],
+  },
+];
+
+export function getTemplate(slug: string) {
+  return templates.find((template) => template.slug === slug);
+}

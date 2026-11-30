@@ -2,11 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * This app hosts several cafe templates side by side (see src/templates/).
+ * Each template wraps its pages in a `.tpl-<slug>` element and sets its own
+ * colour tokens and fonts there, so nothing below may assume one palette.
+ *
+ * Shared rules only: plain element defaults that every template is happy with.
+ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * Corner House (/corner-house)
+ * ---------------------------------------------------------------------- */
+
 /* A warm, modern neutral palette: cream canvas, terracotta as the brand
    colour, slate blue for borders and quieter accents, and charcoal ink. Every
    pair below clears WCAG AA — the contrast table in the README records the
    numbers. */
-:root {
+.tpl-corner-house,
+:root:has(.tpl-corner-house) {
   --canvas: 245 240 232; /* #F5F0E8 — page base */
   --canvas-deep: 234 226 213; /* #EAE2D5 — section wash */
   /* Card faces, and light text on the dark ink surfaces. Kept separate from the
@@ -31,42 +64,38 @@
   --ink-soft: 84 91 100; /* #545B64 — muted copy */
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+/* The page behind the template (overscroll, short pages) matches its canvas. */
+:root:has(.tpl-corner-house) body {
+  background-color: rgb(245 240 232);
+}
 
-  body {
-    @apply bg-canvas text-ink font-sans antialiased;
+@layer base {
+  /* :where() keeps these at element specificity, so utilities still win. */
+  :where(.tpl-corner-house) {
+    @apply bg-canvas text-ink font-sans;
     background-image: radial-gradient(circle at 1px 1px, rgb(var(--ink) / 0.045) 1px, transparent 0);
     background-size: 24px 24px;
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
+  :where(.tpl-corner-house) :is(h1, h2, h3, h4) {
     @apply font-serif text-ink;
-    text-wrap: balance;
-  }
-
-  p {
-    text-wrap: pretty;
   }
 
   /* A visible, on-brand focus ring for keyboard users everywhere. */
-  :focus-visible {
+  :where(.tpl-corner-house) :focus-visible {
     @apply outline-none ring-2 ring-offset-2 ring-offset-canvas;
     box-shadow: 0 0 0 3px rgb(var(--secondary));
     border-radius: 0.35rem;
   }
 
-  ::selection {
+  :where(.tpl-corner-house) ::selection {
     background: rgb(var(--primary-soft));
     color: rgb(var(--ink));
   }
 }
 
+/* Corner House component classes. Other templates must not reuse these names
+   (.label, .plate, .hairline, .prose-story, .dropcap): prefix your own. */
 @layer components {
   /* Small-caps boutique label: "MENU", "RESERVE", "SINCE 2014" */
   .label {

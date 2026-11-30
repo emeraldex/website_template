@@ -1,8 +1,9 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * Every colour here reads from a CSS variable declared in src/app/globals.css,
- * so re-theming the whole site is a one-file job.
+ * Every colour here reads from a CSS variable. Each template sets those
+ * variables (and --font-display / --font-body) on its own `.tpl-<slug>`
+ * wrapper, so the same utility classes take on each template's palette.
  */
 const config: Config = {
   content: ['./src/**/*.{ts,tsx,mdx}'],
@@ -32,8 +33,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ['var(--font-playfair)', 'Georgia', 'Cambria', 'serif'],
-        sans: ['var(--font-lato)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-display)', 'Georgia', 'Cambria', 'serif'],
+        sans: ['var(--font-body)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
         label: '0.22em',
