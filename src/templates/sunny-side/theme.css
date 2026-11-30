@@ -1,0 +1,515 @@
+/* ------------------------------------------------------------------------
+ * Sunny Side (/sunny-side)
+ *
+ * Bright and sticker-like: cream canvas, sunny yellow, coral and mint/lilac
+ * accents, deep navy ink for text, outlines and hard offset shadows.
+ *
+ * Contrast (WCAG 2.1, AA needs 4.5:1 for body text):
+ *   ink #2B2D42 on canvas #FFF8EC ......... 12.8   on paper #FFFFFF ... 13.5
+ *   ink on yellow #FFD23F ................. 9.3    ink on coral #FF6B57 . 4.8
+ *   ink on mint #7FDDB8 ................... 8.3    ink on lilac #C7B5FF . 7.4
+ *   ink-soft #565970 on canvas ............ 6.5    on canvas-deep ....... 6.0
+ *   primary-deep #A63321 on canvas ........ 6.4    on primary-soft ...... 5.2
+ *   yellow on ink (footer, chips) ......... 9.3    cream on ink ......... 12.8
+ * White text on coral is only 2.8:1, so coral surfaces always carry ink
+ * text, never white. ink-soft is never used on coral, mint or lilac fills.
+ *
+ * Everything here is scoped to .tpl-sunny-side and every class is prefixed
+ * `ss-`, because global CSS stays loaded across client-side navigations.
+ * ---------------------------------------------------------------------- */
+
+.tpl-sunny-side,
+:root:has(.tpl-sunny-side) {
+  --canvas: 255 248 236; /* #FFF8EC cream */
+  --canvas-deep: 255 237 204; /* #FFEDCC warm section wash */
+  --paper: 255 255 255; /* #FFFFFF card faces */
+
+  --primary: 255 107 87; /* #FF6B57 coral, fills with ink text */
+  --primary-bright: 255 138 91; /* #FF8A5B decorative */
+  --primary-soft: 255 217 210; /* #FFD9D2 tint */
+  --primary-deep: 166 51 33; /* #A63321 coral as text on light surfaces */
+
+  --secondary: 255 210 63; /* #FFD23F sunny yellow */
+  --secondary-soft: 255 240 184; /* #FFF0B8 */
+  --secondary-deep: 122 91 0; /* #7A5B00 yellow-family text (5.5:1 on yellow-soft) */
+
+  --ink: 43 45 66; /* #2B2D42 deep navy */
+  --ink-soft: 86 89 112; /* #565970 muted copy */
+
+  /* Extras for this template only. */
+  --mint: 127 221 184; /* #7FDDB8 */
+  --mint-soft: 213 245 232; /* #D5F5E8 */
+  --mint-deep: 30 117 83; /* #1E7553 text, 5.3:1 on canvas */
+  --lilac: 199 181 255; /* #C7B5FF */
+  --lilac-soft: 236 229 255; /* #ECE5FF */
+  --sky: 143 211 255; /* #8FD3FF */
+
+  --ss-outline: 3px;
+  --ss-shadow: 5px;
+}
+
+:root:has(.tpl-sunny-side) body {
+  background-color: rgb(255 248 236);
+}
+
+/* Element defaults at zero extra specificity, so utilities still win. */
+:where(.tpl-sunny-side) {
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  background-image: radial-gradient(circle at 2px 2px, rgb(var(--ink) / 0.07) 1.5px, transparent 0);
+  background-size: 28px 28px;
+  overflow-x: clip;
+}
+
+:where(.tpl-sunny-side) :is(h1, h2, h3, h4) {
+  font-family: var(--font-display), ui-rounded, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+:where(.tpl-sunny-side) :focus-visible {
+  outline: 3px solid rgb(var(--ink));
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgb(var(--secondary));
+}
+
+:where(.tpl-sunny-side) ::selection {
+  background: rgb(var(--secondary));
+  color: rgb(var(--ink));
+}
+
+/* Component classes below are wrapped in :where() so they carry no more
+   specificity than an element: Tailwind utilities on the same element
+   (hidden, w-full, p-0 …) always win. Classes used on links, buttons and
+   fields add :is(a, button) / :is(input, textarea), which weighs exactly one
+   element: enough to beat Tailwind's preflight reset, still below utilities. */
+
+/* Layout ------------------------------------------------------------- */
+
+:where(.ss-shell) {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  :where(.ss-shell) {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Sticker surfaces --------------------------------------------------- */
+
+:where(.ss-card) {
+  background: rgb(var(--paper));
+  border: var(--ss-outline) solid rgb(var(--ink));
+  border-radius: 1.75rem;
+  box-shadow: var(--ss-shadow) var(--ss-shadow) 0 rgb(var(--ink));
+}
+
+:where(.ss-outline) {
+  border: var(--ss-outline) solid rgb(var(--ink));
+}
+
+:where(.ss-pop) {
+  box-shadow: var(--ss-shadow) var(--ss-shadow) 0 rgb(var(--ink));
+}
+
+:where(.ss-bg-mint) { background-color: rgb(var(--mint)); }
+:where(.ss-bg-mint-soft) { background-color: rgb(var(--mint-soft)); }
+:where(.ss-bg-lilac) { background-color: rgb(var(--lilac)); }
+:where(.ss-bg-lilac-soft) { background-color: rgb(var(--lilac-soft)); }
+:where(.ss-bg-sky) { background-color: rgb(var(--sky)); }
+:where(.ss-text-mint-deep) { color: rgb(var(--mint-deep)); }
+
+/* Buttons ------------------------------------------------------------ */
+
+:where(.ss-btn):is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  border: var(--ss-outline) solid rgb(var(--ink));
+  border-radius: 999px;
+  background: rgb(var(--secondary));
+  color: rgb(var(--ink));
+  font-family: var(--font-display), ui-rounded, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.1;
+  box-shadow: 4px 4px 0 rgb(var(--ink));
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+  text-align: center;
+}
+:where(.ss-btn):is(a, button):hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgb(var(--ink));
+}
+:where(.ss-btn):is(a, button):active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 rgb(var(--ink));
+}
+:where(.ss-btn):is(a, button):disabled,
+:where(.ss-btn):is(a, button)[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: 2px 2px 0 rgb(var(--ink));
+}
+:where(.ss-btn-sm):is(a, button) {
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.95rem;
+}
+:where(.ss-btn-coral):is(a, button) { background: rgb(var(--primary)); }
+:where(.ss-btn-mint):is(a, button) { background: rgb(var(--mint)); }
+:where(.ss-btn-lilac):is(a, button) { background: rgb(var(--lilac)); }
+:where(.ss-btn-paper):is(a, button) { background: rgb(var(--paper)); }
+:where(.ss-btn-ink):is(a, button) {
+  background: rgb(var(--ink));
+  color: rgb(var(--secondary));
+  box-shadow: 4px 4px 0 rgb(var(--primary));
+}
+:where(.ss-btn-ink):is(a, button):hover { box-shadow: 6px 6px 0 rgb(var(--primary)); }
+
+/* Sticker badges ----------------------------------------------------- */
+
+:where(.ss-sticker) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.75rem;
+  border: var(--ss-outline) solid rgb(var(--ink));
+  border-radius: 999px;
+  background: rgb(var(--secondary));
+  color: rgb(var(--ink));
+  font-family: var(--font-display), ui-rounded, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  box-shadow: 3px 3px 0 rgb(var(--ink));
+  white-space: nowrap;
+}
+:where(.ss-sticker-coral) { background: rgb(var(--primary)); }
+:where(.ss-sticker-mint) { background: rgb(var(--mint)); }
+:where(.ss-sticker-lilac) { background: rgb(var(--lilac)); }
+:where(.ss-sticker-paper) { background: rgb(var(--paper)); }
+
+/* A round, starburst-ish badge ("from $12"). */
+:where(.ss-burst) {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  aspect-ratio: 1;
+  border: var(--ss-outline) solid rgb(var(--ink));
+  border-radius: 42% 58% 55% 45% / 50% 44% 56% 50%;
+  background: rgb(var(--primary));
+  color: rgb(var(--ink));
+  font-family: var(--font-display), ui-rounded, system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 3px 3px 0 rgb(var(--ink));
+}
+
+:where(.ss-eyebrow) {
+  font-family: var(--font-display), ui-rounded, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* A blobby, hand-drawn-feeling highlight behind a word in a heading. */
+:where(.ss-highlight) {
+  position: relative;
+  white-space: nowrap;
+  z-index: 0;
+}
+:where(.ss-highlight)::before {
+  content: '';
+  position: absolute;
+  inset: 0.1em -0.15em 0.02em;
+  z-index: -1;
+  border-radius: 0.4em 0.7em 0.5em 0.8em;
+  background: rgb(var(--ss-hl, var(--primary)));
+  transform: rotate(-1.5deg);
+}
+
+/* Chips: native radios/checkboxes styled as chunky pills. ------------- */
+
+:where(.ss-choice) {
+  position: relative;
+  display: block;
+}
+:where(.ss-choice) > input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1; /* invisible, but on top so clicks and taps land on the real control */
+}
+:where(.ss-choice) > input:disabled {
+  cursor: not-allowed;
+}
+:where(.ss-choice-face) {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 0.65rem 0.9rem;
+  border: var(--ss-outline) solid rgb(var(--ink));
+  border-radius: 1.1rem;
+  background: rgb(var(--paper));
+  box-shadow: 3px 3px 0 rgb(var(--ink));
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+:where(.ss-choice):hover > input:not(:disabled) + .ss-choice-face {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 rgb(var(--ink));
+}
+:where(.ss-choice) > input:checked + .ss-choice-face {
+  background: rgb(var(--ss-on, var(--secondary)));
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgb(var(--ink));
+}
+:where(.ss-choice) > input:focus-visible + .ss-choice-face {
+  outline: 3px solid rgb(var(--ink));
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgb(var(--secondary));
+}
+:where(.ss-choice) > input:disabled + .ss-choice-face {
+  opacity: 0.45;
+  box-shadow: none;
+}
+:where(.ss-tick) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 2.5px solid rgb(var(--ink));
+  border-radius: 0.45rem;
+  background: rgb(var(--paper));
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+:where(.ss-tick-round) {
+  border-radius: 999px;
+}
+:where(.ss-choice) > input:checked + .ss-choice-face .ss-tick {
+  background: rgb(var(--ink));
+  color: rgb(var(--secondary));
+}
+
+/* Toggle buttons (filters, tabs). */
+:where(.ss-pill):is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 1rem;
+  border: var(--ss-outline) solid rgb(var(--ink));
+  border-radius: 999px;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 3px 3px 0 rgb(var(--ink));
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+:where(.ss-pill):is(a, button):hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 rgb(var(--ink));
+}
+:where(.ss-pill):is(a, button)[aria-pressed='true'],
+:where(.ss-pill):is(a, button)[aria-selected='true'] {
+  background: rgb(var(--ss-on, var(--secondary)));
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgb(var(--ink));
+}
+
+/* Form fields -------------------------------------------------------- */
+
+:where(.ss-input):is(input, textarea) {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+  border: var(--ss-outline) solid rgb(var(--ink));
+  border-radius: 1rem;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-size: 1rem;
+  box-shadow: inset 3px 3px 0 rgb(var(--ink) / 0.08);
+}
+:where(.ss-input):is(input, textarea)::placeholder {
+  color: rgb(var(--ink-soft));
+}
+:where(.ss-input):is(input, textarea)[aria-invalid='true'] {
+  border-color: rgb(var(--primary-deep));
+  background: rgb(var(--primary-soft) / 0.35);
+}
+
+/* Bento grid ---------------------------------------------------------- */
+
+:where(.ss-bento) {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'hero'
+    'open'
+    'special'
+    'build'
+    'reviews'
+    'gram'
+    'visit';
+}
+@media (min-width: 640px) {
+  :where(.ss-bento) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'hero hero'
+      'open special'
+      'reviews special'
+      'build build'
+      'visit gram';
+  }
+}
+@media (min-width: 1024px) {
+  :where(.ss-bento) {
+    gap: 1.25rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      'hero hero open special'
+      'hero hero reviews special'
+      'build build visit gram';
+  }
+}
+:where(.ss-area-hero) { grid-area: hero; }
+:where(.ss-area-open) { grid-area: open; }
+:where(.ss-area-special) { grid-area: special; }
+:where(.ss-area-build) { grid-area: build; }
+:where(.ss-area-reviews) { grid-area: reviews; }
+:where(.ss-area-gram) { grid-area: gram; }
+:where(.ss-area-visit) { grid-area: visit; }
+
+:where(.ss-tile) {
+  position: relative;
+  overflow: hidden;
+  border: var(--ss-outline) solid rgb(var(--ink));
+  border-radius: 2rem;
+  box-shadow: 6px 6px 0 rgb(var(--ink));
+  height: 100%;
+}
+
+/* Marquee ------------------------------------------------------------ */
+
+:where(.ss-marquee) {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+:where(.ss-marquee-track) {
+  display: flex;
+  width: max-content;
+  animation: ss-marquee 32s linear infinite;
+}
+:where(.ss-marquee):hover .ss-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes ss-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Wobble ------------------------------------------------------------- */
+
+:where(.ss-wobble) {
+  animation: ss-wobble 3.2s ease-in-out infinite;
+  transform-origin: 50% 60%;
+}
+:where(.ss-wobble-hover):hover {
+  animation: ss-wobble 0.6s ease-in-out 2;
+}
+@keyframes ss-wobble {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+:where(.ss-float) {
+  animation: ss-float 4s ease-in-out infinite;
+}
+@keyframes ss-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+:where(.ss-pulse-dot) {
+  position: relative;
+}
+:where(.ss-pulse-dot)::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 3px solid currentColor;
+  animation: ss-pulse 1.8s ease-out infinite;
+}
+@keyframes ss-pulse {
+  from { transform: scale(0.6); opacity: 0.9; }
+  to { transform: scale(1.4); opacity: 0; }
+}
+
+/* Wavy dividers are inline SVGs (components/ui/Wave.tsx); this keeps them flush. */
+:where(.ss-wave) {
+  display: block;
+  width: 100%;
+  height: 28px;
+}
+@media (min-width: 768px) {
+  :where(.ss-wave) { height: 44px; }
+}
+
+/* Accordion chevron. */
+:where(.ss-chevron) {
+  transition: transform 0.2s ease;
+}
+[aria-expanded='true'] > .ss-chevron {
+  transform: rotate(45deg);
+}
+
+/* Motion off: the marquee, wobbles, floats and pulses all stop. */
+@media (prefers-reduced-motion: reduce) {
+  :where(.ss-marquee-track),
+  :where(.ss-wobble),
+  :where(.ss-wobble-hover):hover,
+  :where(.ss-float),
+  :where(.ss-pulse-dot)::after {
+    animation: none !important;
+  }
+  :where(.ss-marquee-track) {
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+  :where(.ss-marquee-dup) {
+    display: none;
+  }
+  :where(.ss-btn):is(a, button),
+  :where(.ss-pill):is(a, button),
+  :where(.ss-choice-face) {
+    transition: none;
+  }
+}
