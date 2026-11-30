@@ -23,8 +23,9 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
+  // `absolute` keeps the gallery's title suffix off this template's pages.
   title: {
-    default: `${site.name} — ${site.tagline}`,
+    absolute: `${site.name} — ${site.tagline}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,

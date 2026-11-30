@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "placeholders": "node scripts/placeholders-corner-house.mjs",
+    "placeholders": "node scripts/placeholders-corner-house.mjs && node scripts/placeholders-ember.mjs && node scripts/placeholders-sunny-side.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },

@@ -54,6 +54,12 @@ each template's palette and fonts. Corner House's tokens are in
 **Links.** Each template's `data/site.ts` sets a `basePath` (e.g.
 `'/corner-house'`) and exports `route()`; every internal link goes through it.
 
+**Writing template CSS.** A template's `theme.css` is loaded after
+`globals.css`, so a plain custom class (e.g. `.ss-btn`) beats Tailwind
+utilities on the same element. Wrap custom selectors in `:where()` to keep them
+at zero specificity, prefix them with the template's initials (`em-`, `ss-`),
+and don't use `@tailwind` or `@layer` outside `globals.css`.
+
 **The "All templates" pill.** While you browse a template, a small pill in the
 bottom-left corner leads back to the picker
 ([`src/templates/gallery/TemplateSwitcher.tsx`](src/templates/gallery/TemplateSwitcher.tsx)).
@@ -285,3 +291,57 @@ Per-page metadata and Open Graph tags, a generated OG share card
 ([`src/app/corner-house/opengraph-image.tsx`](src/app/corner-house/opengraph-image.tsx)), `sitemap.xml`,
 `robots.txt`, and structured data — `CafeOrCoffeeShop`, `Menu` and per-event
 `Event` schema in [`src/templates/corner-house/lib/schema.tsx`](src/templates/corner-house/lib/schema.tsx).
+
+---
+
+# Ember
+
+A dark, typographic site for a specialty coffee roastery and late-night
+espresso bar, at `/ember`. Demo brand: Ember Coffee Roasters in Collingwood,
+Melbourne (fictional address, AUD prices, `Australia/Melbourne` time).
+
+| Route | What it does |
+| --- | --- |
+| `/ember` | Full-screen hero, live "open now" status, "now brewing" ticker, single-origin carousel, roastery story |
+| `/ember/menu` | The menu as a board. Tap a drink to choose size, milk and extras with a live price, then add it to the cart |
+| `/ember/beans` | Bean shop with roast-level meter, tasting notes, grind options and roast filters, plus brew guides with a step timer |
+| `/ember/visit` | Address, map link, hours (including past-midnight weekends) and contact |
+
+**Order ahead is a demo.** The cart (kept in the visitor's browser) and the
+checkout produce a pickup time and an order number, and say plainly that
+nothing is sent and payment happens in store. Connect a real ordering or POS
+service before relying on it.
+
+**Rebranding.** Edit the data files in `src/templates/ember/data/`: `site.ts`
+(name, address, currency, time zone, socials), `hours.ts`, `menu.ts`,
+`beans.ts` and `guides.ts`. Colours and fonts are in
+`src/templates/ember/theme.css` and `src/app/ember/layout.tsx`. Placeholder art
+comes from `scripts/placeholders-ember.mjs`.
+
+---
+
+# Sunny Side
+
+A bright, sticker-style site for a single brunch and dessert cafe, at
+`/sunny-side`. Demo brand: Sunny Side Cafe in Fitzroy, Melbourne (fictional
+address, AUD prices, `Australia/Melbourne` time).
+
+| Route | What it does |
+| --- | --- |
+| `/sunny-side` | Bento-grid home page: hero, live "open now" tile, today's special, reviews, build-your-own teaser, Instagram and location tiles, marquee |
+| `/sunny-side/menu` | Category tabs, dietary filters (vegan, vegetarian, spicy, nut-free, gluten-free) with emoji badges, "NEW" and "Chef's fave" stickers |
+| `/sunny-side/build` | Build-your-own pancake stack in five steps, with a live drawing of the stack and an itemised price |
+| `/sunny-side/visit` | Table booking (party size, date, time slots from opening hours, seating preference), hours, map link and FAQ |
+
+**Table booking** works like Corner House's: it builds a pre-filled WhatsApp
+message once `contact.whatsapp` is set in `src/templates/sunny-side/data/site.ts`.
+While that number is empty, the confirmation says nothing was sent and asks the
+guest to call. The reviews are marked as placeholders; replace them with real
+ones or remove the tile.
+
+**Rebranding.** Edit the data files in `src/templates/sunny-side/data/`:
+`site.ts`, `hours.ts`, `menu.ts`, `builder.ts` (options and prices),
+`content.ts` (reviews, FAQ, marquee) and `art.ts` (image paths and alt text).
+Colours and fonts are in `src/templates/sunny-side/theme.css` and
+`src/app/sunny-side/layout.tsx`. Placeholder art comes from
+`scripts/placeholders-sunny-side.mjs`.
