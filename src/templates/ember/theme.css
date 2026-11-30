@@ -1,0 +1,334 @@
+/*
+ * Ember theme: near-black canvas, warm off-white ink, ember orange, brass.
+ *
+ * Everything is scoped to .tpl-ember (or :root:has(.tpl-ember)) because global
+ * CSS stays loaded across client-side navigation between templates. Custom
+ * classes are prefixed `em-`. No @tailwind / @layer here.
+ *
+ * WCAG contrast of the main pairs (all clear AA; most clear AAA):
+ *   ink #F3EDE4 on canvas #14110F ........ 16.2:1
+ *   ink on paper #201B18 .................. 14.7:1
+ *   ink-soft #B3A899 on canvas ............ 8.0:1   (on paper 7.3:1)
+ *   primary #FF6A2B on canvas ............. 6.6:1   (on paper 6.0:1, on primary-soft 5.4:1)
+ *   canvas text on primary (buttons) ...... 6.6:1
+ *   secondary #B8A07A on canvas ........... 7.5:1   (on paper 6.8:1)
+ *   primary-deep #B73D0B on ink (light) ... 4.9:1
+ *   secondary-deep #6A5638 on ink ......... 6.0:1
+ *   canvas on ink (inverted sections) ..... 16.2:1
+ */
+
+.tpl-ember,
+:root:has(.tpl-ember) {
+  --canvas: 20 17 15; /* #14110F near-black page base */
+  --canvas-deep: 12 10 9; /* #0C0A09 deeper bands, footer */
+  --paper: 32 27 24; /* #201B18 raised cards, drawer */
+  --primary: 255 106 43; /* #FF6A2B ember orange */
+  --primary-bright: 255 138 87; /* #FF8A57 hover */
+  --primary-soft: 58 29 16; /* #3A1D10 orange-tinted surface */
+  --primary-deep: 183 61 11; /* #B73D0B orange text on light surfaces */
+  --secondary: 184 160 122; /* #B8A07A brass */
+  --secondary-soft: 42 36 29; /* #2A241D brass-tinted surface */
+  --secondary-deep: 106 86 56; /* #6A5638 brass text on light surfaces */
+  --ink: 243 237 228; /* #F3EDE4 warm off-white text */
+  --ink-soft: 179 168 153; /* #B3A899 muted text */
+  --em-line: 243 237 228; /* hairlines, used at low alpha */
+  --em-header-h: 4rem;
+  color-scheme: dark;
+}
+
+:root:has(.tpl-ember) body {
+  background-color: rgb(20 17 15);
+}
+
+:root:has(.tpl-ember) {
+  scroll-padding-top: calc(var(--em-header-h) + 1rem);
+}
+
+:where(.tpl-ember) {
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  position: relative;
+  overflow-x: clip;
+}
+
+:where(.tpl-ember) :where(h1, h2, h3, h4) {
+  font-family: var(--font-display), 'Arial Narrow', Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  color: rgb(var(--ink));
+}
+
+:where(.tpl-ember) :focus-visible {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+:where(.tpl-ember) ::selection {
+  background: rgb(var(--primary));
+  color: rgb(var(--canvas));
+}
+
+/* Film grain over the whole template, beneath the header and dialogs. Pure
+   decoration: it never intercepts clicks. No stacking contexts are created
+   around the page content, so dialogs can rise above the gallery's pill. */
+.em-grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.em-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-feature-settings: 'zero' 1;
+}
+
+/* Small mono label: "NOW BREWING", "01 / BUILD". Brass on canvas is 7.5:1. */
+:where(.em-label) {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--secondary));
+}
+
+:where(.em-shell) {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .em-shell {
+    padding-inline: 2rem;
+  }
+}
+@media (min-width: 1280px) {
+  .em-shell {
+    padding-inline: 3rem;
+  }
+}
+
+/* Huge condensed display type that scales with the viewport. */
+.em-mega {
+  font-size: clamp(4.2rem, 17vw, 15rem);
+  line-height: 0.84;
+  letter-spacing: -0.005em;
+}
+
+.em-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(var(--ink));
+}
+
+.em-hairline {
+  border-color: rgb(var(--em-line) / 0.14);
+}
+
+/* A warm glow, positioned by the parent. */
+.em-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(var(--primary) / 0.42), rgb(var(--primary) / 0.12) 55%, transparent);
+  filter: blur(10px);
+}
+
+/* Component classes are wrapped in :where() so they weigh no more than an
+   element selector: they still beat Tailwind's preflight resets for buttons
+   and form fields (this file loads later), while utilities such as `hidden`,
+   `w-full` or `px-4` always override them. */
+
+/* Buttons */
+:is(a, button):where(.em-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.25rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+.em-btn:active {
+  transform: translateY(1px);
+}
+.em-btn-primary {
+  background: rgb(var(--primary));
+  color: rgb(var(--canvas));
+}
+.em-btn-primary:hover {
+  background: rgb(var(--primary-bright));
+}
+.em-btn-ghost {
+  border-color: rgb(var(--ink) / 0.35);
+  color: rgb(var(--ink));
+}
+.em-btn-ghost:hover {
+  border-color: rgb(var(--primary));
+  color: rgb(var(--primary));
+}
+.em-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Chip (filters, tasting notes) */
+:is(a, button, li, span):where(.em-chip) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgb(var(--ink) / 0.22);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: rgb(var(--ink));
+}
+
+/* Menu board: name ........ price */
+.em-leader {
+  flex: 1 1 auto;
+  min-width: 1.5rem;
+  margin-inline: 0.5rem;
+  border-bottom: 2px dotted rgb(var(--secondary) / 0.5);
+  transform: translateY(-0.3em);
+}
+
+/* "Now brewing" ticker */
+.em-marquee {
+  display: flex;
+  width: max-content;
+  animation: em-marquee 48s linear infinite;
+}
+.em-marquee-wrap:hover .em-marquee,
+.em-marquee-wrap:focus-within .em-marquee,
+.em-marquee-wrap[data-paused='true'] .em-marquee {
+  animation-play-state: paused;
+}
+@keyframes em-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* The live dot beside "Open now". */
+.em-pulse {
+  position: relative;
+}
+.em-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  opacity: 0;
+  animation: em-pulse 2.4s ease-out infinite;
+}
+@keyframes em-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Horizontal carousel */
+.em-carousel {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.em-carousel::-webkit-scrollbar {
+  display: none;
+}
+.em-carousel > * {
+  scroll-snap-align: start;
+}
+
+/* Custom radio / checkbox cards in the drink builder */
+.em-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.em-option span.em-option-face {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1.5px solid rgb(var(--ink) / 0.2);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  transition: border-color 0.15s, background-color 0.15s;
+  cursor: pointer;
+}
+.em-option:hover span.em-option-face {
+  border-color: rgb(var(--ink) / 0.45);
+}
+.em-option input:checked + span.em-option-face {
+  border-color: rgb(var(--primary));
+  background: rgb(var(--primary-soft));
+}
+.em-option input:focus-visible + span.em-option-face {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 2px;
+}
+
+/* Form fields */
+:is(input, select, textarea):where(.em-field) {
+  width: 100%;
+  min-height: 2.9rem;
+  border: 1.5px solid rgb(var(--ink) / 0.25);
+  border-radius: 0.6rem;
+  background: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+}
+.em-field:focus-visible {
+  border-color: rgb(var(--primary));
+}
+.em-field[aria-invalid='true'] {
+  border-color: rgb(var(--primary-bright));
+}
+
+/* A receipt-style surface (inverted: dark ink on off-white). */
+.em-receipt {
+  background: rgb(var(--ink));
+  color: rgb(var(--canvas));
+  background-image: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.025) 0 1px, transparent 1px 4px);
+}
+.em-receipt-edge {
+  height: 12px;
+  background: radial-gradient(circle at 8px 0, transparent 7px, rgb(var(--ink)) 7.5px) 0 0 / 16px 12px repeat-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .em-marquee,
+  .em-pulse::after {
+    animation: none;
+  }
+}
