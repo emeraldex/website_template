@@ -13,3 +13,6 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# Local agent worktrees
+.claude/worktrees/
