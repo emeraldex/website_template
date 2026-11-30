@@ -248,10 +248,10 @@ export const menuItems: MenuItem[] = [
   {
     id: 'breakfast-big',
     name: 'The Big Breakfast',
-    description: 'Eggs your way, sausage, bacon, mushrooms, tomato and toast.',
+    description: 'Eggs your way, chicken sausage, beef bacon, mushrooms, tomato and toast.',
     price: 32,
     category: 'breakfast',
-    tags: ['beef', 'recommended'],
+    tags: ['beef', 'chicken', 'recommended'],
     image: '/images/corner-house/menu-breakfast.svg',
     featured: true,
   },
@@ -286,10 +286,10 @@ export const menuItems: MenuItem[] = [
   {
     id: 'sandwich-chicken',
     name: 'Chicken Club',
-    description: 'Roast chicken, bacon, lettuce, tomato and mayo.',
+    description: 'Roast chicken, beef bacon, lettuce, tomato and mayo.',
     price: 24,
     category: 'sandwiches',
-    tags: ['chicken'],
+    tags: ['chicken', 'beef'],
     image: '/images/corner-house/menu-sandwiches.svg',
   },
   {
@@ -375,7 +375,7 @@ export const menuItems: MenuItem[] = [
   {
     id: 'main-fish-chips',
     name: 'Fish & Chips',
-    description: 'Beer-battered fish, fries and tartar sauce.',
+    description: 'Crispy battered fish, fries and tartar sauce.',
     price: 30,
     category: 'mains',
     tags: ['seafood'],

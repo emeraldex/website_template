@@ -34,6 +34,9 @@ export function Footer() {
             <p className="mt-5 max-w-xs text-[0.95rem] leading-relaxed text-paper/70">
               {site.tagline} Pull up a chair — the coffee is on.
             </p>
+            <p className="mt-4 max-w-xs rounded-tile border border-paper/20 px-4 py-3 text-[0.85rem] leading-relaxed text-paper/80">
+              <span className="font-bold text-paper">Halal · Muslim-friendly.</span> {site.halal}
+            </p>
             <div className="mt-6 flex gap-3">
               {socials.map(({ href, label, Icon }) => (
                 <a

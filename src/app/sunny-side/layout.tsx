@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Fredoka, Nunito } from 'next/font/google';
+import localFont from 'next/font/local';
 import '@/templates/sunny-side/theme.css';
 import { fullAddress, route, site } from '@/templates/sunny-side/data/site';
 import { weekHours } from '@/templates/sunny-side/data/hours';
@@ -9,15 +9,18 @@ import { MotionRoot } from '@/templates/sunny-side/components/ui/motion';
 
 // Fonts land in --font-display / --font-body on the wrapper, so Tailwind's
 // `font-serif` (the display face, despite the name) and `font-sans` follow.
-const fredoka = Fredoka({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+// Both are variable fonts shipped in src/templates/sunny-side/fonts (SIL Open
+// Font License), so the build never depends on fetching from Google Fonts.
+const fredoka = localFont({
+  src: '../../templates/sunny-side/fonts/fredoka-latin.woff2',
+  weight: '300 700',
   display: 'swap',
   variable: '--font-display',
 });
 
-const nunito = Nunito({
-  subsets: ['latin'],
+const nunito = localFont({
+  src: '../../templates/sunny-side/fonts/nunito-latin.woff2',
+  weight: '200 1000',
   display: 'swap',
   variable: '--font-body',
 });

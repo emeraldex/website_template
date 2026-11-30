@@ -33,6 +33,8 @@ function menuSchema() {
         .map((item) => ({
           '@type': 'MenuItem',
           name: item.name,
+          // Remove if the halal statement in site.ts no longer applies.
+          suitableForDiet: 'https://schema.org/HalalDiet',
           ...(item.description ? { description: item.description } : {}),
           // Items priced on the day (the cake counter) get no Offer.
           ...(isPriceOnRequest(item)
@@ -61,6 +63,9 @@ export default function MenuPage() {
         <div className="flex flex-wrap justify-center gap-3">
           <ButtonLink href={route('/reservations')}>Book an event</ButtonLink>
         </div>
+        <p className="mx-auto mt-6 max-w-md text-[0.88rem] text-ink-soft">
+          <span className="font-bold text-ink">Halal · Muslim-friendly.</span> {site.halal}
+        </p>
       </PageHeader>
 
       <div className="shell py-14">

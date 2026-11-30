@@ -65,6 +65,12 @@ export const site = {
   },
   priceRange: 'RM8–RM45',
   /**
+   * TEMPLATE: the halal statement shown in the footer and on the menu. Keep it
+   * only if it is true for the cafe, and name the real certification (e.g.
+   * JAKIM) if there is one. Never imply a certificate the cafe does not hold.
+   */
+  halal: 'All our food and drinks are made with halal-certified ingredients. No pork, no alcohol.',
+  /**
    * Sections that make promises to customers. Set one to `false` and its pages,
    * menu link, footer link, home-page section and sitemap entry all disappear.
    */

@@ -793,8 +793,15 @@ function sugarCubes() {
     .join('');
 }
 
+/** An overhead glass: orange juice (with a straw), lemonade or water. Soft drinks only. */
 function glass(kind = 'water') {
-  const inner = kind === 'red' ? `<circle r="25" fill="${F.berry}" opacity=".85"/><ellipse cx="-8" cy="-8" rx="7" ry="4" fill="${C.paper}" opacity=".3"/>` : kind === 'white' ? `<circle r="25" fill="${F.citrus}" opacity=".45"/>` : `<circle r="28" fill="${C.accentSoft}" opacity=".7"/>`;
+  const straw = `<path d="M6-6 30-40" stroke="${C.primaryBright}" stroke-width="5" stroke-linecap="round"/>`;
+  const inner =
+    kind === 'juice'
+      ? `<circle r="25" fill="${F.citrus}" opacity=".9"/><ellipse cx="-8" cy="-8" rx="7" ry="4" fill="${C.paper}" opacity=".35"/>${straw}`
+      : kind === 'lemonade'
+        ? `<circle r="25" fill="${F.citrus}" opacity=".45"/><circle cx="8" cy="-6" r="8" fill="none" stroke="${F.citrus}" stroke-width="3"/>`
+        : `<circle r="28" fill="${C.accentSoft}" opacity=".7"/>`;
   return { sh: 34, b: `<circle r="38" fill="${C.paper}" fill-opacity=".4" stroke="${C.paper}" stroke-width="3"/>${inner}<path d="M-24-22A32 32 0 0 1 6-32" fill="none" stroke="${C.paper}" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>` };
 }
 
@@ -1211,7 +1218,7 @@ const jobs = [
     'menu-mains',
     () =>
       overhead(67, 900, 900, ({ r, P }) =>
-        [P(0.13, 0.5, 1, 90, napkin()), P(0.56, 0.52, 1.9, 0, pastaPlate(r, { rim: C.accentDeep })), P(0.11, 0.5, 1.2, 0, fork()), P(0.84, 0.18, 1.3, 0, glass('red'))].join(''),
+        [P(0.13, 0.5, 1, 90, napkin()), P(0.56, 0.52, 1.9, 0, pastaPlate(r, { rim: C.accentDeep })), P(0.11, 0.5, 1.2, 0, fork()), P(0.84, 0.18, 1.3, 0, glass('juice'))].join(''),
       6),
   ],
   [
@@ -1282,8 +1289,8 @@ const jobs = [
           P(0.5, 0.5, 1.45, 0, pastaPlate(r, { bowl: true, rim: C.paper, n: 26 })),
           P(0.19, 0.5, 1.35, 0, sideSalad(r, C.paper)),
           P(0.8, 0.5, 1.05, 0, { sh: [330, 240, 18], b: board(330, 240) + grp(-20, -40, 0.7, 0, loaf(r).b) + slices }),
-          ...[0.12, 0.36, 0.64, 0.88].map((x, i) => P(x, 0.12, 0.9, 0, sidePlate(r, 72, C.paper, crumbs(r, 6, 30))) + P(x + 0.08, 0.14, 0.9, 0, glass(i % 2 ? 'red' : 'white'))),
-          ...[0.24, 0.5, 0.76].map((x, i) => P(x, 0.88, 0.9, 0, sidePlate(r, 72, C.paper, '')) + P(x + 0.08, 0.86, 0.9, 0, glass(i % 2 ? 'water' : 'red'))),
+          ...[0.12, 0.36, 0.64, 0.88].map((x, i) => P(x, 0.12, 0.9, 0, sidePlate(r, 72, C.paper, crumbs(r, 6, 30))) + P(x + 0.08, 0.14, 0.9, 0, glass(i % 2 ? 'juice' : 'lemonade'))),
+          ...[0.24, 0.5, 0.76].map((x, i) => P(x, 0.88, 0.9, 0, sidePlate(r, 72, C.paper, '')) + P(x + 0.08, 0.86, 0.9, 0, glass(i % 2 ? 'water' : 'juice'))),
         ].join('');
       }, 3),
   ],
