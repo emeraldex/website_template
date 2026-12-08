@@ -1,4 +1,6 @@
 import type { ArtKey } from '@/templates/sunny-side/data/art';
+import { CupSoda, Donut, Egg, EggFried, Flame, Nut, NutOff, Salad, Vegan, WheatOff, type LucideIcon } from 'lucide-react';
+import { Pancakes } from '@/templates/sunny-side/components/ui/pancakes-icon';
 
 /**
  * The menu: categories, items, dietary tags and the filters built on them.
@@ -15,12 +17,12 @@ import type { ArtKey } from '@/templates/sunny-side/data/art';
 export type DietTag = 'vegan' | 'vegetarian' | 'spicy' | 'nuts' | 'gluten-free';
 
 /** Badge shown on a card. `label` is what screen readers hear alongside the emoji. */
-export const dietTags: Record<DietTag, { emoji: string; label: string; short: string }> = {
-  vegan: { emoji: '🌱', label: 'Vegan', short: 'VG' },
-  vegetarian: { emoji: '🥚', label: 'Vegetarian', short: 'V' },
-  spicy: { emoji: '🌶️', label: 'Spicy', short: 'Hot' },
-  nuts: { emoji: '🥜', label: 'Contains nuts', short: 'Nuts' },
-  'gluten-free': { emoji: '🌾', label: 'Gluten-free', short: 'GF' },
+export const dietTags: Record<DietTag, { icon: LucideIcon; label: string; short: string }> = {
+  vegan: { icon: Vegan, label: 'Vegan', short: 'VG' },
+  vegetarian: { icon: Egg, label: 'Vegetarian', short: 'V' },
+  spicy: { icon: Flame, label: 'Spicy', short: 'Hot' },
+  nuts: { icon: Nut, label: 'Contains nuts', short: 'Nuts' },
+  'gluten-free': { icon: WheatOff, label: 'Gluten-free', short: 'GF' },
 };
 
 export type Sticker = 'new' | 'fave';
@@ -32,14 +34,14 @@ export const stickers: Record<Sticker, string> = {
 
 export type CategoryId = 'stacks' | 'eggs' | 'bowls' | 'sweets' | 'drinks';
 
-export type MenuCategory = { id: CategoryId; name: string; emoji: string; blurb: string };
+export type MenuCategory = { id: CategoryId; name: string; icon: LucideIcon; blurb: string };
 
 export const menuCategories: MenuCategory[] = [
-  { id: 'stacks', name: 'Pancakes & waffles', emoji: '🥞', blurb: 'Fluffy, golden and stacked high. Or build your own.' },
-  { id: 'eggs', name: 'Eggs & savoury', emoji: '🍳', blurb: 'Eggs every way, all day long.' },
-  { id: 'bowls', name: 'Bowls & toasts', emoji: '🥑', blurb: 'Bright, fresh and loaded with good stuff.' },
-  { id: 'sweets', name: 'Cakes & donuts', emoji: '🍩', blurb: 'From the dessert counter, baked this morning.' },
-  { id: 'drinks', name: 'Drinks & shakes', emoji: '🧋', blurb: 'Coffee, iced things, shakes and juice.' },
+  { id: 'stacks', name: 'Pancakes & waffles', icon: Pancakes, blurb: 'Fluffy, golden and stacked high. Or build your own.' },
+  { id: 'eggs', name: 'Eggs & savoury', icon: EggFried, blurb: 'Eggs every way, all day long.' },
+  { id: 'bowls', name: 'Bowls & toasts', icon: Salad, blurb: 'Bright, fresh and loaded with good stuff.' },
+  { id: 'sweets', name: 'Cakes & donuts', icon: Donut, blurb: 'From the dessert counter, baked this morning.' },
+  { id: 'drinks', name: 'Drinks & shakes', icon: CupSoda, blurb: 'Coffee, iced things, shakes and juice.' },
 ];
 
 export type MenuItem = {
@@ -279,18 +281,18 @@ export type DietFilterId = 'vegan' | 'vegetarian' | 'gluten-free' | 'nut-free' |
  * The dietary filters on the menu page. Selected filters combine with AND:
  * an item shows only if it passes every selected filter.
  */
-export const dietFilters: { id: DietFilterId; emoji: string; label: string; test: (item: MenuItem) => boolean }[] = [
-  { id: 'vegan', emoji: '🌱', label: 'Vegan', test: (item) => item.tags.includes('vegan') },
+export const dietFilters: { id: DietFilterId; icon: LucideIcon; label: string; test: (item: MenuItem) => boolean }[] = [
+  { id: 'vegan', icon: Vegan, label: 'Vegan', test: (item) => item.tags.includes('vegan') },
   {
     id: 'vegetarian',
-    emoji: '🥚',
+    icon: Egg,
     label: 'Vegetarian',
     // Everything vegan is vegetarian too.
     test: (item) => item.tags.includes('vegetarian') || item.tags.includes('vegan'),
   },
-  { id: 'gluten-free', emoji: '🌾', label: 'Gluten-free', test: (item) => item.tags.includes('gluten-free') },
-  { id: 'nut-free', emoji: '🥜', label: 'No nuts', test: (item) => !item.tags.includes('nuts') },
-  { id: 'spicy', emoji: '🌶️', label: 'Spicy', test: (item) => item.tags.includes('spicy') },
+  { id: 'gluten-free', icon: WheatOff, label: 'Gluten-free', test: (item) => item.tags.includes('gluten-free') },
+  { id: 'nut-free', icon: NutOff, label: 'No nuts', test: (item) => !item.tags.includes('nuts') },
+  { id: 'spicy', icon: Flame, label: 'Spicy', test: (item) => item.tags.includes('spicy') },
 ];
 
 /** Items in `category` (or all, for 'all') that pass every selected filter, in menu order. */

@@ -13,6 +13,8 @@ import { BuildTeaser } from '@/templates/sunny-side/components/home/BuildTeaser'
 import { MenuCard } from '@/templates/sunny-side/components/menu/MenuCard';
 import { Marquee, Sticker, Wave } from '@/templates/sunny-side/components/ui/bits';
 import { Pop } from '@/templates/sunny-side/components/ui/motion';
+import { Baby, Check, MapPin, MoonStar, Palette, Star } from 'lucide-react';
+import { Icon, Pancakes } from '@/templates/sunny-side/components/ui/icon';
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} · ${site.tagline}` },
@@ -27,10 +29,10 @@ const favourites = ['sunny-stack', 'strawberry-matcha', 'funfetti-cake']
 const grams = [art.gram1, art.gram2, art.gram3, art.gram4];
 
 const familyPerks = [
-  { emoji: '🪑', text: 'High chairs and booster seats, just tick the box when you book' },
-  { emoji: '🥞', text: 'Mini stacks and babyccinos on the kids menu' },
-  { emoji: '🛝', text: 'Room for strollers, plus crayons at the counter' },
-  { emoji: '🤲', text: 'Muslim-friendly: no pork, no alcohol, and a surau a short walk away' },
+  { icon: Baby, text: 'High chairs and booster seats, just tick the box when you book' },
+  { icon: Pancakes, text: 'Mini stacks and babyccinos on the kids menu' },
+  { icon: Palette, text: 'Room for strollers, plus crayons at the counter' },
+  { icon: MoonStar, text: 'Muslim-friendly: no pork, no alcohol, and a surau a short walk away' },
 ];
 
 export default function HomePage() {
@@ -46,11 +48,11 @@ export default function HomePage() {
               <div className="relative z-10 max-w-[34rem] p-6 sm:p-9">
                 <div className="flex flex-wrap items-center gap-2">
                   <Sticker tone="paper" rotate={-4}>
-                    ☀️ {site.contact.suburbShort}, {site.contact.city}
+                    <Icon icon={MapPin} /> {site.contact.suburbShort}, {site.contact.city}
                   </Sticker>
                   {/* TEMPLATE: keep only if `site.halal` is true for your kitchen. */}
                   <Sticker tone="mint" rotate={3}>
-                    <span title={site.halal}>✓ {site.halalBadge}</span>
+                    <span title={site.halal}><Icon icon={Check} /> {site.halalBadge}</span>
                     <span className="sr-only">: {site.halal}</span>
                   </Sticker>
                 </div>
@@ -243,7 +245,7 @@ export default function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Sticker tone="coral" rotate={-3}>
-              ★ Chef&rsquo;s faves
+              <Icon icon={Star} className="fill-current" /> Chef&rsquo;s faves
             </Sticker>
             <h2 id="ss-faves-title" className="mt-4 text-4xl sm:text-5xl">
               The ones everyone photographs
@@ -292,8 +294,8 @@ export default function HomePage() {
               <ul className="mt-6 space-y-3">
                 {familyPerks.map((perk) => (
                   <li key={perk.text} className="flex items-center gap-3 rounded-2xl border-[3px] border-ink bg-paper px-4 py-3 font-semibold">
-                    <span className="text-2xl" aria-hidden>
-                      {perk.emoji}
+                    <span className="text-2xl">
+                      <Icon icon={perk.icon} />
                     </span>
                     {perk.text}
                   </li>

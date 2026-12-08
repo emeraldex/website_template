@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { PancakePreview } from '@/templates/sunny-side/components/build/PancakePreview';
 import type { Stack } from '@/templates/sunny-side/lib/builder';
+import { Pause, Play } from 'lucide-react';
+import { Icon } from '@/templates/sunny-side/components/ui/icon';
 
 /** A few example stacks the teaser cycles through (paused under reduced motion). */
 const DEMOS: Stack[] = [
@@ -44,7 +46,7 @@ export function BuildTeaser({ className }: { className?: string }) {
           aria-pressed={stopped}
           className="absolute bottom-1 right-1 grid h-10 w-10 place-items-center rounded-full border-[3px] border-ink bg-paper text-sm font-bold"
         >
-          <span aria-hidden>{stopped ? '▶' : '❚❚'}</span>
+          <Icon icon={stopped ? Play : Pause} className="fill-current" />
           <span className="sr-only">Pause the example stacks</span>
         </button>
       )}

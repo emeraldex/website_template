@@ -3,6 +3,8 @@ import { weekHours } from '@/templates/sunny-side/data/hours';
 import { fullAddress, mapsUrl, navLinks, site } from '@/templates/sunny-side/data/site';
 import { summariseWeek } from '@/templates/sunny-side/lib/time';
 import { EggMark, Wave } from '@/templates/sunny-side/components/ui/bits';
+import { Check } from 'lucide-react';
+import { Icon } from '@/templates/sunny-side/components/ui/icon';
 
 export function Footer() {
   const rows = summariseWeek(weekHours);
@@ -24,8 +26,8 @@ export function Footer() {
               className="mt-4 inline-flex max-w-xs items-start gap-2 rounded-2xl border-2 px-3 py-2 text-sm font-semibold"
               style={{ borderColor: 'rgb(var(--mint))' }}
             >
-              <span aria-hidden style={{ color: 'rgb(var(--mint))' }}>
-                ✓
+              <span style={{ color: 'rgb(var(--mint))' }}>
+                <Icon icon={Check} />
               </span>
               <span>
                 <span className="font-bold" style={{ color: 'rgb(var(--mint))' }}>

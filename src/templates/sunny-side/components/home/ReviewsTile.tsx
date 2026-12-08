@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { reviews } from '@/templates/sunny-side/data/content';
+import { Star } from 'lucide-react';
+import { Icon } from '@/templates/sunny-side/components/ui/icon';
 
 /** Review carousel: manual only (no auto-advance), with the current slide announced politely. */
 export function ReviewsTile() {
@@ -18,7 +20,9 @@ export function ReviewsTile() {
           Happy tummies
         </h2>
         <p className="text-xl tracking-tight text-primary-deep" aria-label={`${review.stars} out of 5 stars`}>
-          {'★'.repeat(review.stars)}
+          {Array.from({ length: review.stars }, (_, i) => (
+            <Icon key={i} icon={Star} className="fill-current" />
+          ))}
         </p>
       </div>
       <div className="relative mt-4 flex-1" aria-live="polite" aria-atomic="true">

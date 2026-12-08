@@ -3,6 +3,7 @@ import { booking as rules, type DayHours } from '@/templates/sunny-side/data/hou
 import { site } from '@/templates/sunny-side/data/site';
 import { formatTime, fromMinutes, toMinutes } from '@/templates/sunny-side/lib/format';
 import { addDays, hoursOn, weekdayOf, type CafeNow } from '@/templates/sunny-side/lib/time';
+import { Shuffle, Sofa, Sun } from 'lucide-react';
 
 /**
  * Table booking: the days and time slots a guest can pick, the form schema,
@@ -58,9 +59,9 @@ export function dateChipParts(iso: string) {
 }
 
 export const seatingOptions = [
-  { id: 'indoor', label: 'Indoors', emoji: '🪴', hint: 'Cosy booths by the window' },
-  { id: 'patio', label: 'Patio', emoji: '☀️', hint: 'Bright and breezy, with ceiling fans' },
-  { id: 'any', label: 'No preference', emoji: '🤷', hint: 'Wherever is free' },
+  { id: 'indoor', label: 'Indoors', icon: Sofa, hint: 'Cosy booths by the window' },
+  { id: 'patio', label: 'Patio', icon: Sun, hint: 'Bright and breezy, with ceiling fans' },
+  { id: 'any', label: 'No preference', icon: Shuffle, hint: 'Wherever is free' },
 ] as const;
 
 export type SeatingId = (typeof seatingOptions)[number]['id'];

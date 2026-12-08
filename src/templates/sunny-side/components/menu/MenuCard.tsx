@@ -2,6 +2,8 @@ import Image from 'next/image';
 import { art } from '@/templates/sunny-side/data/art';
 import { dietTags, stickers, type MenuItem } from '@/templates/sunny-side/data/menu';
 import { cx, formatMenuPrice } from '@/templates/sunny-side/lib/format';
+import { Star } from 'lucide-react';
+import { Icon } from '@/templates/sunny-side/components/ui/icon';
 
 export const cardTones = ['rgb(var(--secondary))', 'rgb(var(--mint))', 'rgb(var(--lilac))', 'rgb(var(--primary-soft))', 'rgb(var(--sky))'];
 
@@ -36,7 +38,7 @@ export function MenuCard({
             className={cx('ss-sticker absolute right-3 top-3', item.sticker === 'new' ? 'ss-sticker-coral' : '')}
             style={{ transform: `rotate(${item.sticker === 'new' ? 8 : -6}deg)` }}
           >
-            {item.sticker === 'fave' ? <span aria-hidden>★</span> : null}
+            {item.sticker === 'fave' ? <Icon icon={Star} className="mr-1 fill-current" /> : null}
             {stickers[item.sticker]}
           </span>
         ) : null}
@@ -57,7 +59,7 @@ export function MenuCard({
                 key={tag}
                 className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-canvas px-2 py-0.5 text-sm font-bold"
               >
-                <span aria-hidden>{dietTags[tag].emoji}</span>
+                <Icon icon={dietTags[tag].icon} />
                 {dietTags[tag].label}
               </li>
             ))}

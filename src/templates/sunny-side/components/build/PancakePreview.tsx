@@ -173,6 +173,15 @@ function ToppingArt({ kind, x, y }: { kind: ToppingKind; x: number; y: number })
   }
 }
 
+/** A topping drawn on its own, as the icon for its choice card in the builder. */
+export function ToppingSwatch({ kind, className }: { kind: ToppingKind; className?: string }) {
+  return (
+    <svg viewBox="-44 -38 88 60" className={className} aria-hidden focusable="false">
+      <ToppingArt kind={kind} x={0} y={0} />
+    </svg>
+  );
+}
+
 /** Where toppings sit on the top pancake: the first two get the middle. */
 const SLOTS = [
   { dx: 0, dy: -8 },
@@ -228,6 +237,31 @@ function SideArt({ kind }: { kind: string }) {
     default:
       return null;
   }
+}
+
+/** Each side drawn on its own, framed to its size. */
+const SIDE_VIEWBOX: Record<string, string> = {
+  fruit: '358 296 104 104',
+  hashbrown: '348 296 124 104',
+  babyccino: '352 310 116 92',
+  'iced-latte': '342 246 136 150',
+};
+
+/** A side drawn on its own, as the icon for its choice card. "No side" gets a crossed-out circle. */
+export function SideSwatch({ kind, className }: { kind: string; className?: string }) {
+  if (kind === 'none') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden focusable="false" fill="none" stroke={INK} strokeWidth={2.5} strokeLinecap="round">
+        <circle cx="12" cy="12" r="8" />
+        <path d="m6.5 6.5 11 11" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox={SIDE_VIEWBOX[kind] ?? '338 240 144 156'} className={className} aria-hidden focusable="false">
+      <SideArt kind={kind} />
+    </svg>
+  );
 }
 
 export function describeStack(stack: Stack) {

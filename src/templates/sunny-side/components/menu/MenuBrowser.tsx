@@ -12,11 +12,13 @@ import {
   type MenuItem,
 } from '@/templates/sunny-side/data/menu';
 import { MenuCard } from '@/templates/sunny-side/components/menu/MenuCard';
+import { EggFried, Sparkles, type LucideIcon } from 'lucide-react';
+import { Icon } from '@/templates/sunny-side/components/ui/icon';
 
 type Tab = CategoryId | 'all';
-const TABS: { id: Tab; label: string; emoji: string }[] = [
-  { id: 'all', label: 'Everything', emoji: '✨' },
-  ...menuCategories.map((c) => ({ id: c.id, label: c.name, emoji: c.emoji })),
+const TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
+  { id: 'all', label: 'Everything', icon: Sparkles },
+  ...menuCategories.map((c) => ({ id: c.id, label: c.name, icon: c.icon })),
 ];
 
 function Grid({ items, offset = 0 }: { items: MenuItem[]; offset?: number }) {
@@ -90,7 +92,7 @@ export function MenuBrowser() {
               onKeyDown={(e) => onTabKey(e, i)}
               className="ss-pill shrink-0"
             >
-              <span aria-hidden>{t.emoji}</span>
+              <Icon icon={t.icon} />
               {t.label}
             </button>
           ))}
@@ -110,7 +112,7 @@ export function MenuBrowser() {
                 className="ss-pill"
                 style={{ ['--ss-on' as string]: 'var(--mint)' }}
               >
-                <span aria-hidden>{f.emoji}</span>
+                <Icon icon={f.icon} />
                 {f.label}
               </button>
             ))}
@@ -136,8 +138,8 @@ export function MenuBrowser() {
       <div id="ss-menu-panel" role="tabpanel" aria-labelledby={`ss-tab-${tab}`} tabIndex={0} className="mt-4 rounded-3xl">
         {items.length === 0 ? (
           <div className="ss-card mx-auto max-w-lg p-8 text-center">
-            <p className="text-6xl" aria-hidden>
-              🍳
+            <p className="text-6xl">
+              <Icon icon={EggFried} className="mx-auto" />
             </p>
             <h2 className="mt-4 text-3xl">Nothing matches all of those.</h2>
             <p className="mt-2 text-ink-soft">
@@ -163,7 +165,7 @@ export function MenuBrowser() {
                 <section key={category.id} aria-labelledby={`ss-cat-${category.id}`}>
                   <div className="mb-5 flex flex-wrap items-end gap-x-4 gap-y-1">
                     <h2 id={`ss-cat-${category.id}`} className="text-3xl sm:text-4xl">
-                      <span aria-hidden>{category.emoji} </span>
+                      <Icon icon={category.icon} className="mr-2" />
                       {category.name}
                     </h2>
                     <p className="pb-1 text-ink-soft">{category.blurb}</p>

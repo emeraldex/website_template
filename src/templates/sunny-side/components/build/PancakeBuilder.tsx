@@ -27,6 +27,9 @@ import {
 import { cx, formatPrice } from '@/templates/sunny-side/lib/format';
 import { PancakePreview } from '@/templates/sunny-side/components/build/PancakePreview';
 import { Sticker } from '@/templates/sunny-side/components/ui/bits';
+import { Check } from 'lucide-react';
+import { Icon } from '@/templates/sunny-side/components/ui/icon';
+import { SideSwatch, ToppingSwatch } from '@/templates/sunny-side/components/build/PancakePreview';
 
 const STEPS = [
   { id: 'base', label: 'Batter' },
@@ -239,11 +242,9 @@ export function PancakeBuilder() {
                     />
                     <span className="ss-choice-face">
                       <span className="ss-tick" aria-hidden>
-                        {checked ? '✓' : ''}
+                        {checked ? <Icon icon={Check} /> : ''}
                       </span>
-                      <span className="text-2xl" aria-hidden>
-                        {t.emoji}
-                      </span>
+                      <ToppingSwatch kind={t.kind} className="h-9 w-12 shrink-0" />
                       <span className="flex-1 font-bold">
                         {t.name}
                         {t.isNew ? <span className="ml-2 rounded-full bg-primary px-2 text-xs">NEW!</span> : null}
@@ -281,7 +282,7 @@ export function PancakeBuilder() {
                     />
                     <span className="ss-choice-face">
                       <span className="ss-tick" aria-hidden>
-                        {checked ? '✓' : ''}
+                        {checked ? <Icon icon={Check} /> : ''}
                       </span>
                       <span className="h-7 w-7 shrink-0 rounded-full border-[3px] border-ink" style={{ background: s.colour }} aria-hidden />
                       <span className="flex-1 font-bold">{s.name}</span>
@@ -312,9 +313,7 @@ export function PancakeBuilder() {
                     <span className="ss-tick ss-tick-round" aria-hidden>
                       {stack.side === s.id ? '●' : ''}
                     </span>
-                    <span className="text-2xl" aria-hidden>
-                      {s.emoji}
-                    </span>
+                    <SideSwatch kind={s.kind} className="h-9 w-12 shrink-0" />
                     <span className="flex-1 font-bold">{s.name}</span>
                     <span className="text-sm font-bold">{s.price ? plus(s.price) : '–'}</span>
                   </span>

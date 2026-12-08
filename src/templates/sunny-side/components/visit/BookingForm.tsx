@@ -22,6 +22,8 @@ import {
 import { cx, formatTime } from '@/templates/sunny-side/lib/format';
 import { addDays, closedDays } from '@/templates/sunny-side/lib/time';
 import { useCafeNow } from '@/templates/sunny-side/lib/useCafeNow';
+import { Baby, Check, UserRound } from 'lucide-react';
+import { Icon } from '@/templates/sunny-side/components/ui/icon';
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -251,7 +253,9 @@ export function BookingForm() {
                   <span aria-hidden>+</span>
                 </button>
                 <span className="hidden text-2xl sm:inline" aria-hidden>
-                  {'🙂'.repeat(Math.min(field.value, 6))}
+                  {Array.from({ length: Math.min(field.value, 6) }, (_, i) => (
+                    <Icon key={i} icon={UserRound} />
+                  ))}
                   {field.value > 6 ? '…' : ''}
                 </span>
               </div>
@@ -363,8 +367,8 @@ export function BookingForm() {
                         onChange={() => field.onChange(o.id)}
                       />
                       <span className="ss-choice-face">
-                        <span className="text-2xl" aria-hidden>
-                          {o.emoji}
+                        <span className="text-2xl">
+                          <Icon icon={o.icon} />
                         </span>
                         <span>
                           <span className="block font-bold">{o.label}</span>
@@ -381,10 +385,10 @@ export function BookingForm() {
             <input type="checkbox" {...register('highChair')} />
             <span className="ss-choice-face">
               <span className="ss-tick" aria-hidden>
-                {watch('highChair') ? '✓' : ''}
+                {watch('highChair') ? <Icon icon={Check} /> : ''}
               </span>
-              <span aria-hidden className="text-xl">
-                🪑
+              <span className="text-xl">
+                <Icon icon={Baby} />
               </span>
               <span className="font-bold">High chair needed</span>
             </span>
