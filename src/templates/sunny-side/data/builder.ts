@@ -22,7 +22,7 @@ export type BaseOption = {
 
 export type ToppingKind = 'berries' | 'banana' | 'cream' | 'sprinkles' | 'crumb' | 'coconut' | 'beef-bacon' | 'egg' | 'mochi';
 
-export type AddOn = { id: string; name: string; emoji: string; price: number; isNew?: boolean };
+export type AddOn = { id: string; name: string; price: number; isNew?: boolean };
 export type Topping = AddOn & { kind: ToppingKind };
 export type Sauce = Omit<AddOn, 'price'> & { colour: string };
 export type Side = AddOn & { kind: 'none' | 'fruit' | 'hashbrown' | 'babyccino' | 'iced-latte' };
@@ -84,15 +84,15 @@ export const bases: BaseOption[] = [
 export const MAX_TOPPINGS = 4;
 
 export const toppings: Topping[] = [
-  { id: 'berries', name: 'Mixed berries', emoji: '🫐', price: 4.5, kind: 'berries' },
-  { id: 'banana', name: 'Banana coins', emoji: '🍌', price: 2.5, kind: 'banana' },
-  { id: 'cream', name: 'Whipped cream', emoji: '🍦', price: 3, kind: 'cream' },
-  { id: 'sprinkles', name: 'Rainbow sprinkles', emoji: '🌈', price: 2, kind: 'sprinkles' },
-  { id: 'biscoff', name: 'Biscoff crumb', emoji: '🍪', price: 3.5, kind: 'crumb', isNew: true },
-  { id: 'coconut', name: 'Toasted coconut', emoji: '🥥', price: 2.5, kind: 'coconut' },
-  { id: 'mochi', name: 'Mini mochi', emoji: '🍡', price: 4, kind: 'mochi' },
-  { id: 'beef-bacon', name: 'Crispy beef bacon', emoji: '🥩', price: 7.5, kind: 'beef-bacon' },
-  { id: 'egg', name: 'Sunny-side egg', emoji: '🍳', price: 3.5, kind: 'egg' },
+  { id: 'berries', name: 'Mixed berries', price: 4.5, kind: 'berries' },
+  { id: 'banana', name: 'Banana coins', price: 2.5, kind: 'banana' },
+  { id: 'cream', name: 'Whipped cream', price: 3, kind: 'cream' },
+  { id: 'sprinkles', name: 'Rainbow sprinkles', price: 2, kind: 'sprinkles' },
+  { id: 'biscoff', name: 'Biscoff crumb', price: 3.5, kind: 'crumb', isNew: true },
+  { id: 'coconut', name: 'Toasted coconut', price: 2.5, kind: 'coconut' },
+  { id: 'mochi', name: 'Mini mochi', price: 4, kind: 'mochi' },
+  { id: 'beef-bacon', name: 'Crispy beef bacon', price: 7.5, kind: 'beef-bacon' },
+  { id: 'egg', name: 'Sunny-side egg', price: 3.5, kind: 'egg' },
 ];
 
 /** Up to this many sauces. The first is included; each extra costs `extraSauce`. */
@@ -100,20 +100,20 @@ export const MAX_SAUCES = 2;
 export const extraSauce = 2;
 
 export const sauces: Sauce[] = [
-  { id: 'maple', name: 'Maple syrup', emoji: '🍁', colour: '#C7772A' },
-  { id: 'fudge', name: 'Chocolate fudge', emoji: '🍫', colour: '#5A3220' },
-  { id: 'caramel', name: 'Salted caramel', emoji: '🍯', colour: '#E0A030' },
-  { id: 'berry', name: 'Berry coulis', emoji: '🍓', colour: '#D23A5E' },
-  { id: 'gula-melaka', name: 'Gula melaka syrup', emoji: '🌴', colour: '#8A4B1F' },
+  { id: 'maple', name: 'Maple syrup', colour: '#C7772A' },
+  { id: 'fudge', name: 'Chocolate fudge', colour: '#5A3220' },
+  { id: 'caramel', name: 'Salted caramel', colour: '#E0A030' },
+  { id: 'berry', name: 'Berry coulis', colour: '#D23A5E' },
+  { id: 'gula-melaka', name: 'Gula melaka syrup', colour: '#8A4B1F' },
 ];
 
 export const sides: Side[] = [
-  { id: 'none', name: 'No side', emoji: '🙅', price: 0, kind: 'none' },
-  { id: 'fruit', name: 'Fruit cup', emoji: '🍉', price: 7, kind: 'fruit' },
-  { id: 'hashbrown', name: 'Hash browns', emoji: '🥔', price: 6, kind: 'hashbrown' },
-  { id: 'babyccino', name: 'Babyccino', emoji: '🍼', price: 5, kind: 'babyccino' },
+  { id: 'none', name: 'No side', price: 0, kind: 'none' },
+  { id: 'fruit', name: 'Fruit cup', price: 7, kind: 'fruit' },
+  { id: 'hashbrown', name: 'Hash browns', price: 6, kind: 'hashbrown' },
+  { id: 'babyccino', name: 'Babyccino', price: 5, kind: 'babyccino' },
   // Add-on price with a stack; the iced latte on its own costs more on the menu.
-  { id: 'iced-latte', name: 'Iced latte', emoji: '🧊', price: 8, kind: 'iced-latte' },
+  { id: 'iced-latte', name: 'Iced latte', price: 8, kind: 'iced-latte' },
 ];
 
 /** What a fresh builder starts with. */

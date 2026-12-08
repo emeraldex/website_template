@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: route('/menu') },
   openGraph: {
     title: `Menu · ${site.name}`,
-    description: 'Brunch and dessert all day, with dietary filters and emoji badges.',
+    description: 'Brunch and dessert all day, with dietary filters and icon badges.',
     url: route('/menu'),
   },
 };

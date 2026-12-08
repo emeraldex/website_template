@@ -80,7 +80,7 @@ export const templates: TemplateInfo[] = [
     features: [
       'Bento-grid home page with live “open now” tile',
       'Build-your-own pancake stack with a live price',
-      'Menu with dietary filters and emoji badges',
+      'Menu with dietary filters and icon badges',
       'Table booking with party size and time slots',
     ],
     swatches: ['#FFF8EC', '#FFD23F', '#FF6B57', '#2B2D42'],

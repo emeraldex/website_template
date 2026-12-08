@@ -18,6 +18,7 @@ import { useCart } from '@/templates/ember/components/cart/CartProvider';
 import { RoastMeter } from '@/templates/ember/components/beans/RoastMeter';
 import { beanLine } from '@/templates/ember/lib/cart';
 import { cx, formatPrice } from '@/templates/ember/lib/format';
+import { Check } from 'lucide-react';
 
 function BeanCard({ bean }: { bean: Bean }) {
   const { add } = useCart();
@@ -103,7 +104,13 @@ function BeanCard({ bean }: { bean: Bean }) {
             ))}
           </select>
           <button type="button" onClick={addToCart} className="em-btn em-btn-primary mt-4 w-full">
-            {added ? 'Added ✓' : `Add ${size} bag · ${formatPrice(bean.prices[size])}`}
+            {added ? (
+              <>
+                Added <Check className="inline-block h-[1.1em] w-[1.1em] align-[-0.2em]" aria-hidden />
+              </>
+            ) : (
+              `Add ${size} bag · ${formatPrice(bean.prices[size])}`
+            )}
           </button>
         </div>
       </div>
