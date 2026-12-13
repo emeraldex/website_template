@@ -546,9 +546,25 @@ function person(skin, shirt, hair, s = 1) {
   };
 }
 
+/** A diner in a hijab: the scarf frames the face and falls over the shoulders. */
+function hijabPerson(skin, shirt, scarf, s = 1) {
+  return (c) => {
+    let out = `<path d="M-110 200v-90q0-80 110-80t110 80v90Z" fill="${c(shirt)}" ${line}/>`;
+    out += `<path d="M-96 -60a96 100 0 0 1 192 0q4 90 34 150q-130 40-260 0q30-60 34-150Z" fill="${c(scarf)}" ${line}/>`;
+    out += `<ellipse cy="-50" rx="62" ry="72" fill="${c(skin)}" ${line}/>`;
+    out += detail(
+      c,
+      `<path d="M-70 40q70 34 140 0" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" opacity=".35"/>` +
+        smile(0, -40, 26) +
+        `<circle cx="-40" cy="-30" r="10" fill="${P.coral}" opacity=".5"/><circle cx="40" cy="-30" r="10" fill="${P.coral}" opacity=".5"/>`,
+    );
+    return g(0, 0, s, 0, out);
+  };
+}
+
 function diners(r) {
   let out = backdrop(r, 1200, 800, P.lilac, { x: 600, y: 450, rx: 560, ry: 340 }, 18);
-  out += sticker(person(F.skinA, P.coral, F.choc), 330, 380, 1.05, -4, 12);
+  out += sticker(hijabPerson(F.skinA, P.coral, P.sky), 330, 380, 1.05, -4, 12);
   out += sticker(person(F.skinB, P.mint, INK), 640, 360, 1.1, 3, 12);
   // High chair and a small diner.
   const chair = (c) =>

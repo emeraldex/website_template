@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { PageHeader } from '@/templates/corner-house/components/ui/PageHeader';
 import { MenuBrowser } from '@/templates/corner-house/components/menu/MenuBrowser';
 import { ButtonLink } from '@/templates/corner-house/components/ui/Button';
-import { site, route } from '@/templates/corner-house/data/site';
+import { halalLabel, site, route } from '@/templates/corner-house/data/site';
 import { menuCategories, menuItems, isPriceOnRequest } from '@/templates/corner-house/data/menu';
 import { JsonLd } from '@/templates/corner-house/lib/schema';
 
@@ -33,8 +33,8 @@ function menuSchema() {
         .map((item) => ({
           '@type': 'MenuItem',
           name: item.name,
-          // Remove if the halal statement in site.ts no longer applies.
-          suitableForDiet: 'https://schema.org/HalalDiet',
+          // Search engines read this as a halal claim, so it is only added for a certified cafe.
+          ...(site.halalCertificate ? { suitableForDiet: 'https://schema.org/HalalDiet' } : {}),
           ...(item.description ? { description: item.description } : {}),
           // Items priced on the day (the cake counter) get no Offer.
           ...(isPriceOnRequest(item)
@@ -64,7 +64,8 @@ export default function MenuPage() {
           <ButtonLink href={route('/reservations')}>Book an event</ButtonLink>
         </div>
         <p className="mx-auto mt-6 max-w-md text-[0.88rem] text-ink-soft">
-          <span className="font-bold text-ink">Halal · Muslim-friendly.</span> {site.halal}
+          <span className="font-bold text-ink">{halalLabel()}.</span> {site.halal}
+          {site.halalCertificate ? ` ${site.halalCertificate}.` : null}
         </p>
       </PageHeader>
 

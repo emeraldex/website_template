@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   alternates: { canonical: route('/events') },
   openGraph: {
     title: `Events · ${site.name}`,
-    description: 'Workshops, seasonal menus, live music and private celebrations.',
+    description: 'Workshops, seasonal menus, nasyid and poetry afternoons and private celebrations.',
     url: `${site.url}${route('/events')}`,
   },
 };
@@ -44,7 +44,7 @@ export default function EventsPage() {
       <PageHeader
         label="What's on"
         title="Gatherings, big and very small"
-        intro="Workshops, tastings, live music and seasonal launches. Places are limited, so book early."
+        intro="Workshops, tastings, nasyid and poetry afternoons and seasonal launches. Each event has a set number of places."
         motif="cake"
       />
 

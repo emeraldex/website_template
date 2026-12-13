@@ -60,6 +60,14 @@ export const site = {
    * certificate allows. Don't add a logo or certificate number you don't hold.
    */
   halal: 'All our food and drinks are made with halal-certified ingredients. No pork, no alcohol.',
+  /**
+   * TEMPLATE: the cafe's halal certificate, for example
+   * 'JAKIM halal certificate no. XXXX, valid to Dec 2027'. Leave it empty unless
+   * the cafe holds a valid certificate. While it is empty the site never calls
+   * the cafe "Halal"; it shows "Muslim-friendly" and the statement above instead.
+   * Don't add the JAKIM logo anywhere without a certificate.
+   */
+  halalCertificate: '' as string,
   social: {
     instagram: 'https://instagram.com/example',
     instagramHandle: '@embercoffee',
@@ -94,3 +102,12 @@ export const navLinks = [
   { href: route('/beans#brew'), label: 'Brew guides' },
   { href: route('/visit'), label: 'Visit' },
 ];
+
+/**
+ * The short label beside the halal statement. Only a certified cafe is called
+ * "Halal"; any other cafe is "Muslim-friendly", so the site never claims a
+ * certificate it does not hold.
+ */
+export function halalLabel(halalCertificate: string = site.halalCertificate): string {
+  return halalCertificate.trim() ? 'Halal' : 'Muslim-friendly';
+}

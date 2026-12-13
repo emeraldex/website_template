@@ -1,13 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { CafeEvent } from '@/templates/corner-house/data/events';
+import { seatsLabel, type CafeEvent } from '@/templates/corner-house/data/events';
 import { ChevronIcon, ClockIcon } from '@/templates/corner-house/components/icons';
 import { cx, formatDate, formatPrice, formatTime, parseLocalDate } from '@/templates/corner-house/lib/format';
 import { site, route } from '@/templates/corner-house/data/site';
 
 export function EventCard({ event, compact = false }: { event: CafeEvent; compact?: boolean }) {
   const date = parseLocalDate(event.date);
-  const almostGone = event.spotsLeft <= Math.ceil(event.capacity * 0.25);
 
   return (
     <article className="plate group relative flex h-full flex-col overflow-hidden p-0">
@@ -59,13 +58,8 @@ export function EventCard({ event, compact = false }: { event: CafeEvent; compac
             </span>
             <span className="ml-1 text-[0.75rem] text-ink-soft">per guest</span>
           </div>
-          <span
-            className={cx(
-              'text-[0.72rem] uppercase tracking-wide',
-              almostGone ? 'text-primary-deep' : 'text-secondary-deep',
-            )}
-          >
-            {almostGone ? `Only ${event.spotsLeft} seats left` : `${event.spotsLeft} seats left`}
+          <span className="text-[0.72rem] uppercase tracking-wide text-secondary-deep">
+            {seatsLabel(event)}
           </span>
         </div>
 

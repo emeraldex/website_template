@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { hours } from '@/templates/ember/data/hours';
-import { addressLocality, fullAddress, mapUrl, navLinks, route, site } from '@/templates/ember/data/site';
+import { addressLocality, fullAddress, halalLabel, mapUrl, navLinks, route, site } from '@/templates/ember/data/site';
 import { formatRange } from '@/templates/ember/lib/hours';
 import { OpenStatus } from '@/templates/ember/components/OpenStatus';
 import { FlameIcon } from '@/templates/ember/components/icons';
@@ -16,8 +16,9 @@ export function Footer() {
               {site.tagline} Beans roasted on site every Tuesday and Friday.
             </p>
             <p className="mt-5 max-w-sm border-l-2 border-primary pl-3 text-[0.92rem] leading-snug text-ink-soft">
-              <span className="em-label mr-2 text-primary">Halal</span>
+              <span className="em-label mr-2 text-primary">{halalLabel()}</span>
               {site.halal}
+              {site.halalCertificate ? ` ${site.halalCertificate}.` : null}
             </p>
             <OpenStatus className="mt-6" />
           </div>

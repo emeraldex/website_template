@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { events, getEvent, isPastEvent, upcomingEvents } from '@/templates/corner-house/data/events';
+import { events, getEvent, isPastEvent, seatsLabel, upcomingEvents } from '@/templates/corner-house/data/events';
 import { site, route } from '@/templates/corner-house/data/site';
 import { cafes } from '@/templates/corner-house/data/cafes';
 import { ButtonLink } from '@/templates/corner-house/components/ui/Button';
@@ -118,7 +118,7 @@ export default function EventDetailPage({ params }: Params) {
                   <span className="font-serif text-[1.15rem] text-primary-deep">
                     {formatPrice(event.pricePerPerson)}
                   </span>{' '}
-                  per guest · {event.spotsLeft} of {event.capacity} seats left
+                  per guest · {seatsLabel(event)}
                 </span>
               </div>
             )}
@@ -186,17 +186,23 @@ export default function EventDetailPage({ params }: Params) {
                   </p>
                 ) : (
                   <>
-                    <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-canvas-deep">
-                      <div
-                        className="h-full rounded-full bg-primary"
-                        style={{
-                          width: `${Math.round(((event.capacity - event.spotsLeft) / event.capacity) * 100)}%`,
-                        }}
-                      />
-                    </div>
-                    <p className="mt-2 text-[0.78rem] text-ink-soft">
-                      {event.capacity - event.spotsLeft} of {event.capacity} seats taken
-                    </p>
+                    {event.spotsLeft === undefined ? (
+                      <p className="mt-4 text-[0.78rem] text-ink-soft">{seatsLabel(event)}</p>
+                    ) : (
+                      <>
+                        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-canvas-deep">
+                          <div
+                            className="h-full rounded-full bg-primary"
+                            style={{
+                              width: `${Math.round(((event.capacity - event.spotsLeft) / event.capacity) * 100)}%`,
+                            }}
+                          />
+                        </div>
+                        <p className="mt-2 text-[0.78rem] text-ink-soft">
+                          {event.capacity - event.spotsLeft} of {event.capacity} seats taken
+                        </p>
+                      </>
+                    )}
 
                     <ButtonLink href={bookingHref} className="mt-6 w-full">
                       Reserve a Spot

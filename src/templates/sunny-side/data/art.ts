@@ -27,7 +27,7 @@ export const art = {
   },
   diners: {
     src: `${dir}/diners.svg`,
-    alt: 'Illustration of three smiling diners, one of them a child in a high chair, sharing pancakes and drinks around a table.',
+    alt: 'Illustration of three smiling diners, one of them a woman in a hijab and one a child in a high chair, sharing pancakes and drinks around a table.',
     width: 1200,
     height: 800,
   },

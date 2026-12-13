@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { basePath, route, site } from '@/templates/ember/data/site';
+import { basePath, halalLabel, route, site } from '@/templates/ember/data/site';
 import { hours } from '@/templates/ember/data/hours';
 import { menuCategories, menuItems, optionGroups } from '@/templates/ember/data/menu';
 import { beans, roastBand } from '@/templates/ember/data/beans';
@@ -30,6 +30,13 @@ describe('site', () => {
 
   it('has a halal statement to show in the footer and on the visit page', () => {
     expect(site.halal.length).toBeGreaterThan(20);
+  });
+
+  it('only calls the cafe "Halal" when a certificate is filled in', () => {
+    expect(site.halalCertificate).toBe('');
+    expect(halalLabel()).toBe('Muslim-friendly');
+    expect(halalLabel('JAKIM halal certificate no. 123')).toBe('Halal');
+    expect(halalLabel('   ')).toBe('Muslim-friendly');
   });
 });
 

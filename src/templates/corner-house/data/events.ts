@@ -12,12 +12,17 @@ export type CafeEvent = {
   date: string;
   startTime: string;
   endTime: string;
-  kind: 'Tasting' | 'Workshop' | 'Celebration' | 'Seasonal Menu' | 'Live Music';
+  kind: 'Tasting' | 'Workshop' | 'Celebration' | 'Seasonal Menu' | 'Nasyid & Poetry';
   summary: string;
   body: string[];
   image: string;
   capacity: number;
-  spotsLeft: number;
+  /**
+   * Seats still free. Leave it out unless a booking system keeps it up to date:
+   * a fixed number would keep telling guests that places are running out when
+   * they are not. Without it, the pages show the event's capacity instead.
+   */
+  spotsLeft?: number;
   pricePerPerson: number;
   includes: string[];
 };
@@ -39,7 +44,6 @@ export const events: CafeEvent[] = [
     ],
     image: '/images/corner-house/event-1.svg',
     capacity: 10,
-    spotsLeft: 4,
     pricePerPerson: 120,
     includes: ['Hands-on time on the espresso machine', 'All the coffee you can pour', 'A bag of our house beans to take home'],
   },
@@ -55,11 +59,10 @@ export const events: CafeEvent[] = [
     body: [
       'During Ramadan we set one long table in the kitchen and serve iftar together, just as the call to Maghrib sounds.',
       'We start with dates, soup and cold air bandung, then bring out sharing plates of rice, grilled chicken, vegetables and something sweet to finish.',
-      'Everything on our menu is halal. There is space nearby to pray before the main course; ask our team and we will point the way.',
+      'Nothing on our menu has pork or alcohol, and our meat comes from halal-certified suppliers. There is space nearby to pray before the main course; ask our team and we will point the way.',
     ],
     image: '/images/corner-house/event-6.svg',
     capacity: 30,
-    spotsLeft: 12,
     pricePerPerson: 68,
     includes: ['Dates, soup and air bandung to break the fast', 'Shared iftar spread', 'Dessert and teh tarik'],
   },
@@ -79,27 +82,25 @@ export const events: CafeEvent[] = [
     ],
     image: '/images/corner-house/event-4.svg',
     capacity: 40,
-    spotsLeft: 28,
     pricePerPerson: 45,
     includes: ['Festive buffet', 'Kuih raya and cookies', 'Teh tarik, coffee and cold drinks', 'Free for children under six'],
   },
   {
-    slug: 'acoustic-sunday',
-    title: 'Acoustic Sunday',
+    slug: 'nasyid-poetry-afternoon',
+    title: 'Nasyid & Poetry Afternoon',
     date: '2027-03-14',
     startTime: '15:00',
     endTime: '17:00',
-    kind: 'Live Music',
+    kind: 'Nasyid & Poetry',
     summary:
-      'Local musicians play a relaxed acoustic set while you settle in with coffee and cake.',
+      'Voices only: a local nasyid group and an open mic for sajak and pantun while you settle in with coffee and cake.',
     body: [
-      'Nothing loud and nothing amplified: just a couple of local musicians, a cosy corner and a slow Sunday afternoon.',
+      'A slow Sunday afternoon of voices and words. A local nasyid group sings unaccompanied, with no instruments, and the open mic is yours for a sajak or a pantun.',
       'Your ticket holds a table for two hours and includes a drink and a slice of cake each.',
-      'The best seats go first, and anyone passing by is welcome at the counter.',
+      'We pause for Asar, and anyone passing by is welcome at the counter.',
     ],
     image: '/images/corner-house/event-5.svg',
     capacity: 30,
-    spotsLeft: 17,
     pricePerPerson: 45,
     includes: ['Reserved table for two hours', 'A slice of cake', 'A coffee, tea or soft drink'],
   },
@@ -119,7 +120,6 @@ export const events: CafeEvent[] = [
     ],
     image: '/images/corner-house/event-3.svg',
     capacity: 20,
-    spotsLeft: 11,
     pricePerPerson: 60,
     includes: ['Two-hour reserved table', 'Table decorations and name cards', 'Six-inch celebration cake', 'A drink for every guest'],
   },
@@ -139,7 +139,6 @@ export const events: CafeEvent[] = [
     ],
     image: '/images/corner-house/event-2.svg',
     capacity: 12,
-    spotsLeft: 3,
     pricePerPerson: 145,
     includes: ['All ingredients and an apron', 'A box of buns to take home', 'Recipe card', 'Coffee or tea'],
   },
@@ -159,4 +158,11 @@ export function upcomingEvents(today: string) {
 /** True once the event's day has gone by in the cafe's timezone. */
 export function isPastEvent(event: CafeEvent, today: string) {
   return event.date < today;
+}
+
+/** The seats line for an event: what is left when a real count is kept, otherwise its capacity. */
+export function seatsLabel(event: CafeEvent): string {
+  return event.spotsLeft === undefined
+    ? `Up to ${event.capacity} guests`
+    : `${event.spotsLeft} of ${event.capacity} seats left`;
 }
