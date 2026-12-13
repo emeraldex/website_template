@@ -20,7 +20,7 @@ export function EventsPreview() {
               Coming up at the {site.brand.kind}
             </h2>
             <p className="mt-5 text-ink-soft">
-              Workshops, seasonal menus, live music and the occasional late-night supper club.
+              Workshops, seasonal menus, nasyid and poetry afternoons and the occasional late-night supper club.
               Places are limited, so book early.
             </p>
           </div>

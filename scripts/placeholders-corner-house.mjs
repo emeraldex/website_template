@@ -1097,17 +1097,12 @@ function aboutCorner({ r, w, h }) {
   <rect x="${f(w * 0.74)}" y="${f(h * 0.14)}" width="${f(w * 0.08)}" height="${f(h * 0.2)}" fill="${C.paper}" stroke="${C.ink}" stroke-width="4"/><circle cx="${f(w * 0.78)}" cy="${f(h * 0.22)}" r="${f(h * 0.05)}" fill="${C.primaryBright}" opacity=".8"/>`;
 }
 
-function guitar() {
+/** A small stack of poetry books with a ribbon marker, for the nasyid and poetry corner. */
+function bookStack() {
+  const covers = [C.primary, C.accentDeep, C.primarySoft, F.woodDeep];
   return `<g>
-    <rect x="-9" y="-300" width="18" height="190" fill="${F.woodDeep}"/>
-    ${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<rect x="-9" y="${-290 + i * 22}" width="18" height="2" fill="${F.steel}"/>`).join('')}
-    <path d="M-15-300L-13-344H13L15-300Z" fill="${C.ink}"/>
-    ${[0, 1, 2].map((i) => `<circle cx="-18" cy="${-334 + i * 12}" r="4" fill="${F.steel}"/><circle cx="18" cy="${-334 + i * 12}" r="4" fill="${F.steel}"/>`).join('')}
-    <circle cy="-70" r="50" fill="#D9A15E"/><circle cy="0" r="66" fill="#D9A15E"/><rect x="-46" y="-80" width="92" height="70" fill="#D9A15E"/>
-    <path d="M-50-70C-50-120 50-120 50-70C50-50 40-44 46-30C66-10 66 70 0 66C-66 70-66-10-46-30C-40-44-50-50-50-70Z" fill="#D9A15E" stroke="${F.crustDeep}" stroke-width="4"/>
-    <circle cy="-52" r="18" fill="${C.ink}"/><circle cy="-52" r="22" fill="none" stroke="${F.crustDeep}" stroke-width="2"/>
-    <rect x="-22" y="14" width="44" height="10" rx="3" fill="${C.ink}"/>
-    <path d="M-5 19V-344M-2 19V-344M1 19V-344M4 19V-344" stroke="${C.paper}" stroke-width=".8" opacity=".8"/>
+    ${covers.map((col, i) => `<rect x="${-70 + (i % 2) * 8}" y="${-26 - i * 26}" width="${140 - i * 10}" height="24" rx="3" fill="${col}" stroke="${C.ink}" stroke-width="3"/><rect x="${-60 + (i % 2) * 8}" y="${-18 - i * 26}" width="${110 - i * 10}" height="3" fill="${C.paper}" opacity=".6"/>`).join('')}
+    <path d="M30-104V-70L38-78L46-70V-104" fill="${C.primaryBright}"/>
   </g>`;
 }
 
@@ -1118,7 +1113,8 @@ function micStand(hgt) {
     <g transform="translate(78 ${-hgt - 46}) rotate(-35)"><rect x="-10" y="-8" width="40" height="16" rx="6" fill="${C.inkSoft}"/><rect x="26" y="-15" width="36" height="30" rx="15" fill="${F.steelDeep}"/><path d="M34-12V12M42-14V14M50-12V12" stroke="${C.ink}" stroke-opacity=".4" stroke-width="2"/></g>`;
 }
 
-function liveMusic({ r, w, h }) {
+/** Nasyid and poetry corner: voices only, so a mic stand and books, no instruments or amplifier. */
+function poetryCorner({ r, w, h }) {
   const floorY = h * 0.74;
   const bulbs = Array.from({ length: 13 }, (_, i) => {
     const t = i / 12;
@@ -1139,9 +1135,8 @@ function liveMusic({ r, w, h }) {
   <circle cx="${f(w * 0.15)}" cy="${f(h * 0.34)}" r="${f(h * 0.06)}" fill="${C.primary}"/><rect x="${f(w * 0.1)}" y="${f(h * 0.44)}" width="${f(w * 0.1)}" height="8" rx="4" fill="${C.accentDeep}"/>
   <ellipse cx="${f(w * 0.5)}" cy="${f(h * 0.88)}" rx="${f(w * 0.34)}" ry="${f(h * 0.08)}" fill="${C.primary}"/>
   <ellipse cx="${f(w * 0.5)}" cy="${f(h * 0.88)}" rx="${f(w * 0.28)}" ry="${f(h * 0.055)}" fill="none" stroke="${C.primarySoft}" stroke-width="4" stroke-dasharray="14 10"/>
-  <g transform="${T(w * 0.75, h * 0.86)}"><rect x="-80" y="-120" width="160" height="120" rx="10" fill="${C.ink}"/><rect x="-66" y="-100" width="132" height="76" rx="6" fill="${C.inkSoft}"/><path d="M-60-90H60M-60-80H60M-60-70H60M-60-60H60M-60-50H60M-60-40H60" stroke="${C.ink}" stroke-width="2" opacity=".5"/><circle cx="-50" cy="-12" r="5" fill="${F.citrus}"/><circle cx="-30" cy="-12" r="5" fill="${F.steel}"/></g>
   ${stool(w * 0.44, h * 0.9, h * 0.5, 1.15, F.wood)}
-  ${grp(w * 0.5, h * 0.84, 1.12, -14, guitar())}
+  ${grp(w * 0.44, h * 0.5 - 8, 0.9, 0, bookStack())}
   ${grp(w * 0.28, h * 0.9, 1, 0, micStand(h * 0.52))}
   ${grp(w * 0.92, h * 0.86, 1.3, 0, potPlant(r, 'snake', C.primary))}`;
 }
@@ -1277,7 +1272,7 @@ const jobs = [
         [P(0.22, 0.36, 1.3, 0, breakfastPlate(r, C.accentSoft)), P(0.52, 0.3, 1.15, 0, grainBowl(r, C.primarySoft)), P(0.5, 0.78, 1.2, 0, avoToastPlate(r, C.paper)), P(0.78, 0.66, 1.15, 0, latte({ art: 'tulip', cup: C.primary })), P(0.84, 0.24, 1.15, 0, iced('lemon', r)), P(0.18, 0.82, 1.1, 0, iced('coffee', r))].join(''),
       5),
   ],
-  ['event-5', () => interior(111, 1200, 800, liveMusic)],
+  ['event-5', () => interior(111, 1200, 800, poetryCorner)],
   [
     'event-6',
     () =>

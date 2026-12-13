@@ -15,7 +15,7 @@ import {
   startOfWeek,
   subMonths,
 } from 'date-fns';
-import type { CafeEvent } from '@/templates/corner-house/data/events';
+import { seatsLabel, type CafeEvent } from '@/templates/corner-house/data/events';
 import { EventCard } from '@/templates/corner-house/components/events/EventCard';
 import { ChevronIcon, GridIcon, ListIcon } from '@/templates/corner-house/components/icons';
 import { cx, formatPrice, formatTime, parseLocalDate, toISODate } from '@/templates/corner-house/lib/format';
@@ -229,7 +229,7 @@ export function EventsExplorer({
                             </h3>
                             <p className="mt-1 text-[0.82rem] text-ink-soft">
                               {formatTime(event.startTime)}–{formatTime(event.endTime)} ·{' '}
-                              {event.spotsLeft} seats left
+                              {seatsLabel(event)}
                             </p>
                           </div>
                           <span className="font-serif text-[1.1rem] text-primary-deep">

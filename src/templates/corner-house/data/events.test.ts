@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { events, isPastEvent, upcomingEvents } from '@/templates/corner-house/data/events';
+import { events, isPastEvent, seatsLabel, upcomingEvents } from '@/templates/corner-house/data/events';
 
 describe('upcomingEvents', () => {
   it('returns nothing once every event has passed — no stale fallback', () => {
@@ -39,9 +39,20 @@ describe('event data', () => {
 
   it('never reports more seats left than the room holds', () => {
     for (const e of events) {
+      if (e.spotsLeft === undefined) continue;
       expect(e.spotsLeft).toBeGreaterThanOrEqual(0);
       expect(e.spotsLeft).toBeLessThanOrEqual(e.capacity);
     }
+  });
+
+  it('ships without a fixed seats-left count, so the template never shows false scarcity', () => {
+    for (const e of events) expect(e.spotsLeft).toBeUndefined();
+  });
+
+  it('shows capacity when there is no live count, and seats left when there is', () => {
+    const e = events[0];
+    expect(seatsLabel({ ...e, spotsLeft: undefined })).toBe(`Up to ${e.capacity} guests`);
+    expect(seatsLabel({ ...e, spotsLeft: 3 })).toBe(`3 of ${e.capacity} seats left`);
   });
 
   it('ends every event after it starts', () => {

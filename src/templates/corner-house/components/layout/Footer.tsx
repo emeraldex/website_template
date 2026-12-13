@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { navLinks, site } from '@/templates/corner-house/data/site';
+import { halalLabel, navLinks, site } from '@/templates/corner-house/data/site';
 import { addressLines, cafes, mapLink } from '@/templates/corner-house/data/cafes';
 import { summariseHours } from '@/templates/corner-house/lib/hours';
 import {
@@ -35,7 +35,8 @@ export function Footer() {
               {site.tagline} Pull up a chair — the coffee is on.
             </p>
             <p className="mt-4 max-w-xs rounded-tile border border-paper/20 px-4 py-3 text-[0.85rem] leading-relaxed text-paper/80">
-              <span className="font-bold text-paper">Halal · Muslim-friendly.</span> {site.halal}
+              <span className="font-bold text-paper">{halalLabel()}.</span> {site.halal}
+              {site.halalCertificate ? ` ${site.halalCertificate}.` : null}
             </p>
             <div className="mt-6 flex gap-3">
               {socials.map(({ href, label, Icon }) => (
