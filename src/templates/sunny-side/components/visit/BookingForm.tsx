@@ -23,8 +23,7 @@ import { cx, formatTime } from '@/templates/sunny-side/lib/format';
 import { addDays, closedDays } from '@/templates/sunny-side/lib/time';
 import { useCafeNow } from '@/templates/sunny-side/lib/useCafeNow';
 import { Armchair, Check } from 'lucide-react';
-import { HighChair } from '@/templates/sunny-side/components/ui/high-chair-icon';
-import { Icon } from '@/templates/sunny-side/components/ui/icon';
+import { HighChair, Icon } from '@/templates/sunny-side/components/ui/icon';
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;

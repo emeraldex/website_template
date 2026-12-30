@@ -14,8 +14,7 @@ import { MenuCard } from '@/templates/sunny-side/components/menu/MenuCard';
 import { Marquee, Sticker, Wave } from '@/templates/sunny-side/components/ui/bits';
 import { Pop } from '@/templates/sunny-side/components/ui/motion';
 import { Check, MapPin, MoonStar, Palette, Star } from 'lucide-react';
-import { HighChair } from '@/templates/sunny-side/components/ui/high-chair-icon';
-import { Icon, Pancakes } from '@/templates/sunny-side/components/ui/icon';
+import { HighChair, Icon, Pancakes } from '@/templates/sunny-side/components/ui/icon';
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} · ${site.tagline}` },
