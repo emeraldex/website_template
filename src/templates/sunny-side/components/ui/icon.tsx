@@ -18,4 +18,5 @@ export function Icon({ icon: I, label, className }: { icon: LucideIcon; label?: 
   );
 }
 
+export { HighChair } from '@/templates/sunny-side/components/ui/high-chair-icon';
 export { Pancakes } from '@/templates/sunny-side/components/ui/pancakes-icon';

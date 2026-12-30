@@ -13,8 +13,8 @@ import { BuildTeaser } from '@/templates/sunny-side/components/home/BuildTeaser'
 import { MenuCard } from '@/templates/sunny-side/components/menu/MenuCard';
 import { Marquee, Sticker, Wave } from '@/templates/sunny-side/components/ui/bits';
 import { Pop } from '@/templates/sunny-side/components/ui/motion';
-import { Baby, Check, MapPin, MoonStar, Palette, Star } from 'lucide-react';
-import { Icon, Pancakes } from '@/templates/sunny-side/components/ui/icon';
+import { Check, MapPin, MoonStar, Palette, Star } from 'lucide-react';
+import { HighChair, Icon, Pancakes } from '@/templates/sunny-side/components/ui/icon';
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} · ${site.tagline}` },
@@ -29,7 +29,7 @@ const favourites = ['sunny-stack', 'strawberry-matcha', 'funfetti-cake']
 const grams = [art.gram1, art.gram2, art.gram3, art.gram4];
 
 const familyPerks = [
-  { icon: Baby, text: 'High chairs and booster seats, just tick the box when you book' },
+  { icon: HighChair, text: 'High chairs and booster seats, just tick the box when you book' },
   { icon: Pancakes, text: 'Mini stacks and babyccinos on the kids menu' },
   { icon: Palette, text: 'Room for strollers, plus crayons at the counter' },
   { icon: MoonStar, text: 'Muslim-friendly: no pork, no alcohol, and a surau a short walk away' },
@@ -273,10 +273,10 @@ export default function HomePage() {
           <div className="ss-shell grid items-center gap-10 md:grid-cols-2">
             <Pop rotate={-1.5}>
               <Image
-                src={art.diners.src}
-                alt={art.diners.alt}
-                width={art.diners.width}
-                height={art.diners.height}
+                src={art.familyTable.src}
+                alt={art.familyTable.alt}
+                width={art.familyTable.width}
+                height={art.familyTable.height}
                 sizes="(min-width: 768px) 45vw, 92vw"
                 className="w-full rounded-[2rem] border-[3px] border-ink shadow-[6px_6px_0_rgb(var(--ink))]"
               />

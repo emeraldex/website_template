@@ -22,8 +22,8 @@ import {
 import { cx, formatTime } from '@/templates/sunny-side/lib/format';
 import { addDays, closedDays } from '@/templates/sunny-side/lib/time';
 import { useCafeNow } from '@/templates/sunny-side/lib/useCafeNow';
-import { Baby, Check, UserRound } from 'lucide-react';
-import { Icon } from '@/templates/sunny-side/components/ui/icon';
+import { Armchair, Check } from 'lucide-react';
+import { HighChair, Icon } from '@/templates/sunny-side/components/ui/icon';
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -254,7 +254,7 @@ export function BookingForm() {
                 </button>
                 <span className="hidden text-2xl sm:inline" aria-hidden>
                   {Array.from({ length: Math.min(field.value, 6) }, (_, i) => (
-                    <Icon key={i} icon={UserRound} />
+                    <Icon key={i} icon={Armchair} />
                   ))}
                   {field.value > 6 ? '…' : ''}
                 </span>
@@ -388,7 +388,7 @@ export function BookingForm() {
                 {watch('highChair') ? <Icon icon={Check} /> : ''}
               </span>
               <span className="text-xl">
-                <Icon icon={Baby} />
+                <Icon icon={HighChair} />
               </span>
               <span className="font-bold">High chair needed</span>
             </span>
