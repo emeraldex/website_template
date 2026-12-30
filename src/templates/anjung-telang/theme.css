@@ -34,7 +34,7 @@
   line-height: 1.6;
 }
 
-:where(.tpl-anjung-telang) :where(h1, h2, h3) {
+.tpl-anjung-telang :where(h1, h2, h3) {
   font-family: var(--font-display), ui-sans-serif, sans-serif;
   font-weight: 700;
   letter-spacing: -0.022em;
@@ -45,7 +45,7 @@
   outline: 3px solid rgb(var(--secondary));
   outline-offset: 3px;
 }
-:where(.tpl-anjung-telang) :where(.at-boards, .at-boards *):focus-visible {
+:where(.tpl-anjung-telang) .at-boards, .at-boards *:focus-visible {
   outline-color: #fff;
 }
 
@@ -63,29 +63,29 @@
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 
-:where(.at-h1) {
+.at-h1 {
   font-size: clamp(2.5rem, 5.4vw, 4.9rem);
 }
-:where(.at-h2) {
+.at-h2 {
   font-size: clamp(2rem, 3.9vw, 3.4rem);
 }
-:where(.at-h3) {
+.at-h3 {
   font-size: clamp(1.25rem, 1.7vw, 1.5rem);
   line-height: 1.15;
 }
-:where(.at-lead) {
+.at-lead {
   font-size: clamp(1.1rem, 1.45vw, 1.3rem);
   line-height: 1.5;
   max-width: 38em;
 }
 
 /* A thin rule in the colour of the text around it. */
-:where(.at-rule) {
+.at-rule {
   border-color: color-mix(in srgb, currentColor 24%, transparent);
 }
 
 /* The wall: painted boards with a shadow under each lap. */
-:where(.at-boards) {
+.at-boards {
   background-color: rgb(var(--primary));
   background-image: repeating-linear-gradient(
     to bottom,
@@ -99,7 +99,7 @@
 /* ------------------------------------------------------------ buttons */
 
 /* Hovering squeezes the lime: purple rises through the blue. */
-:where(.at-btn) {
+.at-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -114,37 +114,37 @@
   background: linear-gradient(to top, rgb(var(--secondary)) 50%, rgb(var(--primary)) 50%) 0 0 / 100% 205%;
   transition: background-position 0.35s cubic-bezier(0.3, 0.7, 0.2, 1), color 0.2s;
 }
-:where(.at-btn):hover {
+.at-btn:hover {
   background-position: 0 100%;
 }
-:where(.at-btn[data-tone='light']) {
+.at-btn[data-tone='light'] {
   color: rgb(var(--primary));
   background-image: linear-gradient(to top, rgb(var(--secondary-soft)) 50%, #fff 50%);
 }
-:where(.at-btn[data-tone='line']) {
+.at-btn[data-tone='line'] {
   color: inherit;
   border-color: currentColor;
   background-image: linear-gradient(to top, rgb(var(--secondary)) 50%, transparent 50%);
 }
-:where(.at-btn[data-tone='line']):hover {
+.at-btn[data-tone='line']:hover {
   color: #fff;
   border-color: rgb(var(--secondary));
 }
 
-:where(.at-link) {
+.at-link {
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.28em;
   text-decoration-color: rgb(var(--secondary));
 }
-:where(.at-link):hover {
+.at-link:hover {
   color: rgb(var(--secondary));
 }
-:where(.at-boards .at-link) {
+.at-boards .at-link {
   text-decoration-color: rgb(var(--primary-soft));
 }
-:where(.at-boards .at-link):hover {
+.at-boards .at-link:hover {
   color: rgb(var(--primary-soft));
 }
 
@@ -233,13 +233,15 @@
 }
 @media (min-width: 900px) {
   .at-scene {
-    inset: 0;
-    width: 100%;
+    left: auto;
+    right: 0;
+    width: auto;
     height: 100%;
+    aspect-ratio: 8 / 5;
     margin: 0;
   }
   .at-hero-copy {
-    min-height: min(calc(100svh - 17rem), 44rem);
+    min-height: max(32rem, min(calc(100svh - 17rem), 46rem));
     padding-block: clamp(3.5rem, 8vh, 6rem) 4rem;
   }
   .at-hero-copy > * {
@@ -380,7 +382,7 @@
 
 /* -------------------------------------------------------------- forms */
 
-:where(.at-field) :where(input, select, textarea) {
+.at-field :is(input, select, textarea) {
   width: 100%;
   min-height: 3rem;
   padding: 0.65rem 0.85rem;
@@ -390,13 +392,13 @@
   color: rgb(var(--ink));
   font: inherit;
 }
-:where(.at-field) :where(input, select, textarea):focus {
+.at-field :is(input, select, textarea):focus {
   border-color: rgb(var(--primary));
 }
-:where(.at-field[data-bad='yes']) :where(input, select, textarea) {
+.at-field[data-bad='yes'] :is(input, select, textarea) {
   border-color: #a62b1f;
 }
-:where(.at-chip) {
+.at-chip {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -411,20 +413,20 @@
   cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s;
 }
-:where(.at-chip):hover {
+.at-chip:hover {
   border-color: rgb(var(--secondary));
 }
-:where(.at-chip[aria-pressed='true']),
-:where(label.at-chip:has(input:checked)) {
+.at-chip[aria-pressed='true'],
+label.at-chip:has(input:checked) {
   background: rgb(var(--secondary));
   border-color: rgb(var(--secondary));
   color: #fff;
 }
-:where(label.at-chip:has(input:focus-visible)) {
+label.at-chip:has(input:focus-visible) {
   outline: 3px solid rgb(var(--secondary));
   outline-offset: 3px;
 }
-:where(label.at-chip:has(input:disabled)) {
+label.at-chip:has(input:disabled) {
   opacity: 0.4;
   cursor: not-allowed;
 }

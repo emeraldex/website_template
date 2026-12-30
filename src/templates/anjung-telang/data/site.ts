@@ -75,7 +75,7 @@ export const site = {
   ],
   /** TEMPLATE: the client's Google Business Profile link. Empty falls back to a map search. */
   googleProfile: '',
-  priceRange: 'RM4–RM26',
+  priceRange: 'RM5–RM26',
 } as const;
 
 export function halalLabel(lang: Lang, certificate: string = site.halalCertificate) {
