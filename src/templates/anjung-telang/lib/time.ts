@@ -133,6 +133,8 @@ export function weekRows(week: readonly Day[], lang: Lang) {
   });
   return rows.map((row) => ({
     ...row,
+    /** One line per stretch of opening time. */
+    lines: week[row.from].blocks.length ? week[row.from].blocks.map(([a, b]) => range(toMinutes(a), toMinutes(b), lang)) : [row.hours],
     days: row.from === row.to ? week[row.from].day[lang] : `${week[row.from].day[lang]} – ${week[row.to].day[lang]}`,
   }));
 }

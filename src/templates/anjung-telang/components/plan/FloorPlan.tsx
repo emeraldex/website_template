@@ -94,9 +94,9 @@ export function FloorPlan({ room, onRoom, party, table: picked, onTable }: Props
           <path d="M796 440h44v78h-44zM850 440h44v78h-44zM904 440h44v78h-44zM796 470q22 -22 44 0M850 470q22 -22 44 0M904 470q22 -22 44 0M790 570h160v44H790z" />
         </g>
         <g stroke="var(--yard-line)" strokeWidth="3" fill="none">
-          <path d="M36 118h196M36 262h196M36 430h196" strokeDasharray="10 8" />
-          {[60, 104, 150, 196].map((x, i) => (
-            <path key={x} d={`M${x} ${118 + (i % 2) * 312}c-10 -12 -10 -20 0 -30c10 10 10 18 0 30`} fill="var(--yard-line)" stroke="none" />
+          <path d="M36 120h196M36 272h196M36 436h196" strokeDasharray="10 8" />
+          {[200, 60, 130, 206].map((x, i) => (
+            <path key={x} d={`M${x} ${i ? 436 : 272}c-10 12 -10 20 0 30c10 -10 10 -18 0 -30`} fill="var(--yard-line)" stroke="none" />
           ))}
         </g>
       </g>

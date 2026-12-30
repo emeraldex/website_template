@@ -59,10 +59,10 @@ export function Header({ lang }: { lang: Lang }) {
   return (
     <>
       <header className="at-header">
-        <div className="at-shell flex min-h-[4.5rem] items-center gap-4 sm:gap-6">
-          <Link href={route('/', lang)} className="mr-auto flex items-center gap-2.5 py-2 text-primary">
-            <Mark className="h-9 w-9 shrink-0 text-secondary" />
-            <span className="whitespace-nowrap font-serif text-[1.3rem] font-bold leading-none tracking-tight sm:text-[1.45rem]">
+        <div className="at-shell flex min-h-[4.5rem] items-center gap-2 sm:gap-6">
+          <Link href={route('/', lang)} className="mr-auto flex items-center gap-2 py-2 sm:gap-2.5 text-primary">
+            <Mark className="hidden h-8 w-8 shrink-0 min-[400px]:block sm:h-9 sm:w-9 text-secondary" />
+            <span className="whitespace-nowrap font-serif text-[1.18rem] font-bold leading-none tracking-tight sm:text-[1.45rem]">
               {site.name}
               <span className="sr-only">, {common.home[lang]}</span>
             </span>
@@ -89,7 +89,7 @@ export function Header({ lang }: { lang: Lang }) {
 
           {switcher('hidden min-h-[2.75rem] min-w-[2.75rem] items-center justify-center font-bold text-primary hover:text-secondary sm:flex')}
 
-          <Link href={route(bookLink.path, lang)} className="at-btn !min-h-[2.75rem] whitespace-nowrap !px-4 !py-2 text-[0.98rem]">
+          <Link href={route(bookLink.path, lang)} className="at-btn !min-h-[2.75rem] whitespace-nowrap !px-3 !py-2 text-[0.92rem] sm:!px-4 sm:text-[0.98rem]">
             {bookLink.label[lang]}
           </Link>
 

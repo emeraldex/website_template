@@ -14,7 +14,7 @@ export function GatheringsPage({ lang }: { lang: Lang }) {
         {gatherings.map((g, i) => (
           <section key={g.id} id={g.id} className="relative">
             <Pic name={g.image} lang={lang} className={cx('at-open aspect-[8/5] w-full object-cover lg:aspect-[2/1] lg:w-[74%]', i % 2 === 1 && 'lg:ml-auto')} />
-            <div className={cx('relative bg-canvas px-5 pt-7 sm:px-8 lg:absolute lg:bottom-0 lg:w-[42%] lg:p-10 lg:pb-2', i % 2 ? 'lg:left-0 lg:pl-[max(3.5rem,calc((100vw-84rem)/2+3.5rem))]' : 'lg:right-0 lg:pr-[max(3.5rem,calc((100vw-84rem)/2+3.5rem))]')}>
+            <div className={cx('relative bg-canvas px-5 pt-7 sm:px-8 lg:absolute lg:-bottom-px lg:w-[42%] lg:p-10 lg:pb-2', i % 2 ? 'lg:left-0 lg:pl-[max(3.5rem,calc((100vw-84rem)/2+3.5rem))]' : 'lg:right-0 lg:pr-[max(3.5rem,calc((100vw-84rem)/2+3.5rem))]')}>
               <h2 className="at-h2">{g.name[lang]}</h2>
               <p className="mt-3 text-[1.15rem] font-semibold text-secondary">
                 {g.guests[lang]}, {g.price[lang]}

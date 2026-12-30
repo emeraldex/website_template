@@ -934,7 +934,7 @@ function heroScene() {
   s += g(h, 'transform="translate(590 230) scale(0.72)"');
   // The path of light from the open door.
   s += path('M1104 830H1228L1370 1000H990Z', '#F6C667', 'class="at-glow" opacity="0.28"');
-  s += bananaPlant(815, 885, 200, v('near'), v('vein')) + bananaPlant(1510, 905, 240, v('near'), v('vein')) + bananaPlant(60, 960, 240, v('near'), v('vein')) + bananaPlant(560, 990, 170, v('near'), v('vein'));
+  s += bananaPlant(815, 885, 200, v('near'), v('vein')) + bananaPlant(1510, 905, 240, v('near'), v('vein')) + bananaPlant(470, 985, 210, v('near'), v('vein')) + bananaPlant(690, 955, 150, v('near'), v('vein'));
   return s.replace(/(fill|stroke)="(var\([^"]+\))"/g, 'style="$1:$2"').replace(/style="([^"]+)" style="([^"]+)"/g, 'style="$1;$2"');
 }
 

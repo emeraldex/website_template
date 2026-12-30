@@ -72,7 +72,7 @@ export function Hero({ lang }: { lang: Lang }) {
           <h1 className="at-h1">{home.title[lang]}</h1>
           <p className="at-lead mt-5 max-w-[30rem] font-medium">{home.intro[lang]}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href={route(bookLink.path, lang)} className="at-btn">
+            <Link href={route(bookLink.path, lang)} className="at-btn at-btn-hero">
               {bookLink.label[lang]}
             </Link>
             <Link href={route('/menu', lang)} className="at-link !decoration-current hover:!text-inherit">

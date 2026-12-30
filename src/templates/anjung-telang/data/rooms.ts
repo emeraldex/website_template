@@ -71,19 +71,19 @@ export const rooms: readonly Room[] = [
 export type Table = { id: string; room: RoomId; seats: number; min: number; x: number; y: number; shape: 'round' | 'square' | 'long' };
 
 export const tables: readonly Table[] = [
-  { id: 'L1', room: 'laman', seats: 4, min: 1, x: 105, y: 190, shape: 'round' },
+  { id: 'L1', room: 'laman', seats: 4, min: 1, x: 105, y: 200, shape: 'round' },
   { id: 'L2', room: 'laman', seats: 4, min: 1, x: 160, y: 350, shape: 'round' },
   { id: 'L3', room: 'laman', seats: 6, min: 3, x: 110, y: 520, shape: 'round' },
-  { id: 'A1', room: 'anjung', seats: 2, min: 1, x: 322, y: 562, shape: 'square' },
-  { id: 'A2', room: 'anjung', seats: 2, min: 1, x: 408, y: 562, shape: 'square' },
-  { id: 'S1', room: 'selasar', seats: 4, min: 1, x: 365, y: 145, shape: 'round' },
-  { id: 'S2', room: 'selasar', seats: 4, min: 1, x: 365, y: 265, shape: 'round' },
-  { id: 'S3', room: 'selasar', seats: 4, min: 1, x: 365, y: 385, shape: 'round' },
-  { id: 'R1', room: 'ibu', seats: 2, min: 1, x: 540, y: 145, shape: 'square' },
-  { id: 'R2', room: 'ibu', seats: 4, min: 1, x: 680, y: 145, shape: 'square' },
-  { id: 'R3', room: 'ibu', seats: 4, min: 1, x: 540, y: 275, shape: 'square' },
-  { id: 'R4', room: 'ibu', seats: 6, min: 3, x: 680, y: 275, shape: 'square' },
-  { id: 'T1', room: 'tengah', seats: 14, min: 7, x: 612, y: 520, shape: 'long' },
+  { id: 'A1', room: 'anjung', seats: 2, min: 1, x: 322, y: 578, shape: 'square' },
+  { id: 'A2', room: 'anjung', seats: 2, min: 1, x: 408, y: 578, shape: 'square' },
+  { id: 'S1', room: 'selasar', seats: 4, min: 1, x: 365, y: 162, shape: 'round' },
+  { id: 'S2', room: 'selasar', seats: 4, min: 1, x: 365, y: 281, shape: 'round' },
+  { id: 'S3', room: 'selasar', seats: 4, min: 1, x: 365, y: 400, shape: 'round' },
+  { id: 'R1', room: 'ibu', seats: 2, min: 1, x: 540, y: 168, shape: 'square' },
+  { id: 'R2', room: 'ibu', seats: 4, min: 1, x: 680, y: 168, shape: 'square' },
+  { id: 'R3', room: 'ibu', seats: 4, min: 1, x: 540, y: 294, shape: 'square' },
+  { id: 'R4', room: 'ibu', seats: 6, min: 3, x: 680, y: 294, shape: 'square' },
+  { id: 'T1', room: 'tengah', seats: 14, min: 7, x: 612, y: 528, shape: 'long' },
 ];
 
 export const roomById = (id: RoomId) => rooms.find((room) => room.id === id) as Room;

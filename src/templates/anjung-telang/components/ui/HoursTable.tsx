@@ -17,10 +17,16 @@ export function HoursTable({ lang }: { lang: Lang }) {
             const today = now !== null && now.weekday >= row.from && now.weekday <= row.to;
             return (
               <tr key={row.days} className={cx('at-rule border-b', today && 'font-bold')}>
-                <th scope="row" className="py-2.5 pr-6 align-top font-[inherit]">
+                <th scope="row" className="whitespace-nowrap py-2.5 pr-6 align-top font-[inherit]">
                   {row.days}
                 </th>
-                <td className="py-2.5 tabular-nums">{row.hours}</td>
+                <td className="py-2.5 tabular-nums">
+                  {row.lines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </td>
               </tr>
             );
           })}

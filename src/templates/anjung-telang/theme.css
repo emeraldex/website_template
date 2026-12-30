@@ -34,7 +34,7 @@
   line-height: 1.6;
 }
 
-.tpl-anjung-telang :where(h1, h2, h3) {
+.tpl-anjung-telang :where(h1, h2, h3, .at-h1, .at-h2, .at-h3) {
   font-family: var(--font-display), ui-sans-serif, sans-serif;
   font-weight: 700;
   letter-spacing: -0.022em;
@@ -56,7 +56,7 @@
 
 /* ------------------------------------------------------------- layout */
 
-:where(.at-shell) {
+.at-shell {
   width: 100%;
   max-width: 84rem;
   margin-inline: auto;
@@ -111,11 +111,15 @@
   line-height: 1.2;
   text-align: center;
   color: #fff;
-  background: linear-gradient(to top, rgb(var(--secondary)) 50%, rgb(var(--primary)) 50%) 0 0 / 100% 205%;
+  background: linear-gradient(to top, rgb(var(--secondary)) 50%, rgb(var(--primary)) 50%) 0 0 / 100% 205% border-box;
   transition: background-position 0.35s cubic-bezier(0.3, 0.7, 0.2, 1), color 0.2s;
 }
 .at-btn:hover {
   background-position: 0 100%;
+}
+/* Over the changing sky, an outline in the headline's ink keeps the button's edge clear. */
+.at-btn-hero {
+  border-color: var(--s-ink);
 }
 .at-btn[data-tone='light'] {
   color: rgb(var(--primary));
@@ -226,10 +230,11 @@
 }
 .at-scene .at-sun {
   fill: var(--s-sun);
-  transform: translate(var(--s-sun-x), var(--s-sun-y));
+  /* On narrow screens the sun stays low, rising from behind the roof and clear of the words. */
+  transform: translate(var(--s-sun-x), calc(var(--s-sun-y) * 0.25 + 300px));
 }
 .at-hero-copy {
-  padding-block: 3.25rem 20.5rem;
+  padding-block: 3.25rem 21.5rem;
 }
 @media (min-width: 900px) {
   .at-scene {
@@ -239,6 +244,9 @@
     height: 100%;
     aspect-ratio: 8 / 5;
     margin: 0;
+  }
+  .at-scene .at-sun {
+    transform: translate(var(--s-sun-x), var(--s-sun-y));
   }
   .at-hero-copy {
     min-height: max(32rem, min(calc(100svh - 17rem), 46rem));

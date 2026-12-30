@@ -44,14 +44,14 @@ export function MenuBook({ lang }: { lang: Lang }) {
         ))}
       </div>
 
-      <div className="grid gap-x-14 lg:grid-cols-[13rem_1fr]">
+      <div className="grid gap-x-14 lg:grid-cols-[15rem_1fr]">
         {/* The hours of the kitchen, as a ruler that follows you down the page. */}
         <nav aria-label={lang === 'ms' ? 'Waktu hidangan' : 'Serving hours'} className="sticky top-[4.5rem] z-10 -mx-5 overflow-x-auto bg-canvas px-5 py-3 lg:static lg:mx-0 lg:overflow-visible lg:px-0 lg:py-14">
           <ol className="flex gap-6 whitespace-nowrap lg:sticky lg:top-32 lg:flex-col lg:gap-0">
             {book.map((s) => (
               <li key={s.id}>
                 <a href={`#${s.id}`} className={cx('group flex items-baseline gap-3 py-1.5 font-semibold hover:text-secondary lg:py-3', isOn(s) && 'text-secondary')}>
-                  <span className="hidden w-[5.2rem] tabular-nums text-ink-soft lg:inline">{s.hours ? clock(s.hours[0], lang).replace('tengah hari', 't/hari') : ''}</span>
+                  <span className="hidden w-[6.6rem] tabular-nums text-ink-soft lg:inline">{s.hours ? clock(s.hours[0], lang).replace('tengah hari', 't/hari') : ''}</span>
                   {s.id === 'minuman' ? (lang === 'ms' ? 'Minuman' : 'Drinks') : s.name[lang]}
                   {isOn(s) ? <span aria-hidden className="h-2 w-2 self-center bg-secondary" /> : null}
                 </a>
