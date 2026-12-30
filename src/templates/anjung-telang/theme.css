@@ -233,8 +233,12 @@
   /* On narrow screens the sun stays low, rising from behind the roof and clear of the words. */
   transform: translate(var(--s-sun-x), calc(var(--s-sun-y) * 0.25 + 300px));
 }
+/* Shorter palms on narrow screens, so no leaf crosses the words above the roof. */
+.at-scene .at-palms {
+  transform: translate(1540px, 835px) scale(0.6) translate(-1540px, -835px);
+}
 .at-hero-copy {
-  padding-block: 3.25rem 21.5rem;
+  padding-block: 3.25rem 22rem;
 }
 @media (min-width: 900px) {
   .at-scene {
@@ -247,6 +251,9 @@
   }
   .at-scene .at-sun {
     transform: translate(var(--s-sun-x), var(--s-sun-y));
+  }
+  .at-scene .at-palms {
+    transform: none;
   }
   .at-hero-copy {
     min-height: max(32rem, min(calc(100svh - 17rem), 46rem));

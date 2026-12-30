@@ -918,7 +918,7 @@ function heroScene() {
   // Drawn wider than the 1600 × 1000 frame, so narrow screens can centre the house.
   let s = `<g opacity="0.45">${times(41, (i) => rect(i * 130 - 2920 + rnd(-24, 24), rnd(360, 540), rnd(54, 100), 480, v('far')))}</g>`;
   s += rect(-5000, 800, 8000, 400, v('ground'));
-  s += palm(1572, 835, 700, v('near'), v('post'), -10) + palm(1490, 815, 470, v('near'), v('post'), 14);
+  s += `<g class="at-palms">${palm(1572, 835, 700, v('near'), v('post'), -10)}${palm(1490, 815, 470, v('near'), v('post'), 14)}</g>`;
   let h = rect(330, base, 940, 128, v('under'));
   h += times(8, (i) => rect(345 + i * 128, base, 26, 128, v('post')) + rect(337 + i * 128, 820, 42, 14, v('stone')));
   h += rect(330, top, 940, base - top, v('wall')) + times(9, (i) => rect(330, top + i * 31, 940, 3, v('shade'), 'opacity="0.6"')) + rect(310, base - 10, 980, 24, v('post'));
