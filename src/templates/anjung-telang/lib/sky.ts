@@ -46,9 +46,18 @@ const frames: readonly Keyframe[] = [
     at: 17 * 60, glow: 0, stars: 0,
     palette: { sky1: '#B9D3EC', sky2: '#FBE0AE', far: '#A9AEBF', near: '#32683F', vein: '#C2CF85', ground: '#9CB066', wall: '#3C44A2', shade: '#262A6A', roof: '#9A5D38', ridge: '#6F3E24', trim: '#FFF3DB', post: '#50301C', stone: '#CFC6B2', under: '#4C4C58', stair: '#F3E6CB', stairb: '#CFCDEB', sun: '#FFE3A0' },
   },
+  // Just before seven the words turn from dark to light, so the sky turns quickly too.
+  {
+    at: 18 * 60 + 55, glow: 0.6, stars: 0.05,
+    palette: { sky1: '#9189C8', sky2: '#F4AE84', far: '#695B8B', near: '#224E39', vein: '#608B62', ground: '#49674C', wall: '#323A91', shade: '#1B2056', roof: '#673D31', ridge: '#452721', trim: '#F2DFC9', post: '#331E17', stone: '#988A8B', under: '#252645', stair: '#DCC8B7', stairb: '#AFA7D2', sun: '#FFB980' },
+  },
+  {
+    at: 19 * 60, glow: 0.66, stars: 0.1,
+    palette: { sky1: '#4B4491', sky2: '#B4566C', far: '#665789', near: '#214D39', vein: '#5C8861', ground: '#46644B', wall: '#313990', shade: '#1A1F55', roof: '#653C31', ridge: '#432620', trim: '#F2DFC8', post: '#321D17', stone: '#958889', under: '#232444', stair: '#DBC7B7', stairb: '#ADA5D1', sun: '#FFB77E' },
+  },
   {
     at: 19.25 * 60, glow: 0.75, stars: 0.15,
-    palette: { sky1: '#4A4390', sky2: '#EE9A72', far: '#5E4C82', near: '#1F4A38', vein: '#4F7F5C', ground: '#3B5A48', wall: '#30388E', shade: '#191E52', roof: '#5E3830', ridge: '#3E2320', trim: '#F0DCC6', post: '#2E1B16', stone: '#8E8084', under: '#1E1F42', stair: '#D8C3B4', stairb: '#A9A0CE', sun: '#FFB27A' },
+    palette: { sky1: '#433C88', sky2: '#A84F6C', far: '#5E4C82', near: '#1F4A38', vein: '#4F7F5C', ground: '#3B5A48', wall: '#30388E', shade: '#191E52', roof: '#5E3830', ridge: '#3E2320', trim: '#F0DCC6', post: '#2E1B16', stone: '#8E8084', under: '#1E1F42', stair: '#D8C3B4', stairb: '#A9A0CE', sun: '#FFB27A' },
   },
   {
     at: 20.5 * 60, glow: 0.95, stars: 1,

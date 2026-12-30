@@ -37,10 +37,10 @@ describe('sky', () => {
     expect(mix('#000000', '#FFFFFF', 0.5)).toBe('#808080');
   });
 
-  it('keeps the headline readable at every ten minutes of the day', () => {
-    for (let m = DAY_START; m <= DAY_END; m += 10) {
+  it('keeps the words readable down the whole sky, at every five minutes of the day', () => {
+    for (let m = DAY_START; m <= DAY_END; m += 5) {
       const sky = skyAt(m);
-      expect(contrast(sky.ink, mix(sky.sky1, sky.sky2, 0.3))).toBeGreaterThan(4);
+      for (const depth of [0.1, 0.3, 0.7]) expect(contrast(sky.ink, mix(sky.sky1, sky.sky2, depth))).toBeGreaterThan(4.5);
     }
   });
 
