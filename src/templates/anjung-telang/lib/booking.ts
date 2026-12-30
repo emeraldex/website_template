@@ -84,8 +84,8 @@ export function tableMessage(r: TableRequest, ref: string, lang: Lang) {
   const when = `${longDate(r.date, lang, defaultWeek)}, ${clock(toMinutes(r.time), lang)}`;
   const lines =
     lang === 'ms'
-      ? [`Salam ${site.name}, saya nak tempah meja.`, '', `Rujukan: ${ref}`, `Nama: ${r.name.trim()}`, `Bila: ${when}`, `Berapa orang: ${r.party}`, `Meja: ${place}`, `Telefon: ${r.phone.trim()}`]
-      : [`Salam ${site.name}, I’d like to book a table.`, '', `Ref: ${ref}`, `Name: ${r.name.trim()}`, `When: ${when}`, `Party of: ${r.party}`, `Table: ${place}`, `Phone: ${r.phone.trim()}`];
+      ? [`Assalamualaikum ${site.name}, saya nak tempah meja.`, '', `Rujukan: ${ref}`, `Nama: ${r.name.trim()}`, `Bila: ${when}`, `Berapa orang: ${r.party}`, `Meja: ${place}`, `Telefon: ${r.phone.trim()}`]
+      : [`Assalamualaikum ${site.name}, I’d like to book a table.`, '', `Ref: ${ref}`, `Name: ${r.name.trim()}`, `When: ${when}`, `Party of: ${r.party}`, `Table: ${place}`, `Phone: ${r.phone.trim()}`];
   if (r.notes.trim()) lines.push(`${lang === 'ms' ? 'Nota' : 'Note'}: ${r.notes.trim()}`);
   return lines.join('\n');
 }
@@ -94,8 +94,8 @@ export function gatheringMessage(r: GatheringRequest, kindName: string, ref: str
   const when = longDate(r.date, lang, defaultWeek);
   const lines =
     lang === 'ms'
-      ? [`Salam ${site.name}, saya nak tanya pasal majlis.`, '', `Rujukan: ${ref}`, `Nama: ${r.name.trim()}`, `Majlis: ${kindName}`, `Tarikh: ${when}`, `Tetamu: ${r.guests}`, `Telefon: ${r.phone.trim()}`]
-      : [`Salam ${site.name}, I’d like to ask about a gathering.`, '', `Ref: ${ref}`, `Name: ${r.name.trim()}`, `Gathering: ${kindName}`, `Date: ${when}`, `Guests: ${r.guests}`, `Phone: ${r.phone.trim()}`];
+      ? [`Assalamualaikum ${site.name}, saya nak tanya pasal majlis.`, '', `Rujukan: ${ref}`, `Nama: ${r.name.trim()}`, `Majlis: ${kindName}`, `Tarikh: ${when}`, `Tetamu: ${r.guests}`, `Telefon: ${r.phone.trim()}`]
+      : [`Assalamualaikum ${site.name}, I’d like to ask about a gathering.`, '', `Ref: ${ref}`, `Name: ${r.name.trim()}`, `Gathering: ${kindName}`, `Date: ${when}`, `Guests: ${r.guests}`, `Phone: ${r.phone.trim()}`];
   if (r.notes.trim()) lines.push(`${lang === 'ms' ? 'Nota' : 'Note'}: ${r.notes.trim()}`);
   return lines.join('\n');
 }
