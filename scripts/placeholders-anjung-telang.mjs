@@ -401,17 +401,48 @@ function palm(x, y, h, colour, trunk, sway = 0) {
   return path(`M${pt(x - h * 0.022, y)}Q${pt(x + h * 0.03, y - h * 0.5)} ${pt(x - h * 0.01, y - h)}h${n(h * 0.024)}Q${pt(x + h * 0.06, y - h * 0.5)} ${pt(x + h * 0.026, y)}Z`, trunk) + path(fronds, colour);
 }
 
-const bananaPlant = (x, y, h, colour, vein) =>
-  [-62, -28, 4, 36, 66]
-    .map((deg, i) => {
-      const len = h * (i === 2 ? 1 : 0.86);
-      return g(
-        path(`M0 0C${pt(-len * 0.17, -len * 0.35)} ${pt(-len * 0.13, -len * 0.85)} ${pt(0, -len)}C${pt(len * 0.13, -len * 0.85)} ${pt(len * 0.17, -len * 0.35)} 0 0Z`, colour) +
-          line(`M0 0V${n(-len * 0.96)}${times(8, (k) => `M0 ${n(-len * (0.2 + k * 0.09))}l${pt(len * 0.09, -len * 0.07)}M0 ${n(-len * (0.2 + k * 0.09))}l${pt(-len * 0.09, -len * 0.07)}`)}`, vein, 3, 'opacity="0.6"'),
-        `transform="translate(${n(x)} ${n(y)}) rotate(${deg})"`,
-      );
-    })
-    .join('');
+/**
+ * A banana plant: a thick stem and broad, arching paddles with a pale midrib.
+ * Keep the leaves wide, smooth-edged and drooping, so it can't be mistaken for
+ * any other kind of leaf.
+ */
+function bananaPlant(x, y, h, colour, vein) {
+  const crown = [x, y - h * 0.34];
+  const leaf = ([dx, dy, lift, wide]) => {
+    const tip = [crown[0] + dx * h, crown[1] + dy * h];
+    const bend = [crown[0] + dx * h * 0.42, crown[1] + Math.min(dy, 0) * h - lift * h];
+    const at = (t) => [0, 1].map((k) => (1 - t) ** 2 * crown[k] + 2 * t * (1 - t) * bend[k] + t * t * tip[k]);
+    const normal = (t) => {
+      const d = [0, 1].map((k) => 2 * (1 - t) * (bend[k] - crown[k]) + 2 * t * (tip[k] - bend[k]));
+      const l = Math.hypot(...d) || 1;
+      return [-d[1] / l, d[0] / l, d[0] / l, d[1] / l];
+    };
+    const width = (t) => h * wide * Math.sin(Math.PI * Math.min(1, 0.08 + t * 0.92)) ** 0.62;
+    const side = (sign) => Array.from({ length: 13 }, (_, k) => {
+      const t = k / 12;
+      const [px, py] = at(t);
+      const [nx, ny] = normal(t);
+      const q = t === 1 ? 0 : width(t) * sign;
+      return pt(px + nx * q, py + ny * q);
+    });
+    let ribs = '';
+    for (let k = 2; k < 11; k += 1) {
+      const t = k / 12;
+      const [px, py] = at(t);
+      const [nx, ny, tx, ty] = normal(t);
+      for (const sign of [1, -1]) ribs += `M${pt(px, py)}L${pt(px + (nx * sign * 0.74 + tx * 0.4) * width(t), py + (ny * sign * 0.74 + ty * 0.4) * width(t))}`;
+    }
+    return (
+      path(`M${side(1).join('L')}L${side(-1).reverse().join('L')}Z`, colour, `stroke="${colour}" stroke-width="${n(h * 0.02)}" stroke-linejoin="round"`) +
+      line(ribs, vein, n(h * 0.006), 'opacity="0.4"') +
+      line(`M${pt(...crown)}Q${pt(...bend)} ${pt(...tip)}`, vein, n(h * 0.016))
+    );
+  };
+  return (
+    path(`M${pt(x - h * 0.055, y)}Q${pt(x - h * 0.03, y - h * 0.2)} ${pt(x - h * 0.03, y - h * 0.4)}h${n(h * 0.06)}Q${pt(x + h * 0.03, y - h * 0.2)} ${pt(x + h * 0.055, y)}Z`, vein) +
+    [[-0.5, 0.06, 0.34, 0.075], [0.52, 0.02, 0.36, 0.075], [-0.36, -0.42, 0.16, 0.085], [0.32, -0.5, 0.14, 0.085], [-0.03, -0.66, 0.02, 0.085]].map(leaf).join('')
+  );
+}
 
 const jar = (x, y, w, h, body, content, label) =>
   ellipse(x + 8, y, w * 0.58, 9, C.malam, 'opacity="0.35"') +
@@ -760,7 +791,7 @@ draw('long-table', 47, 1600, 1000, (w, h) => {
   s += times(4, (i) => rect(130 + i * 370, 90, 230, 330, '#A9CBB0') + bananaPlant(245 + i * 370, 430, 210, C.pandanMid, C.pandan) + kerawang(130 + i * 370, 60, 230, 76, C.santan, 76) + shutter(76 + i * 370, 136, 54, 284, C.santan, C.telangSoft, 11) + shutter(360 + i * 370, 136, 54, 284, C.santan, C.telangSoft, 11));
   s += rect(0, 560, w, 440, C.timber) + times(6, (i) => rect(0, 560 + i * 74, w, 4, C.timberDark, 'opacity="0.6"'));
   s += times(6, (i) => rect(150 + i * 230, 470, 130, 20, C.gulaMid, 'rx="6"') + rect(160 + i * 230, 350, 14, 130, C.gula) + rect(256 + i * 230, 350, 14, 130, C.gula) + rect(160 + i * 230, 350, 110, 18, C.gulaMid, 'rx="5"') + rect(160 + i * 230, 400, 110, 12, C.gulaMid));
-  s += path('M60 620H1540L1600 900H0Z', C.malam, 'opacity="0.3"') + path('M70 580H1530L1580 830H20Z', C.santan) + path('M20 830H1580V862H20Z', '#CFD6CC') + path('M640 580H960L1000 830H600Z', C.telangPale) + path(times(7, (i) => petal(800, 600 + i * 34, 60 + i * 3, 13, 0) + petal(800, 600 + i * 34, 60 + i * 3, 13, 180)), C.telangMid);
+  s += path('M60 620H1540L1600 900H0Z', C.malam, 'opacity="0.3"') + path('M70 580H1530L1580 830H20Z', C.santan) + path('M20 830H1580V862H20Z', '#CFD6CC') + path('M640 580H960L1000 830H600Z', C.telangPale) + line('M800 584V826', C.telangMid, 4) + path(times(6, (i) => petal(800, 622 + i * 38, 58 + i * 3, 11, -38) + petal(800, 622 + i * 38, 58 + i * 3, 11, 218)), C.telangMid);
   s += times(6, (i) => {
     const x = 170 + i * 250 + (i > 2 ? 10 : 0);
     if (i === 2 || i === 3) return '';
@@ -904,7 +935,7 @@ function heroScene() {
   // The path of light from the open door.
   s += path('M1104 830H1228L1370 1000H990Z', '#F6C667', 'class="at-glow" opacity="0.28"');
   s += bananaPlant(815, 885, 200, v('near'), v('vein')) + bananaPlant(1510, 905, 240, v('near'), v('vein')) + bananaPlant(60, 960, 240, v('near'), v('vein')) + bananaPlant(560, 990, 170, v('near'), v('vein'));
-  return s.replace(/(fill|stroke)="(var\([^"]+\))"/g, 'style="$1:$2"');
+  return s.replace(/(fill|stroke)="(var\([^"]+\))"/g, 'style="$1:$2"').replace(/style="([^"]+)" style="([^"]+)"/g, 'style="$1;$2"');
 }
 
 const heroFile = join(root, 'src/templates/anjung-telang/components/home/scene-art.ts');

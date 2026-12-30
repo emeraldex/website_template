@@ -45,7 +45,7 @@
   outline: 3px solid rgb(var(--secondary));
   outline-offset: 3px;
 }
-:where(.tpl-anjung-telang) .at-boards, .at-boards *:focus-visible {
+.at-boards :is(a, button):focus-visible {
   outline-color: #fff;
 }
 
@@ -303,7 +303,7 @@
 }
 .at-boards .at-plan {
   --line: #fff;
-  --floor: rgb(var(--primary-deep) / 0.45);
+  --floor: #1b2158;
   --yard: rgb(169 207 154 / 0.14);
   --yard-line: #a9cf9a;
   --on: #e3a9e6;

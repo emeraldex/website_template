@@ -68,12 +68,13 @@ export function FloorPlan({ room, onRoom, party, table: picked, onTable }: Props
         {/* Doorways: gaps in the walls. */}
         <g fill="var(--floor)" stroke="none">
           {[
-            [335, 455, 60, 20],
-            [455, 190, 20, 70],
-            [455, 500, 20, 70],
-            [590, 355, 60, 20],
-            [755, 210, 20, 60],
-            [755, 470, 20, 60],
+            [330, 459, 70, 12],
+            [454, 190, 12, 70],
+            [454, 500, 12, 70],
+            [590, 359, 60, 12],
+            [759, 200, 12, 50],
+            [759, 525, 12, 50],
+            [330, 634, 70, 12],
           ].map(([x, y, w, h]) => (
             <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} />
           ))}
@@ -84,7 +85,7 @@ export function FloorPlan({ room, onRoom, party, table: picked, onTable }: Props
             <path key={i} d={`M${318 - i * 4} ${652 + i * 13}h${94 + i * 8}`} />
           ))}
           {Array.from({ length: 19 }, (_, i) => (
-            <path key={i} d={`M262 ${76 + i * 20}h16`} />
+            <path key={i} d={`M256 ${76 + i * 20}h14`} />
           ))}
           <path d="M790 118h160v44H790zM790 140h160M850 118v44M906 118v44M790 250h160v60H790z" />
           <circle cx="820" cy="280" r="17" />
