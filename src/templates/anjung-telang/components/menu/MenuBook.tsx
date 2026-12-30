@@ -46,7 +46,7 @@ export function MenuBook({ lang }: { lang: Lang }) {
 
       <div className="grid gap-x-14 lg:grid-cols-[15rem_1fr]">
         {/* The hours of the kitchen, as a ruler that follows you down the page. */}
-        <nav aria-label={lang === 'ms' ? 'Waktu hidangan' : 'Serving hours'} className="sticky top-[4.5rem] z-10 -mx-5 overflow-x-auto bg-canvas px-5 py-3 lg:static lg:mx-0 lg:overflow-visible lg:px-0 lg:py-14">
+        <nav aria-label={lang === 'ms' ? 'Waktu hidangan' : 'Serving hours'} className="sticky top-[4.5rem] z-10 -mx-5 overflow-x-auto bg-canvas px-5 py-3 [scrollbar-width:none] lg:static lg:mx-0 lg:overflow-visible lg:px-0 lg:py-14">
           <ol className="flex gap-6 whitespace-nowrap lg:sticky lg:top-32 lg:flex-col lg:gap-0">
             {book.map((s) => (
               <li key={s.id}>

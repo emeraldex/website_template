@@ -41,7 +41,7 @@ export function RequestReady({
 
   return (
     <div className="max-w-3xl border-l-[10px] border-secondary bg-paper px-6 py-8 sm:px-10 sm:py-10">
-      <h2 ref={heading} tabIndex={-1} className="at-h2 outline-none">
+      <h2 ref={heading} tabIndex={-1} className="at-h2 !outline-none">
         {form.doneTitle[lang]}
       </h2>
       <p className="at-lead mt-4">{link ? form.doneLive[lang] : form.doneDemo[lang]}</p>
