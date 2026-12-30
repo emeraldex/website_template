@@ -31,7 +31,7 @@ export type TemplateInfo = {
 export const gallery = {
   name: 'Cafe Website Templates',
   description:
-    'Three ready-to-brand website templates for Malaysian cafes, each with its own layout, theme and features. All demo menus and content are halal and Muslim-friendly. Pick one to explore it.',
+    'Four ready-to-brand website templates for Malaysian cafes, each with its own layout, theme and features. All demo menus and content are halal and Muslim-friendly. Pick one to explore it.',
   /** The live deployment, used for absolute URLs (sitemap, share cards). */
   url: 'https://website-template-eta-rouge.vercel.app',
 } as const;
@@ -87,6 +87,23 @@ export const templates: TemplateInfo[] = [
     fonts: 'Fredoka & Nunito',
     preview: '/previews/sunny-side.jpg',
     pages: ['', '/menu', '/build', '/visit'],
+  },
+  {
+    slug: 'anjung-telang',
+    name: 'Anjung Telang',
+    kind: 'A one-of-a-kind cafe with a site designed around it',
+    description:
+      'What a fully custom site looks like when it is finished. A blue timber house that cooks by the hour, in English and Malay, where the home page follows the time of day and guests book a table from the plan of the house.',
+    features: [
+      'Home page that changes with the time of day in Kuala Lumpur',
+      'Table booking on a floor plan, with a calendar file',
+      'Every page in English and Bahasa Melayu',
+      'Journal, gallery, gatherings enquiry and a PDPA notice',
+    ],
+    swatches: ['#F3F5F1', '#232A6B', '#7B2D7E', '#2F6B4A'],
+    fonts: 'Kufam & Gantari',
+    preview: '/previews/anjung-telang.jpg',
+    pages: ['', '/menu', '/book', '/gatherings', '/gallery', '/journal', '/story', '/visit', '/privacy', '/behind'],
   },
 ];
 

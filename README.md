@@ -1,6 +1,6 @@
 # Cafe website templates
 
-Three ready-to-brand website templates for cafes, served side by side from one
+Four ready-to-brand website templates for cafes, served side by side from one
 Next.js 14 (App Router) app with TypeScript, Tailwind and Framer Motion.
 Vercel-ready.
 
@@ -14,6 +14,7 @@ to be replaced.
 | **Corner House** | `/corner-house` | A neighbourhood cafe and bakery with more than one location | Per-location pages, filterable menu, events and private-event booking, loyalty programme |
 | **Ember** | `/ember` | A specialty coffee roastery and late-night espresso bar | Order ahead for pickup, bean shop, brew guides with a timer, live "open now" status |
 | **Sunny Side** | `/sunny-side` | A bright, playful brunch and dessert cafe | Bento-grid home page, build-your-own pancake stack, dietary menu filters, table booking |
+| **Anjung Telang** | `/anjung-telang` | A cafe that wants a site designed around it | Home page that follows the time of day, table booking on a floor plan, English and Malay, journal, gallery, enquiry form, PDPA notice |
 
 ```bash
 npm install
@@ -66,14 +67,14 @@ bottom-left corner leads back to the picker
 
 ### Halal and Muslim-friendly content
 
-All three templates are written for the Malaysian market: every demo cafe is
+All four templates are written for the Malaysian market: every demo cafe is
 in Kuala Lumpur, prices are in ringgit, and every menu, illustration and page
 is halal and Muslim-friendly (no pork, no alcohol, no non-halal gelatine, no
 pet-friendly messaging). Each template's `data/site.ts` has a `halal`
 statement that is shown on the site. **Keep it only if it is true for the
 cafe**, name the real certification (for example JAKIM) if there is one, and
-never imply a certificate the cafe does not hold. Ember and Sunny Side have
-tests that fail if pork, alcohol or similar words creep back into the menu.
+never imply a certificate the cafe does not hold. Ember, Sunny Side and
+Anjung Telang have tests that fail if pork, alcohol or similar words creep back into the menu.
 
 ### Using one template as a real cafe's site
 
@@ -356,3 +357,51 @@ ones or remove the tile.
 Colours and fonts are in `src/templates/sunny-side/theme.css` and
 `src/app/sunny-side/layout.tsx`. Placeholder art comes from
 `scripts/placeholders-sunny-side.mjs`.
+
+---
+
+# Anjung Telang
+
+A custom-designed site for a cafe in a blue timber house, at `/anjung-telang`.
+Unlike the other three, it is not meant to be reused by swapping the logo. It
+shows what a finished **Ahsan** site is like: the design comes from how one
+business works. Demo brand: Anjung Telang in Kampung Baru, Kuala Lumpur (an
+invented name, fictional address, prices in RM, `Asia/Kuala_Lumpur` time).
+
+Every page exists in English (`/anjung-telang/...`) and Malay
+(`/anjung-telang/ms/...`), with language links for search engines.
+
+| Route | What it does |
+| --- | --- |
+| `/anjung-telang` | The house at the time it is now in Kuala Lumpur, with a slider through the day that changes the sky and what the kitchen is serving; the plan of the house; the colour-changing tea |
+| `/anjung-telang/menu` | The menu by serving hours, with "on now" and diet filters |
+| `/anjung-telang/book` | Table request: party size, day, time, then a table picked on the plan |
+| `/anjung-telang/gatherings` | Three private-event offers and an enquiry form |
+| `/anjung-telang/gallery` | 28 pictures with groups and a full-size viewer |
+| `/anjung-telang/journal`, `/journal/[slug]` | Blog with three sample articles |
+| `/anjung-telang/story`, `/visit`, `/privacy` | About; hours, contact and facilities; PDPA notice |
+| `/anjung-telang/behind` | "What this demo shows": the package explained, for people choosing one. Delete it for a real client |
+
+**The time of day.** `lib/sky.ts` holds seven palettes and blends them for any
+minute; `components/home/scene-art.ts` is the drawing they colour. The headline
+switches between dark and light ink by measured contrast, and a test checks
+every ten minutes of the day. Reduced-motion visitors get the right time
+without the sweep.
+
+**The floor plan** is drawn from `data/rooms.ts`. Measure the client's floor,
+change the numbers, and the home page and the booking page both follow.
+
+**Requests** work as in the other templates: they become a WhatsApp message
+once `contact.whatsapp` is set in `data/site.ts`. While it is empty, the page
+says nothing was sent. The "Add to my calendar" file is real and marked
+tentative. The site never says a table is free or booked.
+
+**Online ordering is not part of this template.** It belongs to a separate
+ordering system that a site like this can link to.
+
+**Halal wording.** The site says "Muslim-friendly" until `halalCertificate` is
+filled in with a real certificate number, and only then "Halal certified".
+
+**Pictures.** `scripts/placeholders-anjung-telang.mjs` draws all of them, plus
+the home page scene. House rule: food, plants, buildings and objects only, no
+people, animals or faces.

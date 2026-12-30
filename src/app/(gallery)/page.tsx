@@ -25,7 +25,7 @@ export default function GalleryPage() {
         <section className="mx-auto w-full max-w-6xl px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-16">
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-stone-500">Website templates for cafes</p>
           <h1 className="mt-5 max-w-3xl font-serif text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl">
-            Three cafes, three very different websites. Pick one.
+            Four cafes, four very different websites. Pick one.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-600">{gallery.description}</p>
           <nav aria-label="Templates" className="mt-9 flex flex-wrap gap-3">
