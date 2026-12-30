@@ -6,7 +6,10 @@
  * cream) and a hard offset "sticker" shadow under every subject, on a bright
  * background sprinkled with confetti. Pancake stacks, a sunny-side-up egg,
  * waffles, smoothie bowls, iced drinks, cakes and donuts, a shopfront with an
- * awning and a table of happy diners.
+ * awning and a family table laid for brunch.
+ *
+ * House rule: objects only. No people, animals or faces, and that includes
+ * smiley faces on food.
  *
  * Output is deterministic (seeded RNG, fixed number formatting), so re-running
  * yields byte-identical files. Each SVG is self-contained: no fonts, text,
@@ -70,9 +73,6 @@ const F = {
   tortilla: '#F3D9A4',
   bean: '#5A3A2E',
   biscuit: '#D99A4E',
-  skinA: '#F4C7A1',
-  skinB: '#8D5A3B',
-  skinC: '#D9A066',
   wood: '#D99A5B',
 };
 const SPRINKLES = [P.coral, P.yellow, P.mint, P.lilac, P.sky, P.white];
@@ -179,10 +179,6 @@ const berryDot = (c, x, y, rad = 13, colour = F.blueberry) =>
   `<circle cx="${f(x)}" cy="${f(y)}" r="${rad}" fill="${c(colour)}" ${thin}/>` +
   detail(c, `<circle cx="${f(x - rad * 0.35)}" cy="${f(y - rad * 0.35)}" r="${f(rad * 0.28)}" fill="${P.white}"/>`);
 
-const smile = (x, y, w = 26) =>
-  `<circle cx="${f(x - w * 0.6)}" cy="${f(y - 8)}" r="5" fill="${INK}"/><circle cx="${f(x + w * 0.6)}" cy="${f(y - 8)}" r="5" fill="${INK}"/>` +
-  `<path d="M${f(x - w * 0.55)} ${f(y + 6)}q${f(w * 0.55)} ${f(w * 0.5)} ${f(w * 1.1)} 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
-
 /* Food ---------------------------------------------------------------- */
 
 function pancakeStack(n = 4, colour = F.pancake, edge = F.pancakeEdge) {
@@ -223,12 +219,12 @@ function waffle() {
   };
 }
 
-function friedEgg(r, rad = 120, face = false) {
+function friedEgg(r, rad = 120) {
   const white = blob(r, rad, 9, 0.16);
   return (c) =>
     `<path d="${white}" fill="${c(P.white)}" ${line}/>` +
     `<circle cx="${f(rad * 0.08)}" cy="${f(-rad * 0.05)}" r="${f(rad * 0.42)}" fill="${c(F.yolk)}" ${line}/>` +
-    detail(c, face ? smile(rad * 0.08, rad * 0.02, rad * 0.2) : `<ellipse cx="${f(-rad * 0.08)}" cy="${f(-rad * 0.2)}" rx="${f(rad * 0.12)}" ry="${f(rad * 0.08)}" fill="${P.white}"/>`);
+    detail(c, `<ellipse cx="${f(-rad * 0.08)}" cy="${f(-rad * 0.2)}" rx="${f(rad * 0.12)}" ry="${f(rad * 0.08)}" fill="${P.white}"/>`);
 }
 
 /** A grilled chicken sausage: a fat capsule with grill marks and a highlight. */
@@ -479,7 +475,7 @@ function juice() {
 
 function eggSun(seed) {
   const r = rng(seed);
-  const egg = friedEgg(r, 150, true);
+  const egg = friedEgg(r, 150);
   return (c) => {
     let out = '';
     if (!c.sh) {
@@ -536,59 +532,78 @@ function shopfront(r) {
   return out;
 }
 
-function person(skin, shirt, hair, s = 1) {
-  return (c) => {
-    let out = `<path d="M-110 200v-90q0-80 110-80t110 80v90Z" fill="${c(shirt)}" ${line}/>`;
-    out += `<circle cy="-60" r="80" fill="${c(skin)}" ${line}/>`;
-    out += `<path d="M-82 -70q-6-80 82-84q88 4 82 84q-30-40-82-40t-82 40Z" fill="${c(hair)}" ${line}/>`;
-    out += detail(c, smile(0, -40, 26) + `<circle cx="-46" cy="-34" r="10" fill="${P.coral}" opacity=".5"/><circle cx="46" cy="-34" r="10" fill="${P.coral}" opacity=".5"/>`);
-    return g(0, 0, s, 0, out);
-  };
-}
+/** A dining chair seen from the front; the table hides the seat. */
+const chairBack = (colour) => (c) =>
+  `<path d="M-84 160v-240M84 160v-240" stroke="${INK}" stroke-width="30" stroke-linecap="round"/>` +
+  `<path d="M-84 160v-240M84 160v-240" stroke="${c(F.wood)}" stroke-width="16" stroke-linecap="round"/>` +
+  `<rect x="-104" y="-110" width="208" height="84" rx="34" fill="${c(colour)}" ${line}/>` +
+  `<rect x="-84" y="16" width="168" height="38" rx="16" fill="${c(colour)}" ${line}/>` +
+  detail(c, `<path d="M-68 -82h70" stroke="${P.white}" stroke-width="9" stroke-linecap="round" opacity=".7"/>`);
 
-/** A diner in a hijab: the scarf frames the face and falls over the shoulders. */
-function hijabPerson(skin, shirt, scarf, s = 1) {
-  return (c) => {
-    let out = `<path d="M-110 200v-90q0-80 110-80t110 80v90Z" fill="${c(shirt)}" ${line}/>`;
-    out += `<path d="M-96 -60a96 100 0 0 1 192 0q4 90 34 150q-130 40-260 0q30-60 34-150Z" fill="${c(scarf)}" ${line}/>`;
-    out += `<ellipse cy="-50" rx="62" ry="72" fill="${c(skin)}" ${line}/>`;
-    out += detail(
-      c,
-      `<path d="M-70 40q70 34 140 0" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" opacity=".35"/>` +
-        smile(0, -40, 26) +
-        `<circle cx="-40" cy="-30" r="10" fill="${P.coral}" opacity=".5"/><circle cx="40" cy="-30" r="10" fill="${P.coral}" opacity=".5"/>`,
-    );
-    return g(0, 0, s, 0, out);
-  };
-}
+/** An empty high chair with a padded back and a tray. */
+const highChair = (c) => {
+  const legs = 'M-66 70L-104 340M66 70L104 340M-90 240h180';
+  return (
+    `<path d="${legs}" fill="none" stroke="${INK}" stroke-width="28" stroke-linecap="round"/>` +
+    `<path d="${legs}" fill="none" stroke="${c(F.wood)}" stroke-width="14" stroke-linecap="round"/>` +
+    `<rect x="-84" y="-150" width="168" height="230" rx="44" fill="${c(P.yellow)}" ${line}/>` +
+    detail(c, `<rect x="-54" y="-120" width="108" height="130" rx="28" fill="${P.cream}" ${thin}/>`) +
+    `<rect x="-128" y="30" width="256" height="44" rx="20" fill="${c(P.white)}" ${line}/>`
+  );
+};
 
-function diners(r) {
-  let out = backdrop(r, 1200, 800, P.lilac, { x: 600, y: 450, rx: 560, ry: 340 }, 18);
-  out += sticker(hijabPerson(F.skinA, P.coral, P.sky), 330, 380, 1.05, -4, 12);
-  out += sticker(person(F.skinB, P.mint, INK), 640, 360, 1.1, 3, 12);
-  // High chair and a small diner.
-  const chair = (c) =>
-    `<path d="M-90 -40v330M90 -40v330M-110 290l40-150M110 290l-40-150" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>` +
-    `<path d="M-90 -40v330M90 -40v330" stroke="${c(P.white)}" stroke-width="6" stroke-linecap="round"/>`;
-  out += sticker(chair, 950, 420, 1, 0, 8);
-  out += sticker(person(F.skinC, P.yellow, F.syrup, 0.7), 950, 360, 1, -3, 10);
-  out += sticker((c) => `<rect x="-120" y="-20" width="240" height="40" rx="14" fill="${c(P.white)}" ${line}/>`, 950, 470, 1, 0, 8);
-  // Table.
+/** A pendant lamp on a cord from the top edge. */
+const lamp = (drop, colour) => (c) =>
+  detail(c, `<path d="M0 ${-drop}V0" stroke="${INK}" stroke-width="8"/>`) +
+  `<circle cy="62" r="20" fill="${c(F.butter)}" ${line}/>` +
+  `<path d="M-78 60q0-70 78-70t78 70Z" fill="${c(colour)}" ${line}/>` +
+  detail(c, `<path d="M-48 36q8-24 34-30" fill="none" stroke="${P.white}" stroke-width="8" stroke-linecap="round" opacity=".7"/>`);
+
+/** A tub of crayons for the kids. */
+const crayons = (c) => {
+  const stick = (x, rot, colour) =>
+    g(x, 0, 1, rot, `<path d="M-11 0v-84l11-22l11 22V0Z" fill="${c(colour)}" ${thin}/>${detail(c, `<path d="M-11 -66h22" ${thin}/>`)}`);
+  return (
+    stick(-22, -14, P.coral) + stick(22, 14, P.sky) + stick(0, 0, F.leaf) +
+    `<path d="M-46 -34h92l-8 84h-76Z" fill="${c(P.lilac)}" ${line}/>` +
+    detail(c, `<path d="M-32 -4h64" stroke="${P.white}" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 15"/>`)
+  );
+};
+
+function familyTable(r) {
+  let out = backdrop(r, 1200, 800, P.lilac, { x: 600, y: 440, rx: 580, ry: 350 }, 18);
+  out += sticker(lamp(140, P.coral), 235, 74, 0.9, 0, 9) + sticker(lamp(140, P.yellow), 430, 116, 0.9, 0, 9);
+  out += sticker(lamp(140, P.mint), 625, 74, 0.9, 0, 9);
+  out += sticker(chairBack(P.coral), 215, 410, 1, 0, 12) + sticker(chairBack(P.mint), 645, 410, 1, 0, 12);
+  // Table: legs, then the cloth-covered top.
+  const legs = 'M-300 30L-324 200M300 30L324 200';
   out += sticker(
     (c) =>
-      `<rect x="-470" y="-50" width="760" height="90" rx="30" fill="${c(P.cream)}" ${line}/>` +
-      detail(c, `<path d="M-430 10h680" stroke="${P.pink}" stroke-width="10" stroke-dasharray="30 24" stroke-linecap="round"/>`),
-    590,
-    600,
+      `<path d="${legs}" fill="none" stroke="${INK}" stroke-width="34" stroke-linecap="round"/>` +
+      `<path d="${legs}" fill="none" stroke="${c(F.wood)}" stroke-width="20" stroke-linecap="round"/>` +
+      `<rect x="-375" y="-46" width="750" height="92" rx="30" fill="${c(P.cream)}" ${line}/>` +
+      detail(c, `<path d="M-336 14h672" stroke="${P.pink}" stroke-width="10" stroke-dasharray="30 24" stroke-linecap="round"/>`),
+    430,
+    566,
     1,
     0,
     12,
   );
-  out += g(380, 545, 0.42, 0, pancakeStack(3)(normal));
-  out += g(650, 545, 0.42, 0, pancakeStack(4, '#A8C66C', '#6F8F3A')(normal));
-  out += g(800, 500, 0.32, 8, glass(P.pink, '#A8C66C', 71)(normal));
-  out += g(240, 500, 0.32, -8, glass(F.orange, P.yellow, 72)(normal));
-  out += g(950, 455, 0.35, 0, berryDot(normal, 0, 0, 30, F.berry) + berryDot(normal, 60, 6, 26, F.blueberry));
+  out += g(430, 494, 0.72, 0, pancakeStack(4)(normal));
+  out += g(215, 454, 0.36, -5, glass(F.orange, P.yellow, 72)(normal));
+  out += g(645, 454, 0.36, 5, glass(P.pink, '#A8C66C', 71)(normal));
+  out += g(116, 482, 0.8, 0, crayons(normal));
+  out += g(744, 494, 0.24, 0, latteSide()(normal));
+  // High chair, pulled up to the end, with a bowl of berries on the tray.
+  out += sticker(highChair, 990, 400, 1, 0, 12);
+  out += g(
+    990,
+    420,
+    1,
+    0,
+    berryDot(normal, -30, -34, 15, F.berry) + berryDot(normal, 0, -42, 15) + berryDot(normal, 30, -34, 15, F.berry) +
+      `<path d="M-62 -30h124q-4 50-40 50h-44q-36 0-40-50Z" fill="${P.sky}" ${line}/>`,
+  );
   return out;
 }
 
@@ -658,7 +673,7 @@ const files = [
     return ['hero', doc(1000, 1000, inner)];
   })(),
   ['shopfront', doc(1200, 800, shopfront(rng(2)))],
-  ['diners', doc(1200, 800, diners(rng(3)))],
+  ['family-table', doc(1200, 800, familyTable(rng(3)))],
   foodCard('pancakes', 10, P.sky, pancakeStack(4), 1.2, -3, 360),
   foodCard('waffles', 11, P.coralSoft, waffle(), 1, 0, 310),
   foodCard('egg-plate', 12, P.yellow, eggPlate(12), 1, 0, 300),
