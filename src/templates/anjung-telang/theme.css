@@ -1,0 +1,505 @@
+/*
+ * Anjung Telang: a blue timber house.
+ *
+ * Telang is the blue of butterfly pea; ungu is what it turns into when lime is
+ * added, so ungu is only ever used for "something changed": hover, selected,
+ * on now. Sections with a blue ground are the house wall, drawn as boards.
+ */
+.tpl-anjung-telang,
+:root:has(.tpl-anjung-telang) {
+  --canvas: 243 245 241; /* #F3F5F1 santan, page base */
+  --canvas-deep: 225 231 224; /* #E1E7E0 washes */
+  --paper: 255 255 255;
+  --primary: 35 42 107; /* #232A6B telang: 12.1:1 on canvas */
+  --primary-bright: 58 69 168; /* #3A45A8 the painted wall */
+  --primary-soft: 201 208 242; /* #C9D0F2 */
+  --primary-deep: 16 21 58; /* #10153A night */
+  --secondary: 123 45 126; /* #7B2D7E ungu: 7.7:1 on canvas */
+  --secondary-soft: 231 212 234; /* #E7D4EA */
+  --secondary-deep: 91 30 94;
+  --pandan: 47 107 74; /* #2F6B4A */
+  --ink: 16 21 58; /* #10153A */
+  --ink-soft: 74 80 112; /* #4A5070: 7.2:1 on canvas */
+}
+
+:root:has(.tpl-anjung-telang) body {
+  background-color: rgb(243 245 241);
+}
+
+:where(.tpl-anjung-telang) {
+  background: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.tpl-anjung-telang :where(h1, h2, h3, .at-h1, .at-h2, .at-h3) {
+  font-family: var(--font-display), ui-sans-serif, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.04;
+}
+
+:where(.tpl-anjung-telang) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid rgb(var(--secondary));
+  outline-offset: 3px;
+}
+.at-boards :is(a, button):focus-visible {
+  outline-color: #fff;
+}
+
+:where(.tpl-anjung-telang) ::selection {
+  background: rgb(var(--secondary));
+  color: #fff;
+}
+
+/* ------------------------------------------------------------- layout */
+
+.at-shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.at-h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4.9rem);
+}
+.at-h2 {
+  font-size: clamp(2rem, 3.9vw, 3.4rem);
+}
+.at-h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.15;
+}
+.at-lead {
+  font-size: clamp(1.1rem, 1.45vw, 1.3rem);
+  line-height: 1.5;
+  max-width: 38em;
+}
+
+/* A thin rule in the colour of the text around it. */
+.at-rule {
+  border-color: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+/* The wall: painted boards with a shadow under each lap. */
+.at-boards {
+  background-color: rgb(var(--primary));
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgb(var(--primary-deep) / 0.55) 0 2px,
+    rgb(var(--primary-deep) / 0.18) 2px 7px,
+    transparent 7px 64px
+  );
+  color: #fff;
+}
+
+/* ------------------------------------------------------------ buttons */
+
+/* Hovering squeezes the lime: purple rises through the blue. */
+.at-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(to top, rgb(var(--secondary)) 50%, rgb(var(--primary)) 50%) 0 0 / 100% 205% border-box;
+  transition: background-position 0.35s cubic-bezier(0.3, 0.7, 0.2, 1), color 0.2s;
+}
+.at-btn:hover {
+  background-position: 0 100%;
+}
+/* Over the changing sky, an outline in the headline's ink keeps the button's edge clear. */
+.at-btn-hero {
+  border-color: var(--s-ink);
+}
+.at-btn[data-tone='light'] {
+  color: rgb(var(--primary));
+  background-image: linear-gradient(to top, rgb(var(--secondary-soft)) 50%, #fff 50%);
+}
+.at-btn[data-tone='line'] {
+  color: inherit;
+  border-color: currentColor;
+  background-image: linear-gradient(to top, rgb(var(--secondary)) 50%, transparent 50%);
+}
+.at-btn[data-tone='line']:hover {
+  color: #fff;
+  border-color: rgb(var(--secondary));
+}
+
+.at-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.28em;
+  text-decoration-color: rgb(var(--secondary));
+}
+.at-link:hover {
+  color: rgb(var(--secondary));
+}
+.at-boards .at-link {
+  text-decoration-color: rgb(var(--primary-soft));
+}
+.at-boards .at-link:hover {
+  color: rgb(var(--primary-soft));
+}
+
+/* ------------------------------------------------------------- header */
+
+.at-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgb(var(--canvas));
+}
+/* The carved edge of the eaves, hanging off the header on every page. */
+.at-header::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 11px;
+  background: conic-gradient(from -45deg at 50% 100%, transparent 0 90deg, rgb(var(--canvas)) 0) 50% 0 / 22px 11px repeat-x;
+  transform: scaleY(1);
+  pointer-events: none;
+}
+
+.at-slats {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-rows: repeat(8, 1fr);
+  pointer-events: none;
+}
+.at-slats span {
+  background: rgb(var(--primary));
+  box-shadow: inset 0 2px 0 rgb(var(--primary-deep) / 0.55), inset 0 7px 0 rgb(var(--primary-deep) / 0.18);
+  transform: scaleY(1.01);
+  transform-origin: top;
+  animation: at-shut 0.42s cubic-bezier(0.3, 0.8, 0.3, 1) backwards;
+  animation-delay: calc(var(--i) * 32ms);
+}
+@keyframes at-shut {
+  from {
+    transform: scaleY(0);
+  }
+}
+.at-sheet {
+  animation: at-in 0.3s 0.28s ease-out backwards;
+}
+@keyframes at-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* --------------------------------------------------------------- hero */
+
+.at-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--s-ink);
+  background: linear-gradient(to bottom, var(--s-sky1), var(--s-sky2) 86%);
+}
+.at-scene {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 50%;
+  height: 30rem;
+  width: 48rem;
+  margin-left: -34.98rem; /* centres the house, at 72.9% of the drawing */
+  overflow: visible;
+  pointer-events: none;
+}
+.at-scene .at-glow {
+  fill-opacity: var(--s-glow);
+}
+.at-scene .at-stars {
+  opacity: var(--s-stars);
+}
+.at-scene .at-sun {
+  fill: var(--s-sun);
+  /* On narrow screens the sun stays low, rising from behind the roof and clear of the words. */
+  transform: translate(var(--s-sun-x), calc(var(--s-sun-y) * 0.25 + 300px));
+}
+/* Shorter palms on narrow screens, so no leaf crosses the words above the roof. */
+.at-scene .at-palms {
+  transform: translate(1540px, 835px) scale(0.6) translate(-1540px, -835px);
+}
+.at-hero-copy {
+  padding-block: 3.25rem 22rem;
+}
+@media (min-width: 900px) {
+  .at-scene {
+    left: auto;
+    right: 0;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 8 / 5;
+    margin: 0;
+  }
+  .at-scene .at-sun {
+    transform: translate(var(--s-sun-x), var(--s-sun-y));
+  }
+  .at-scene .at-palms {
+    transform: none;
+  }
+  .at-hero-copy {
+    min-height: max(32rem, min(calc(100svh - 17rem), 46rem));
+    padding-block: clamp(3.5rem, 8vh, 6rem) 4rem;
+  }
+  .at-hero-copy > * {
+    max-width: 45%;
+  }
+}
+
+/* The slider is the day itself: its track runs from morning sky to night. */
+.at-day {
+  --thumb: 2.25rem;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: grab;
+}
+.at-day:active {
+  cursor: grabbing;
+}
+.at-day::-webkit-slider-runnable-track {
+  height: 0.9rem;
+  background: linear-gradient(to right, #f9d9a8, #a9d5ea 30%, #b9d3ec 58%, #fbc98e 72%, #7a4b94 82%, #10153a 92%);
+}
+.at-day::-moz-range-track {
+  height: 0.9rem;
+  background: linear-gradient(to right, #f9d9a8, #a9d5ea 30%, #b9d3ec 58%, #fbc98e 72%, #7a4b94 82%, #10153a 92%);
+}
+.at-day::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: -0.68rem;
+  border: 4px solid rgb(var(--primary));
+  border-radius: 50%;
+  background: #fff3cf;
+}
+.at-day::-moz-range-thumb {
+  width: calc(var(--thumb) - 8px);
+  height: calc(var(--thumb) - 8px);
+  border: 4px solid rgb(var(--primary));
+  border-radius: 50%;
+  background: #fff3cf;
+}
+
+/* --------------------------------------------------------------- plan */
+
+.at-plan {
+  --line: rgb(var(--primary));
+  --floor: #fff;
+  --yard: rgb(var(--pandan) / 0.14);
+  --yard-line: rgb(var(--pandan));
+  --on: rgb(var(--secondary));
+  --on-soft: rgb(var(--secondary-soft));
+  --mute: rgb(var(--ink) / 0.28);
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.at-boards .at-plan {
+  --line: #fff;
+  --floor: #1b2158;
+  --yard: rgb(169 207 154 / 0.14);
+  --yard-line: #a9cf9a;
+  --on: #e3a9e6;
+  --on-soft: rgb(var(--secondary));
+  --mute: rgb(255 255 255 / 0.5);
+}
+.at-plan text {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.at-plan .at-room > rect:first-child {
+  transition: fill 0.25s;
+}
+.at-plan .at-table {
+  transition: fill 0.2s, stroke 0.2s;
+}
+.at-plan [data-pick='yes'] {
+  cursor: pointer;
+}
+.at-plan [data-pick='yes']:hover .at-table {
+  fill: var(--on);
+}
+
+/* --------------------------------------------------------------- lime */
+
+.at-glass stop {
+  transition: stop-color 1.6s ease;
+}
+.at-glass .at-top {
+  stop-color: #3a45a8;
+}
+.at-glass .at-mid {
+  stop-color: #2c358a;
+  transition-delay: 0.35s;
+}
+.at-glass .at-base {
+  stop-color: #232a6b;
+  transition-delay: 0.8s;
+}
+.at-glass[data-lime='yes'] .at-top {
+  stop-color: #a33a86;
+}
+.at-glass[data-lime='yes'] .at-mid {
+  stop-color: #8f3f98;
+}
+.at-glass[data-lime='yes'] .at-base {
+  stop-color: #6a3a9c;
+}
+.at-glass .at-wedge {
+  transition: transform 0.7s cubic-bezier(0.4, 1.5, 0.5, 1);
+  transform-origin: 330px 120px;
+}
+.at-glass[data-lime='yes'] .at-wedge {
+  transform: translate(-26px, 10px) rotate(-34deg) scaleX(0.72);
+}
+.at-glass .at-drop {
+  opacity: 0;
+}
+.at-glass[data-lime='yes'] .at-drop {
+  animation: at-drip 0.8s ease-in 2 both;
+}
+@keyframes at-drip {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+}
+
+/* -------------------------------------------------------------- forms */
+
+.at-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.85rem;
+  border: 2px solid rgb(var(--ink-soft));
+  border-radius: 0;
+  background: #fff;
+  color: rgb(var(--ink));
+  font: inherit;
+}
+.at-field :is(input, select, textarea):focus {
+  border-color: rgb(var(--primary));
+}
+.at-field[data-bad='yes'] :is(input, select, textarea) {
+  border-color: #a62b1f;
+}
+.at-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  min-width: 2.9rem;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid rgb(var(--primary) / 0.35);
+  background: #fff;
+  font-weight: 600;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.at-chip:hover {
+  border-color: rgb(var(--secondary));
+}
+.at-chip[aria-pressed='true'],
+label.at-chip:has(input:checked) {
+  background: rgb(var(--secondary));
+  border-color: rgb(var(--secondary));
+  color: #fff;
+}
+label.at-chip:has(input:focus-visible) {
+  outline: 3px solid rgb(var(--secondary));
+  outline-offset: 3px;
+}
+label.at-chip:has(input:disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------ gallery */
+
+.at-wall {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 44vw;
+  grid-auto-flow: dense;
+  gap: 0.5rem;
+}
+.at-wall [data-shape='wide'] {
+  grid-column: span 2;
+}
+.at-wall [data-shape='tall'] {
+  grid-row: span 2;
+}
+@media (min-width: 800px) {
+  .at-wall {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: min(23vw, 20.5rem);
+    gap: 0.75rem;
+  }
+}
+.at-viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(var(--primary-deep));
+  color: #fff;
+}
+.at-viewer::backdrop {
+  background: rgb(16 21 58);
+}
+
+/* ------------------------------------------------------------- motion */
+
+/* Pictures open like a shutter as they come into view, where the browser can. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .at-open {
+      animation: at-unshut linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 65%;
+    }
+  }
+}
+@keyframes at-unshut {
+  from {
+    clip-path: inset(38% 0 38% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

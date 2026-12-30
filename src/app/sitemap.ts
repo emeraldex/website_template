@@ -3,6 +3,8 @@ import { gallery, templates } from '@/templates/registry';
 import { route, site } from '@/templates/corner-house/data/site';
 import { upcomingEvents } from '@/templates/corner-house/data/events';
 import { cafePath, cafes } from '@/templates/corner-house/data/cafes';
+import { posts } from '@/templates/anjung-telang/data/journal';
+import { pages as anjungPages, route as anjungRoute } from '@/templates/anjung-telang/data/site';
 import { cafeToday } from '@/templates/corner-house/lib/format';
 
 /** Lists only upcoming Corner House events, so it must refresh as dates pass. */
@@ -34,6 +36,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('', 1),
     ...staticPages,
     ...cafes.map((cafe) => entry(cafePath(cafe), 0.7)),
+    // Anjung Telang is in two languages: its Malay pages, then every article in both.
+    ...anjungPages.map((page) => entry(anjungRoute(page, 'ms'), 0.7)),
+    ...posts.flatMap((post) => [entry(anjungRoute(`/journal/${post.slug}`), 0.6), entry(anjungRoute(`/journal/${post.slug}`, 'ms'), 0.6)]),
     ...eventPages.map((event) => entry(route(`/events/${event.slug}`), 0.6)),
   ];
 }
