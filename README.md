@@ -62,8 +62,14 @@ at zero specificity, prefix them with the template's initials (`em-`, `ss-`),
 and don't use `@tailwind` or `@layer` outside `globals.css`.
 
 **The "All templates" pill.** While you browse a template, a small pill in the
-bottom-left corner leads back to the picker
+bottom-left corner leads back to the picker and names the template's package
 ([`src/templates/gallery/TemplateSwitcher.tsx`](src/templates/gallery/TemplateSwitcher.tsx)).
+
+**Package labels.** Each template's website package (Hasan, Ihsan or Ahsan) and
+its one-line note are set in `package` in the registry. The picker, the pill and
+each template's footer
+([`src/templates/gallery/PackageNote.tsx`](src/templates/gallery/PackageNote.tsx))
+show them.
 
 ### Halal and Muslim-friendly content
 
@@ -84,7 +90,8 @@ Anjung Telang have tests that fail if pork, alcohol or similar words creep back 
 2. Move the routes from `src/app/<slug>/` up to `src/app/`, and set `basePath`
    to `''` in the template's `data/site.ts`.
 3. Remove the landing page (`src/app/(gallery)/`), the registry entries for
-   the other templates and the `<TemplateSwitcher />` in `src/app/layout.tsx`.
+   the other templates, the `<TemplateSwitcher />` in `src/app/layout.tsx` and
+   the `<PackageNote />` in the template's footer.
 4. Follow the template's rebranding notes below.
 
 ### Previews

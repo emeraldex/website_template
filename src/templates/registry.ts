@@ -18,6 +18,8 @@ export type TemplateInfo = {
   description: string;
   /** What makes this template different, shown as a short list. */
   features: string[];
+  /** The website package this template belongs to, shown as a label. */
+  package: PackageLabel;
   /** A few hex colours from its palette, for the landing page swatches. */
   swatches: string[];
   /** Display and body typefaces, as shown on the landing page. */
@@ -27,6 +29,20 @@ export type TemplateInfo = {
   /** Every static page, relative to the template root, for the sitemap. */
   pages: string[];
 };
+
+/** The label is "Hasan package" in English and "Pakej Hasan" in Malay. */
+export type PackageLabel = {
+  name: 'Hasan' | 'Ihsan' | 'Ahsan';
+  /** What the demo shows that the package does or doesn't include. */
+  note: { en: string; ms?: string };
+};
+
+/** What each package costs and includes, on Azlan's own site. */
+export const packagesUrl = 'https://azlanngahmuda.vercel.app/pricing/';
+
+export function packageLabel(name: PackageLabel['name'], lang: 'en' | 'ms' = 'en') {
+  return lang === 'ms' ? `Pakej ${name}` : `${name} package`;
+}
 
 export const gallery = {
   name: 'Cafe Website Templates',
@@ -49,6 +65,10 @@ export const templates: TemplateInfo[] = [
       'Events calendar and private-event booking via WhatsApp',
       'Loyalty programme with tiers and a member dashboard',
     ],
+    package: {
+      name: 'Ihsan',
+      note: { en: 'Events are included. The loyalty points page is a sample and isn’t part of the package.' },
+    },
     swatches: ['#F5F0E8', '#A3462A', '#8496A3', '#22262B'],
     fonts: 'Playfair Display & Lato',
     preview: '/previews/corner-house.jpg',
@@ -66,6 +86,10 @@ export const templates: TemplateInfo[] = [
       'Brew guides with a step-by-step timer',
       'Live “open now” status for late-night hours',
     ],
+    package: {
+      name: 'Hasan',
+      note: { en: 'Ordering isn’t included. Ihsan adds orders sent to your WhatsApp.' },
+    },
     swatches: ['#14110F', '#F3EDE4', '#FF6A2B', '#B8A07A'],
     fonts: 'Anton, Space Grotesk & JetBrains Mono',
     preview: '/previews/ember.jpg',
@@ -83,6 +107,10 @@ export const templates: TemplateInfo[] = [
       'Menu with dietary filters and icon badges',
       'Table booking with party size and time slots',
     ],
+    package: {
+      name: 'Hasan',
+      note: { en: 'The build-your-own page is included only if you sell something similar.' },
+    },
     swatches: ['#FFF8EC', '#FFD23F', '#FF6B57', '#2B2D42'],
     fonts: 'Fredoka & Nunito',
     preview: '/previews/sunny-side.jpg',
@@ -100,6 +128,13 @@ export const templates: TemplateInfo[] = [
       'Every page in English and Bahasa Melayu',
       'Journal, gallery, gatherings enquiry and a PDPA notice',
     ],
+    package: {
+      name: 'Ahsan',
+      note: {
+        en: 'This is one example. An Ahsan site is designed around you.',
+        ms: 'Ini satu contoh. Laman Ahsan direka mengikut anda.',
+      },
+    },
     swatches: ['#F3F5F1', '#232A6B', '#7B2D7E', '#2F6B4A'],
     fonts: 'Kufam & Gantari',
     preview: '/previews/anjung-telang.jpg',

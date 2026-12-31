@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { templates } from '@/templates/registry';
+import { packageLabel, templates } from '@/templates/registry';
 
 /**
  * A small "All templates" pill in the bottom-left corner of every template,
- * so visitors browsing the gallery can get back to the picker.
+ * so visitors browsing the gallery can get back to the picker and see which
+ * website package the template belongs to.
  *
  * Gallery-only: remove it from src/app/layout.tsx when a template is spun out
  * into its own site.
@@ -17,6 +18,7 @@ export function TemplateSwitcher() {
     (template) => pathname === `/${template.slug}` || pathname.startsWith(`/${template.slug}/`),
   );
   if (!current) return null;
+  const malay = pathname.startsWith(`/${current.slug}/ms`);
 
   return (
     <Link
@@ -27,7 +29,8 @@ export function TemplateSwitcher() {
         <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       All templates
-      <span className="text-white/50">· {current.name}</span>
+      <span className="hidden text-white/60 sm:inline">· {current.name}</span>
+      <span lang={malay ? 'ms' : undefined}>· {packageLabel(current.package.name, malay ? 'ms' : 'en')}</span>
     </Link>
   );
 }

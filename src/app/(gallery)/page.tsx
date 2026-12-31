@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { gallery, templates } from '@/templates/registry';
+import { gallery, packageLabel, packagesUrl, templates } from '@/templates/registry';
 
 export default function GalleryPage() {
   return (
@@ -47,6 +47,18 @@ export default function GalleryPage() {
               </Link>
             ))}
           </nav>
+          <p className="mt-7 max-w-2xl text-[0.95rem] leading-relaxed text-stone-600">
+            Each template shows the website package it belongs to: Hasan, Ihsan or Ahsan.{' '}
+            <a
+              href={packagesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap font-medium text-stone-900 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-900"
+            >
+              See what each package includes
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
         </section>
 
         <section aria-label="Template details" className="mx-auto w-full max-w-6xl space-y-10 px-5 pb-24 sm:space-y-16 sm:px-8">
@@ -90,6 +102,12 @@ export default function GalleryPage() {
                 <h2 id={`tpl-${template.slug}`} className="mt-3 font-serif text-4xl tracking-tight">
                   {template.name}
                 </h2>
+                <p className="mt-4 text-[0.95rem] leading-relaxed text-stone-600">
+                  <span className="mr-1.5 inline-block rounded-full bg-stone-900 px-3 py-0.5 text-sm font-medium text-white">
+                    {packageLabel(template.package.name)}
+                  </span>{' '}
+                  {template.package.note.en}
+                </p>
                 <p className="mt-4 leading-relaxed text-stone-600">{template.description}</p>
                 <ul className="mt-6 space-y-2.5">
                   {template.features.map((feature) => (

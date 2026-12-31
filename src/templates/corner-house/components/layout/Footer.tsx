@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { halalLabel, navLinks, site } from '@/templates/corner-house/data/site';
 import { addressLines, cafes, mapLink } from '@/templates/corner-house/data/cafes';
 import { summariseHours } from '@/templates/corner-house/lib/hours';
+import { PackageNote } from '@/templates/gallery/PackageNote';
 import {
   FacebookIcon,
   InstagramIcon,
@@ -136,6 +137,13 @@ export function Footer() {
             day.
           </p>
         </div>
+
+        <PackageNote
+          slug="corner-house"
+          className="mt-8 border-t border-paper/15 pb-10 pt-6 text-center text-[0.9rem] leading-relaxed text-paper/80"
+          labelClassName="mr-1.5 inline-block rounded-full border border-secondary px-3 py-0.5 text-paper"
+          linkClassName="whitespace-nowrap text-paper underline decoration-secondary underline-offset-4 hover:text-secondary"
+        />
       </div>
     </footer>
   );

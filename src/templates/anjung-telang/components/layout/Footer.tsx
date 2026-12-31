@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { common } from '@/templates/anjung-telang/data/copy';
 import { bookLink, directionsUrl, fullAddress, halalLabel, navLinks, route, site } from '@/templates/anjung-telang/data/site';
+import { PackageNote } from '@/templates/gallery/PackageNote';
 import { GoalLink } from '@/templates/anjung-telang/components/ui/GoalLink';
 import { HoursTable } from '@/templates/anjung-telang/components/ui/HoursTable';
 import type { Lang } from '@/templates/anjung-telang/lib/i18n';
@@ -68,6 +69,12 @@ export function Footer({ lang }: { lang: Lang }) {
             {common.privacy[lang]}
           </Link>
         </p>
+        <PackageNote
+          slug="anjung-telang"
+          lang={lang}
+          labelClassName="mr-1.5 inline-block bg-white px-2.5 py-0.5 font-bold text-primary"
+          linkClassName="at-link whitespace-nowrap"
+        />
       </div>
     </footer>
   );

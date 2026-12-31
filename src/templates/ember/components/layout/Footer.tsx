@@ -3,6 +3,7 @@ import { hours } from '@/templates/ember/data/hours';
 import { addressLocality, fullAddress, halalLabel, mapUrl, navLinks, route, site } from '@/templates/ember/data/site';
 import { formatRange } from '@/templates/ember/lib/hours';
 import { OpenStatus } from '@/templates/ember/components/OpenStatus';
+import { PackageNote } from '@/templates/gallery/PackageNote';
 import { FlameIcon } from '@/templates/ember/components/icons';
 
 export function Footer() {
@@ -80,6 +81,12 @@ export function Footer() {
           © {site.name}, est. {site.established} · {fullAddress}. A demo template: the business, address and
           products are fictional.
         </p>
+        <PackageNote
+          slug="ember"
+          className="mt-6 border-t border-ink/10 pt-6 text-[0.92rem] leading-relaxed text-ink-soft"
+          labelClassName="em-mono mr-2 inline-block rounded-full border border-primary px-3 py-1 text-[0.72rem] uppercase tracking-[0.12em] text-primary"
+          linkClassName="whitespace-nowrap text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+        />
       </div>
     </footer>
   );

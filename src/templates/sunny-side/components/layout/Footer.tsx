@@ -4,6 +4,7 @@ import { fullAddress, mapsUrl, navLinks, site } from '@/templates/sunny-side/dat
 import { summariseWeek } from '@/templates/sunny-side/lib/time';
 import { EggMark, Wave } from '@/templates/sunny-side/components/ui/bits';
 import { Check } from 'lucide-react';
+import { PackageNote } from '@/templates/gallery/PackageNote';
 import { Icon } from '@/templates/sunny-side/components/ui/icon';
 
 export function Footer() {
@@ -96,6 +97,14 @@ export function Footer() {
           © {site.established}–present {site.name}. A demo template: the cafe, address, menu, prices, halal statement and reviews are
           made up.
         </p>
+        <div className="ss-shell mt-5">
+          <PackageNote
+            slug="sunny-side"
+            className="text-[0.95rem] leading-relaxed"
+            labelClassName="mr-1.5 inline-block rounded-full bg-secondary px-3 py-0.5 font-bold text-ink"
+            linkClassName="whitespace-nowrap font-bold text-secondary underline decoration-2 underline-offset-4"
+          />
+        </div>
       </div>
     </footer>
   );
