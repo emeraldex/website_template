@@ -18,6 +18,17 @@ export const phaseNames: Record<Phase, Bi> = {
 
 export const phaseAt = (crop: CropId, month: number) => year[crop][((month % 12) + 12) % 12] as Phase;
 
+/** The year as stretches of the same work, for drawing. */
+export function runs(crop: CropId) {
+  const found: { phase: Phase; from: number; months: number }[] = [];
+  [...year[crop]].forEach((letter, i) => {
+    const last = found[found.length - 1];
+    if (last && last.phase === letter) last.months += 1;
+    else found.push({ phase: letter as Phase, from: i, months: 1 });
+  });
+  return found;
+}
+
 /** Months until the next harvest starts: 0 while one is under way. */
 export function monthsToHarvest(crop: CropId, month: number) {
   for (let k = 0; k < 12; k += 1) if (phaseAt(crop, month + k) === 'h') return k;

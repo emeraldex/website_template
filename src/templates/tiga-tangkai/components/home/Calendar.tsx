@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { home } from '@/templates/tiga-tangkai/data/copy';
-import { buyLine, monthNames, monthNow, phaseAt, phaseNames, type Phase } from '@/templates/tiga-tangkai/data/calendar';
+import { buyLine, monthNames, monthNow, phaseAt, phaseNames, runs, type Phase } from '@/templates/tiga-tangkai/data/calendar';
 import { crops } from '@/templates/tiga-tangkai/data/crops';
 import { route } from '@/templates/tiga-tangkai/data/site';
 import type { Lang } from '@/templates/tiga-tangkai/lib/i18n';
@@ -20,10 +20,10 @@ export function Calendar({ lang }: { lang: Lang }) {
   const names = monthNames[lang];
 
   return (
-    <div>
+    <div className="[--names:6.5rem]">
       <fieldset>
         <legend className="sr-only">{home.calendarMonth[lang]}</legend>
-        <div className="tt-year">
+        <div className="tt-year sm:ml-[var(--names)]">
           {names.map((name, i) => (
             <label key={name} className="tt-month">
               <input type="radio" name="tt-month" checked={month === i} onChange={() => setMonth(i)} aria-label={name} />
@@ -37,14 +37,21 @@ export function Calendar({ lang }: { lang: Lang }) {
           ))}
         </div>
       </fieldset>
-      <div className="relative mt-3" style={{ '--m': month } as React.CSSProperties}>
-        <div className="tt-now" aria-hidden />
-        <div className="space-y-2" aria-hidden>
+      <div className="relative mt-3" style={{ '--m': month } as React.CSSProperties} aria-hidden>
+        <div className="absolute inset-0 sm:left-[var(--names)]">
+          <div className="tt-now" />
+        </div>
+        <div className="space-y-2">
           {crops.map((crop) => (
-            <div key={crop.id} data-crop={crop.id} className="tt-year">
-              {names.map((name, i) => (
-                <span key={name} className="tt-phase" data-phase={phaseAt(crop.id, i)} />
-              ))}
+            <div key={crop.id} data-crop={crop.id} className="sm:grid sm:grid-cols-[var(--names)_1fr] sm:items-center">
+              <span className="block pb-1 pt-1.5 text-[0.95rem] font-bold sm:py-0" style={{ color: 'var(--g)' }}>
+                {crop.name[lang]}
+              </span>
+              <div className="tt-year">
+                {runs(crop.id).map((run) => (
+                  <span key={run.from} className="tt-phase" data-phase={run.phase} style={{ gridColumn: `span ${run.months}` }} />
+                ))}
+              </div>
             </div>
           ))}
         </div>

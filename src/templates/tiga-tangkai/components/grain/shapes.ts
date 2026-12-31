@@ -391,7 +391,7 @@ function pile(size: number, crop: CropId, grade: Grade): Shape {
     const x = Math.cos(turn) * d * 2.24;
     const z = Math.sin(turn) * d * 1.25;
     const y = heapHeight(x, z, kind.low);
-    if (!stray && spread(x, z) > 1.0) continue;
+    if (!stray && spread(x, z) > (under ? 0.93 : 1)) continue;
     const e = 0.03;
     const slope = unit([heapHeight(x - e, z, kind.low) - heapHeight(x + e, z, kind.low), 2 * e, heapHeight(x, z - e, kind.low) - heapHeight(x, z + e, kind.low)]);
     if (!seen(slope)) continue;
@@ -416,8 +416,8 @@ function sack(size: number, label: Label): Shape {
   while (heap.left > 0) {
     const i = heap.count;
     const isFront = i < front;
-    const v = isFront ? (Math.floor(i / cols) + rnd()) / rows : rnd(); // 0 at the foot, 1 at the seam
-    const u = isFront ? (((i % cols) + rnd()) / cols) * 2 - 1 : (rnd() < 0.5 ? -1 : 1) * (1 - Math.pow(rnd(), 2) * 0.3);
+    const v = isFront ? (Math.floor(i / cols) + 0.3 + rnd() * 0.4) / rows : rnd(); // 0 at the foot, 1 at the seam
+    const u = isFront ? (((i % cols) + 0.3 + rnd() * 0.4) / cols) * 2 - 1 : (rnd() < 0.5 ? -1 : 1) * (1 - Math.pow(rnd(), 2) * 0.3);
     // Full and square at the foot, pulled in a little below the seam, with the corners left as ears.
     const full = Math.sin(Math.PI * Math.min(1, 0.12 + v * 0.9));
     const wide = 0.76 + 0.07 * full - 0.045 * Math.exp(-Math.pow((v - 0.9) / 0.07, 2)) - 0.1 * Math.exp(-v * 22);

@@ -21,6 +21,13 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 type Camera = { zoom: number; x: number; y: number; look: number };
 
+/** Each plant has its own shape, so each stands a little differently beside the headline. */
+const stand: Record<CropId, { zoom: number; x: number; y: number }> = {
+  padi: { zoom: 1, x: 0, y: 0 },
+  jagung: { zoom: 0.86, x: 0.07, y: -0.02 },
+  lada: { zoom: 0.98, x: 0, y: -0.02 },
+};
+
 /** Where the camera stands at each stop, so the words and the grain never share a spot. */
 function cameras(aspect: number): [Camera, Camera, Camera] {
   if (aspect < 0.85) {
@@ -114,6 +121,7 @@ export function useGrain(section: RefObject<HTMLElement>, holder: RefObject<HTML
     let ground: Ground = grounds[want.current.crop];
     let groundFrom = ground;
     let groundStart = 0;
+    const stance = { ...stand[want.current.crop] };
     let dirty = true;
     let slow = 0;
     let last = 0;
@@ -168,6 +176,17 @@ export function useGrain(section: RefObject<HTMLElement>, holder: RefObject<HTML
       const cams = cameras(canvas.width / canvas.height);
       const ease = f * f * (3 - 2 * f);
       const cam = { zoom: mix(cams[a].zoom, cams[a + 1].zoom, ease), x: mix(cams[a].x, cams[a + 1].x, ease), y: mix(cams[a].y, cams[a + 1].y, ease), look: mix(cams[a].look, cams[a + 1].look, ease) };
+
+      // The plant's own stance, eased in as it takes over and out as it is milled.
+      const mine = stand[want.current.crop];
+      const speed = 1 - Math.exp(-dt / 260);
+      stance.zoom += (mine.zoom - stance.zoom) * speed;
+      stance.x += (mine.x - stance.x) * speed;
+      stance.y += (mine.y - stance.y) * speed;
+      const plant = a === 0 ? 1 - ease : 0;
+      cam.zoom *= mix(1, stance.zoom, plant);
+      if (canvas.width > canvas.height) cam.x += stance.x * plant;
+      cam.y += stance.y * plant;
 
       const sway = 0.05 * Math.sin(now / 1150) + 0.018 * Math.sin(now / 470);
       const swayOf = (at: number) => (at === 0 ? sway : 0);
