@@ -26,8 +26,8 @@ def make(crop,product,grade,weight='25 KG',lot='LOT TT-0000'):
     put('TIGA TANGKAI',192,fit('TIGA TANGKAI',700,34,'Vollkorn',W-90),ink)
     d.rectangle([34*S,212*S,(W-34)*S,346*S],fill=ink); cr=(255,247,227,255)
     put(product,288,fit(product,800,84,'Vollkorn',W-104),cr); put(grade,328,fit(grade,600,29,'Asap',W-104),cr)
-    put(weight,402,fit(weight,800,52,'Vollkorn',W-120),ink); put(lot,442,fit(lot,600,27,'Asap',W-90),ink)
+    put(weight,402,fit(weight,800,52,'Vollkorn',W-120),ink); put(lot,446,fit(lot,700,33,'Asap',W-80),ink)
     return im.resize((W,H),Image.LANCZOS)
 if __name__=='__main__':
-    for c,p,g in(('padi','BERAS','Putih'),('jagung','JAGUNG','Kasar'),('lada','LADA','Hitam')):
-        im=make(c,p,g); open(f'/tmp/tiga-tangkai/label-{c}.raw','wb').write(im.tobytes())
+    for c,p,g,l in(('padi','BERAS','Putih','LOT TT-P-0142'),('jagung','JAGUNG','Kasar','LOT TT-J-0088'),('lada','LADA','Pecah','LOT TT-L-0041')):
+        im=make(c,p,g,lot=l); open(f'/tmp/tiga-tangkai/label-{c}.raw','wb').write(im.tobytes())

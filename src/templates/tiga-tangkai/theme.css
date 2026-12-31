@@ -245,11 +245,7 @@
   max-width: 10.5em;
 }
 .tt-words h2 {
-  max-width: 9.5em;
-}
-.tt-picker {
-  align-self: end;
-  justify-self: end;
+  max-width: 9em;
 }
 .tt-pick {
   position: relative;
@@ -333,9 +329,6 @@
     top: 24%;
     bottom: auto;
     height: 40svh;
-  }
-  .tt-picker {
-    justify-self: center;
   }
   .tt-card {
     justify-self: stretch;

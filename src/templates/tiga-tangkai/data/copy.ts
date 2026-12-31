@@ -23,7 +23,7 @@ export const story = {
   millTitle: b('Choose how it is milled.', 'Pilih cara ia dikilang.'),
   grade: b('Grade', 'Gred'),
   touch: b('Run your cursor through the heap.', 'Lalukan kursor pada timbunan ini.'),
-  sackTitle: b('Packed, tested, and numbered.', 'Dipek, diuji dan diberi nombor.'),
+  sackTitle: b('Packed, tested and numbered.', 'Dipek, diuji dan diberi nombor.'),
   sackText: b('The number on the sack tells you which plot it came from, the day it was cut and what the tests found.', 'Nombor pada guni memberitahu petak asalnya, hari ia dituai dan keputusan ujiannya.'),
   yours: b('Your choice', 'Pilihan anda'),
   ask: b('Ask for a price', 'Minta harga'),

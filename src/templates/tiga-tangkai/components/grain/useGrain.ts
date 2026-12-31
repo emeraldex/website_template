@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { drawLabel, labelSize } from './label';
 import { GrainStage, type Frame, type Ground } from './renderer';
-import { makePile, makeSack, makeStalk, type CropId, type Grade, type Shape } from './shapes';
+import type { CropId, Grade, Shape } from './shapes';
+import type { Made, Order } from './shapes.worker';
 import { storyAt } from './story';
 
 export type SackWords = { name: string; product: string; grade: string; weight: string; lot: string };
@@ -32,7 +33,7 @@ function cameras(aspect: number): [Camera, Camera, Camera] {
   }
   const wide = clamp((aspect - 0.85) / 1.1);
   return [
-    { zoom: mix(0.62, 1.02, wide), x: mix(0.12, 0.27, wide), y: mix(-0.24, -0.16, wide), look: 1.25 },
+    { zoom: mix(0.62, 1.0, wide), x: mix(0.12, 0.29, wide), y: mix(-0.3, -0.17, wide), look: 1.25 },
     { zoom: mix(0.72, 1.26, wide), x: 0, y: -0.36, look: 0.45 },
     { zoom: mix(0.78, 1.0, wide), x: mix(-0.1, 0, wide), y: -0.1, look: 1.1 },
   ];
@@ -58,10 +59,12 @@ export function useGrain(section: RefObject<HTMLElement>, holder: RefObject<HTML
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
     const small = Math.min(window.innerWidth, window.innerHeight) < 700;
-    const count = small ? 38000 : 66000;
+    const count = small ? 60000 : 130000;
     let stage: GrainStage;
+    let maker: Worker;
     try {
       stage = new GrainStage(canvas, count);
+      maker = new Worker(new URL('./shapes.worker.ts', import.meta.url));
     } catch {
       return;
     }
@@ -73,58 +76,62 @@ export function useGrain(section: RefObject<HTMLElement>, holder: RefObject<HTML
     let ratio = Math.min(window.devicePixelRatio || 1, small ? 2 : 1.5);
     const fonts = getComputedStyle(root);
     const families = { display: fonts.getPropertyValue('--font-display') || 'serif', body: fonts.getPropertyValue('--font-body') || 'sans-serif' };
+    let fontsReady = false;
 
+    /* Shapes arrive from the worker. `need` hands one over, or asks for it and returns null. */
     const cache = new Map<string, Shape>();
-    const keep = (key: string, make: () => Shape) => {
-      const old = cache.get(key);
-      if (old) return old;
-      const made = make();
-      cache.set(key, made);
-      if (cache.size > 12) cache.delete(cache.keys().next().value as string);
-      return made;
+    const asked = new Set<string>();
+    const keyOf = (at: number) => {
+      const { crop: c, grade: g } = want.current;
+      return at === 0 ? `stalk-${c}` : `${at === 1 ? 'pile' : 'sack'}-${c}-${g}`;
     };
-    const label = () => {
-      const pad = document.createElement('canvas');
-      pad.width = labelSize.w;
-      pad.height = labelSize.h;
-      const ctx = pad.getContext('2d', { willReadFrequently: true });
-      if (!ctx) return () => null;
-      drawLabel(ctx, want.current.crop, want.current.words, families);
-      const { data } = ctx.getImageData(0, 0, labelSize.w, labelSize.h);
-      return (u: number, v: number): [number, number, number] | null => {
-        const i = (Math.min(labelSize.h - 1, Math.floor(v * labelSize.h)) * labelSize.w + Math.min(labelSize.w - 1, Math.floor(u * labelSize.w))) * 4;
-        return data[i + 3] > 110 ? [data[i], data[i + 1], data[i + 2]] : null;
-      };
-    };
-    const shapeFor = (at: number) => {
-      const { crop: c, grade: g, words: w } = want.current;
-      if (at === 0) return keep(`stalk-${c}`, () => makeStalk(c, count));
-      if (at === 1) return keep(`pile-${c}-${g}`, () => makePile(c, g, count));
-      return keep(`sack-${c}-${g}-${w.product}-${w.grade}`, () => makeSack(count, label()));
+    const need = (at: number): Shape | null => {
+      const key = keyOf(at);
+      const ready = cache.get(key);
+      if (ready) return ready;
+      if (asked.has(key) || (at === 2 && !fontsReady)) return null;
+      asked.add(key);
+      const order: Order = { key, at, crop: want.current.crop, grade: want.current.grade, count };
+      if (at === 2) {
+        const pad = document.createElement('canvas');
+        pad.width = labelSize.w;
+        pad.height = labelSize.h;
+        const ctx = pad.getContext('2d', { willReadFrequently: true });
+        if (ctx) {
+          drawLabel(ctx, order.crop, want.current.words, families);
+          order.label = ctx.getImageData(0, 0, labelSize.w, labelSize.h).data;
+        }
+      }
+      maker.postMessage(order);
+      return null;
     };
 
     let story = 0;
     let shown = 0;
-    let pair = -1;
-    let swap: { at: number; from: Shape; to: Shape; start: number } | null = null;
+    /** What the renderer holds: two stops of one crop, or the old and new shape during a change. */
+    let held: { kind: 'pair'; at: number; look: string } | { kind: 'swap'; at: number; look: string; start: number } | null = null;
+    let onScreen: Shape | null = null;
     let ground: Ground = grounds[want.current.crop];
     let groundFrom = ground;
+    let groundStart = 0;
     let dirty = true;
     let slow = 0;
     let last = 0;
-    let ground0 = 0;
-    let onScreen: Shape | null = null;
 
+    const lookNow = () => `${want.current.crop}-${want.current.grade}`;
     const readScroll = () => {
       const r = root.getBoundingClientRect();
       const room = r.height - window.innerHeight;
       story = storyAt(room > 0 ? clamp(-r.top / room) : 0);
     };
-    const setPairFor = (at: number) => {
-      if (pair === at) return;
-      stage.setPair(shapeFor(at), shapeFor(at + 1));
-      pair = at;
+    const holdPair = (at: number) => {
+      const from = need(at);
+      const to = need(at + 1);
+      if (!from || !to) return false;
+      stage.setPair(from, to);
+      held = { kind: 'pair', at, look: lookNow() };
       dirty = true;
+      return true;
     };
 
     const tick = (now: number) => {
@@ -139,48 +146,57 @@ export function useGrain(section: RefObject<HTMLElement>, holder: RefObject<HTML
       setStop(shown < 0.24 ? 0 : shown > 0.7 && shown < 1.26 ? 1 : shown > 1.78 ? 2 : -1);
       if (stage.fit(ratio)) dirty = true;
 
-      const cams = cameras(canvas.width / canvas.height);
       const a = Math.min(1, Math.floor(shown));
       const f = clamp(shown - a);
+      const nearest = Math.round(shown);
+
+      // Bring the renderer up to date with the choice and the scroll, once the shapes are here.
+      if (held && held.look !== lookNow()) {
+        const next = need(nearest);
+        if (next && onScreen) {
+          if (next === onScreen) held = { ...held, look: lookNow() };
+          else {
+            if (nearest === 1) stage.smoothPile();
+            stage.setPair(onScreen, next);
+            held = { kind: 'swap', at: nearest, look: lookNow(), start: now };
+            onScreen = next;
+          }
+          dirty = true;
+        }
+      } else if (!held || (held.kind === 'pair' ? held.at !== a : now - held.start > 1150)) holdPair(a);
+
+      const cams = cameras(canvas.width / canvas.height);
       const ease = f * f * (3 - 2 * f);
       const cam = { zoom: mix(cams[a].zoom, cams[a + 1].zoom, ease), x: mix(cams[a].x, cams[a + 1].x, ease), y: mix(cams[a].y, cams[a + 1].y, ease), look: mix(cams[a].look, cams[a + 1].look, ease) };
 
       const sway = 0.05 * Math.sin(now / 1150) + 0.018 * Math.sin(now / 470);
-      const turn = -0.2 + 0.07 * Math.sin(now / 1900);
       const swayOf = (at: number) => (at === 0 ? sway : 0);
-      const turnOf = (at: number) => (at === 2 ? turn : at === 0 ? 0.03 * Math.sin(now / 1700) : 0);
+      const turnOf = (at: number) => (at === 2 ? -0.2 + 0.07 * Math.sin(now / 1900) : at === 0 ? 0.03 * Math.sin(now / 1700) : 0);
       const pileOf = (at: number) => (at === 1 ? 1 : 0);
 
-      const tint = clamp((now - ground0) / 900);
+      const tint = clamp((now - groundStart) / 900);
       const goal = grounds[want.current.crop];
       const blend = (x: Ground['top'], y: Ground['top']) => x.map((v, i) => mix(v, y[i], tint)) as unknown as Ground['top'];
       ground = { top: blend(groundFrom.top, goal.top), foot: blend(groundFrom.foot, goal.foot) };
 
-      let frame: Frame;
-      if (swap) {
-        const t = clamp((now - swap.start) / 1150);
-        frame = { mix: t, swayA: swayOf(swap.at), swayB: swayOf(swap.at), turnA: turnOf(swap.at), turnB: turnOf(swap.at), pileA: pileOf(swap.at), pileB: pileOf(swap.at), zoom: cam.zoom, shift: [cam.x, cam.y], look: cam.look, ground };
-        if (t >= 1) {
-          onScreen = swap.to;
-          swap = null;
-          pair = -1;
-        }
-        dirty = true;
-      } else {
-        setPairFor(a);
-        onScreen = shapeFor(Math.round(shown));
-        frame = { mix: f, swayA: swayOf(a), swayB: swayOf(a + 1), turnA: turnOf(a), turnB: turnOf(a + 1), pileA: pileOf(a), pileB: pileOf(a + 1), zoom: cam.zoom, shift: [cam.x, cam.y], look: cam.look, ground };
-      }
+      let moving = tint < 1;
+      if (held) {
+        const { at } = held;
+        const [one, two] = held.kind === 'swap' ? [at, at] : [at, at + 1];
+        const t = held.kind === 'swap' ? clamp((now - held.start) / 1150) : at === a ? f : at < a ? 1 : 0;
+        if (held.kind === 'swap' && t < 1) moving = true;
+        if (held.kind === 'pair') onScreen = cache.get(keyOf(Math.round(at + t))) ?? onScreen;
+        const frame: Frame = { mix: t, swayA: swayOf(one), swayB: swayOf(two), turnA: turnOf(one), turnB: turnOf(two), pileA: pileOf(one), pileB: pileOf(two), zoom: cam.zoom, shift: [cam.x, cam.y], look: cam.look, ground };
 
-      // A heap at rest has nothing to redraw.
-      if (dirty || shown !== before || shown !== 1 || tint < 1) {
-        const started = performance.now();
-        stage.draw(frame);
-        dirty = false;
-        slow = slow * 0.94 + (dt > 40 || performance.now() - started > 24 ? 0.06 : 0);
-        if (slow > 0.6 && ratio > 1) {
-          ratio = 1;
-          slow = 0;
+        // A heap at rest has nothing to redraw.
+        if (dirty || moving || shown !== before || shown !== 1) {
+          stage.draw(frame);
+          dirty = false;
+          slow = slow * 0.94 + (dt > 40 ? 0.06 : 0);
+          if (slow > 0.6 && ratio > 1) {
+            ratio = 1;
+            slow = 0;
+          }
         }
       }
       raf = window.requestAnimationFrame(tick);
@@ -193,17 +209,10 @@ export function useGrain(section: RefObject<HTMLElement>, holder: RefObject<HTML
     };
 
     changed.current = () => {
-      if (!onScreen) return;
-      const at = Math.round(shown);
-      const next = shapeFor(at);
-      if (next !== onScreen) {
-        if (at === 1) stage.smoothPile();
-        stage.setPair(onScreen, next);
-        swap = { at, from: onScreen, to: next, start: performance.now() };
-      }
+      if (!held) return;
       groundFrom = ground;
-      ground0 = performance.now();
-      pair = -1;
+      groundStart = performance.now();
+      need(Math.round(shown));
       wake();
     };
 
@@ -223,28 +232,33 @@ export function useGrain(section: RefObject<HTMLElement>, holder: RefObject<HTML
       setLive(false);
     };
 
-    // Shapes are built one at a time between frames, so the page stays quick to respond.
-    const rest = () => new Promise<void>((done) => window.setTimeout(done, 30));
-    (async () => {
-      await rest();
-      shapeFor(0);
-      await rest();
-      shapeFor(1);
+    let started = false;
+    maker.onmessage = ({ data }: MessageEvent<Made>) => {
       if (gone) return;
+      cache.set(data.key, data.shape);
+      asked.delete(data.key);
+      if (cache.size > 14) cache.delete(cache.keys().next().value as string);
+      if (started || !need(0) || !need(1)) return;
+      started = true;
       setLive(true);
       watcher.observe(root);
       root.addEventListener('pointermove', point);
       document.addEventListener('visibilitychange', onVisible);
       canvas.addEventListener('webglcontextlost', onLost);
       wake();
-      await Promise.race([document.fonts.ready, new Promise((done) => window.setTimeout(done, 2500))]);
-      await rest();
-      if (!gone) shapeFor(2);
-    })();
+    };
+    need(0);
+    need(1);
+    // The sack is printed with the site's own letters, so it waits for them.
+    Promise.race([document.fonts.ready, new Promise((done) => window.setTimeout(done, 2500))]).then(() => {
+      fontsReady = true;
+      if (!gone) need(2);
+    });
 
     return () => {
       gone = true;
       window.cancelAnimationFrame(raf);
+      maker.terminate();
       watcher.disconnect();
       root.removeEventListener('pointermove', point);
       document.removeEventListener('visibilitychange', onVisible);

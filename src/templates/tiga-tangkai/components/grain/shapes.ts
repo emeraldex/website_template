@@ -55,15 +55,18 @@ const seen = (n: V3) => n[1] * 0.34 + n[2] * 0.94 > -0.12;
 class Heap {
   readonly shape: Shape;
   readonly size: number;
+  /** With fewer points, each one is drawn larger, so a solid thing still looks solid. */
+  gain: number;
   count = 0;
   constructor(size: number) {
     this.size = size;
+    this.gain = Math.min(2, Math.sqrt(170000 / size));
     this.shape = { place: new Float32Array(size * 4), facing: new Float32Array(size * 4), colour: new Uint8Array(size * 4) };
   }
   put(p: V3, n: V3, c: Rgb, size: number, round = 1, gloss = 0.25) {
     if (this.count >= this.size) return;
     const i = this.count * 4;
-    this.shape.place.set([p[0], p[1], p[2], size], i);
+    this.shape.place.set([p[0], p[1], p[2], size * this.gain], i);
     this.shape.facing.set([n[0], n[1], n[2], round], i);
     this.shape.colour.set([clamp(c[0], 0, 255), clamp(c[1], 0, 255), clamp(c[2], 0, 255), clamp(gloss) * 255], i);
     this.count += 1;
@@ -363,6 +366,7 @@ function heapHeight(x: number, z: number, low: number) {
 
 function pile(size: number, crop: CropId, grade: Grade): Shape {
   const heap = new Heap(size);
+  heap.gain = 1;
   const rnd = seeded(101 + crops.indexOf(crop) * 17 + grade);
   const kind = milled[crop][grade];
   const pick = () => {
@@ -373,8 +377,10 @@ function pile(size: number, crop: CropId, grade: Grade): Shape {
     }
     return kind.tones[0][0];
   };
-  // Fine flour needs a bed of larger points under it, or the ground shows through.
-  const bed = kind.size < 0.035 ? Math.round(size * 0.3) : kind.size < 0.05 ? Math.round(size * 0.14) : 0;
+  // A bed of larger points under the grain, or the ground shows through.
+  const fine = kind.size < 0.035;
+  const bed = Math.round(size * (fine ? 0.26 : 0.13));
+  const bedSize = Math.min(0.13, (fine ? 0.055 : 0.078) * Math.sqrt(170000 / size));
   const loose = Math.round(size * 0.035);
   while (heap.left > 0) {
     const under = heap.count < bed;
@@ -390,9 +396,9 @@ function pile(size: number, crop: CropId, grade: Grade): Shape {
     const slope = unit([heapHeight(x - e, z, kind.low) - heapHeight(x + e, z, kind.low), 2 * e, heapHeight(x, z - e, kind.low) - heapHeight(x, z + e, kind.low)]);
     if (!seen(slope)) continue;
     const c = under ? kind.tones[0][0] : pick();
-    const k = under ? 0.82 : 0.9 + rnd() * 0.18;
-    const s = under ? 0.062 : kind.size * (0.86 + rnd() * 0.28);
-    heap.put([x, y + (under ? -0.022 : s * (0.2 + rnd() * 0.5)), z], slope, [c[0] * k, c[1] * k, c[2] * k], s, under ? 1 : clamp(kind.round * (0.9 + rnd() * 0.2)), under ? 0 : kind.gloss);
+    const k = under ? (fine ? 0.95 : 0.84) : 0.9 + rnd() * 0.18;
+    const s = under ? bedSize : kind.size * (0.86 + rnd() * 0.28);
+    heap.put([x, y + (under ? -0.3 * bedSize : s * (0.2 + rnd() * 0.5)), z], slope, [c[0] * k, c[1] * k, c[2] * k], s, under ? 1 : clamp(kind.round * (0.9 + rnd() * 0.2)), under ? 0 : kind.gloss);
   }
   return heap.shape;
 }

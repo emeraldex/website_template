@@ -64,6 +64,6 @@ export function drawLabel(ctx: CanvasRenderingContext2D, crop: CropId, words: { 
   ctx.fillStyle = ink;
   fit(words.weight, 800, 52, fonts.display, w - 120);
   ctx.fillText(words.weight, w / 2, 402);
-  fit(words.lot, 600, 27, fonts.body, w - 90);
-  ctx.fillText(words.lot, w / 2, 442);
+  fit(words.lot, 700, 33, fonts.body, w - 80);
+  ctx.fillText(words.lot, w / 2, 446);
 }

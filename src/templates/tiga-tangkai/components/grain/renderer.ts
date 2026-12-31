@@ -67,7 +67,7 @@ void grain(out vec3 p, out vec3 n, out vec4 c, out float size, out float round_,
   vec3 a=furrow(swing(placeA.xyz,uSwayA,uTurnA),uPileA,nA), b=furrow(swing(placeB.xyz,uSwayB,uTurnB),uPileB,nB);
   float mid=sin(3.14159*t);
   float spin=6.2831*r2+t*3.0;
-  p=mix(a,b,t)+mid*vec3(cos(spin)*(0.12+0.42*r3), 0.16+0.42*r2, sin(spin)*(0.10+0.36*r3));
+  p=mix(a,b,t)+mid*vec3(cos(spin)*(0.12+0.42*r3), 0.10+0.30*r2, sin(spin)*(0.10+0.36*r3));
   n=normalize(mix(nA,nB,t)+vec3(0.,0.,0.001));
   c=mix(colourA,colourB,smoothstep(0.25,0.85,t));
   size=mix(placeA.w,placeB.w,t);

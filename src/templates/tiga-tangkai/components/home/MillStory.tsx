@@ -52,12 +52,12 @@ export function MillStory({ lang }: { lang: Lang }) {
 
         <div className="tt-panel tt-ground" data-on={on(0)} onFocus={bring(0)}>
           <Image src={picture(`stalk-${cropId}`)} alt={crop.picture[lang]} width={1400} height={1000} priority sizes="(max-width: 767px) 128vw, 74vw" className="tt-still" data-stage="0" />
-          <div className="tt-shell grid grid-rows-[1fr_auto] gap-8">
+          <div className="tt-shell flex flex-col justify-between gap-8 md:justify-start md:gap-9">
             <div className="tt-words">
               <h1 className="tt-h1">{story.title[lang]}</h1>
               <p className="tt-lead mt-5 !max-w-[22em]">{live ? story.intro[lang] : story.introStill[lang]}</p>
             </div>
-            <fieldset className="tt-picker">
+            <fieldset className="self-center md:self-start">
               <legend className="sr-only">{story.crop[lang]}</legend>
               <div className="flex gap-4 sm:gap-6">
                 {crops.map((item) => (
@@ -103,7 +103,7 @@ export function MillStory({ lang }: { lang: Lang }) {
           <Image src={picture(`sack-${cropId}`)} alt="" width={900} height={1000} sizes="60vw" className="tt-still" data-stage="2" />
           <div className="tt-shell grid grid-rows-[1fr_auto] gap-8 md:grid-cols-[1fr_auto] md:grid-rows-1">
             <div className="tt-words">
-              <h2 className="tt-h1 md:max-w-[6.2em]">{story.sackTitle[lang]}</h2>
+              <h2 className="tt-h1 md:!max-w-[5.2em]">{story.sackTitle[lang]}</h2>
               <p className="tt-lead mt-5 hidden !max-w-[19em] md:block">{story.sackText[lang]}</p>
             </div>
             <div className="tt-card tt-seam">
