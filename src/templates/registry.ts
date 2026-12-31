@@ -58,7 +58,7 @@ export function packageLabel(name: PackageLabel['name'], lang: 'en' | 'ms' = 'en
 export const gallery = {
   name: 'Website Templates',
   description:
-    'Five ready-to-brand website templates for Malaysian businesses, each with its own layout, theme and features. All demo menus and content are halal and Muslim-friendly. Pick one to explore it.',
+    'Five ready-to-brand website templates for Malaysian businesses, each with its own layout, theme and features. We make every effort to keep all demo menus and content halal and Muslim-friendly. Pick one to explore it.',
   /** The live deployment, used for absolute URLs (sitemap, share cards). */
   url: 'https://website-template-eta-rouge.vercel.app',
 } as const;
