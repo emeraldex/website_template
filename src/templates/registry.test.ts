@@ -8,6 +8,7 @@ describe('package labels', () => {
       ember: 'Hasan',
       'sunny-side': 'Hasan',
       'anjung-telang': 'Ahsan',
+      'tiga-tangkai': 'Ahsan',
     });
   });
 

@@ -13,7 +13,7 @@ export type TemplateInfo = {
   slug: string;
   /** The demo brand the template ships with. */
   name: string;
-  /** One line on the kind of cafe it suits. */
+  /** One line on the kind of business it suits. */
   kind: string;
   description: string;
   /** What makes this template different, shown as a short list. */
@@ -56,9 +56,9 @@ export function packageLabel(name: PackageLabel['name'], lang: 'en' | 'ms' = 'en
 }
 
 export const gallery = {
-  name: 'Cafe Website Templates',
+  name: 'Website Templates',
   description:
-    'Four ready-to-brand website templates for Malaysian cafes, each with its own layout, theme and features. All demo menus and content are halal and Muslim-friendly. Pick one to explore it.',
+    'Five ready-to-brand website templates for Malaysian businesses, each with its own layout, theme and features. All demo menus and content are halal and Muslim-friendly. Pick one to explore it.',
   /** The live deployment, used for absolute URLs (sitemap, share cards). */
   url: 'https://website-template-eta-rouge.vercel.app',
 } as const;
@@ -154,6 +154,32 @@ export const templates: TemplateInfo[] = [
     fonts: 'Kufam & Gantari',
     preview: '/previews/anjung-telang.jpg',
     pages: ['', '/menu', '/book', '/gatherings', '/gallery', '/journal', '/story', '/visit', '/privacy', '/behind'],
+  },
+  {
+    slug: 'tiga-tangkai',
+    name: 'Tiga Tangkai',
+    kind: 'A grower and miller that sells to other companies',
+    description:
+      'What a fully custom company site can look like. Pick rice, corn or pepper, and scrolling mills it from the stalk to the sack. Buyers check a specification, trace a lot and ask for a price, in English and Malay.',
+    features: [
+      'Home page where a crop is milled as you scroll',
+      'Nine product grades with specifications and an enquiry form',
+      'Lot tracing from the number printed on a sack',
+      'Harvest calendar, estates map, news, careers and a PDPA notice',
+    ],
+    categories: ['Corporate'],
+    field: 'Agriculture',
+    package: {
+      name: 'Ahsan',
+      note: {
+        en: 'This is one example. An Ahsan site is designed around you, and linking lot tracing to your own stock records is quoted separately.',
+        ms: 'Ini satu contoh. Laman Ahsan direka mengikut anda, dan sambungan jejak lot kepada rekod stok anda disebut harga berasingan.',
+      },
+    },
+    swatches: ['#187A56', '#3A64E2', '#C04A2C', '#F7BE2E'],
+    fonts: 'Vollkorn & Asap',
+    preview: '/previews/tiga-tangkai.jpg',
+    pages: ['', '/crops', '/crops/padi', '/crops/jagung', '/crops/lada', '/estates', '/quality', '/trace', '/company', '/news', '/careers', '/enquire', '/privacy', '/behind'],
   },
 ];
 

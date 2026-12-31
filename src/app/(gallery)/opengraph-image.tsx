@@ -24,18 +24,18 @@ export default async function OpenGraphImage() {
         }}
       >
         <div style={{ fontSize: 28, letterSpacing: 6, textTransform: 'uppercase', color: '#78716C' }}>
-          Website templates for cafes
+          For Malaysian businesses
         </div>
         <div style={{ fontSize: 76, marginTop: 20, lineHeight: 1.05, maxWidth: 900 }}>{gallery.name}</div>
-        <div style={{ display: 'flex', gap: 28, marginTop: 56 }}>
+        <div style={{ display: 'flex', gap: 26, marginTop: 56 }}>
           {templates.map((template) => (
             <div key={template.slug} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div style={{ display: 'flex' }}>
                 {template.swatches.map((hex) => (
-                  <div key={hex} style={{ width: 56, height: 56, background: hex, border: '2px solid #E7E5E4' }} />
+                  <div key={hex} style={{ width: 44, height: 56, background: hex, border: '2px solid #E7E5E4' }} />
                 ))}
               </div>
-              <div style={{ fontSize: 30 }}>{template.name}</div>
+              <div style={{ fontSize: 27 }}>{template.name}</div>
             </div>
           ))}
         </div>

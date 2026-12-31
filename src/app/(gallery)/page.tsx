@@ -9,9 +9,8 @@ export default function GalleryPage() {
         <span className="flex items-center gap-2.5 text-[0.95rem] font-semibold tracking-tight">
           <span className="grid h-8 w-8 place-items-center rounded-full bg-stone-900 text-white" aria-hidden>
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M5 9h11v4.5A5.5 5.5 0 0 1 10.5 19h0A5.5 5.5 0 0 1 5 13.5V9Z" />
-              <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" />
-              <path d="M9 3.5c.8.8-.4 1.6.4 2.5M12.5 3.5c.8.8-.4 1.6.4 2.5" strokeLinecap="round" />
+              <rect x="3" y="4.5" width="18" height="15" rx="2.5" />
+              <path d="M3 9.5h18M9 9.5v10" />
             </svg>
           </span>
           {gallery.name}
@@ -23,9 +22,9 @@ export default function GalleryPage() {
 
       <main>
         <section className="mx-auto w-full max-w-6xl px-5 pb-10 pt-10 sm:px-8 sm:pb-12 sm:pt-16">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-stone-500">Website templates for cafes</p>
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-stone-500">Website templates for Malaysian businesses</p>
           <h1 className="mt-5 max-w-3xl font-serif text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl">
-            Four cafes, four very different websites. Pick one.
+            Four cafes and a grain company. Five very different websites.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-600">{gallery.description}</p>
           <nav aria-label="Templates" className="mt-9 flex flex-wrap gap-3">

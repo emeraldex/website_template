@@ -1,11 +1,11 @@
-# Cafe website templates
+# Website templates
 
-Four ready-to-brand website templates for cafes, served side by side from one
+Five ready-to-brand website templates, four for cafes and one for a company, served side by side from one
 Next.js 14 (App Router) app with TypeScript, Tailwind and Framer Motion.
 Vercel-ready.
 
 The landing page (`/`) is a picker: each template has a button that opens it at
-its own address. Every template ships with demo content for a fictional cafe,
+its own address. Every template ships with demo content for a fictional business,
 so every page looks finished from the first `npm run dev`. All of it is meant
 to be replaced.
 
@@ -15,6 +15,7 @@ to be replaced.
 | **Ember** | `/ember` | A specialty coffee roastery and late-night espresso bar | Order ahead for pickup, bean shop, brew guides with a timer, live "open now" status |
 | **Sunny Side** | `/sunny-side` | A bright, playful brunch and dessert cafe | Bento-grid home page, build-your-own pancake stack, dietary menu filters, table booking |
 | **Anjung Telang** | `/anjung-telang` | A cafe that wants a site designed around it | Home page that follows the time of day, table booking on a floor plan, English and Malay, journal, gallery, enquiry form, PDPA notice |
+| **Tiga Tangkai** | `/tiga-tangkai` | A company that grows, makes or processes something and sells it to other companies | Home page that mills a crop as you scroll, nine product grades with specifications, lot tracing, harvest calendar, estates map, news, careers, enquiry form, English and Malay, PDPA notice |
 
 ```bash
 npm install
@@ -81,10 +82,10 @@ as `/?category=bakery`, so it can be shared.
 
 ### Halal and Muslim-friendly content
 
-All four templates are written for the Malaysian market: every demo cafe is
+All five templates are written for the Malaysian market: every demo cafe is
 in Kuala Lumpur, prices are in ringgit, and every menu, illustration and page
 is halal and Muslim-friendly (no pork, no alcohol, no non-halal gelatine, no
-pet-friendly messaging). Each template's `data/site.ts` has a `halal`
+pet-friendly messaging). Each cafe template's `data/site.ts` has a `halal`
 statement that is shown on the site. **Keep it only if it is true for the
 cafe**, name the real certification (for example JAKIM) if there is one, and
 never imply a certificate the cafe does not hold. Ember, Sunny Side and
@@ -420,3 +421,32 @@ filled in with a real certificate number, and only then "Halal certified".
 **Pictures.** `scripts/placeholders-anjung-telang.mjs` draws all of them, plus
 the home page scene. House rule: food, plants, buildings and objects only, no
 people, animals or faces.
+
+---
+
+# Tiga Tangkai
+
+A custom-designed site for a made-up grower and miller of rice, corn and pepper,
+at `/tiga-tangkai` (Malay at `/tiga-tangkai/ms`). It is the example for the
+**Corporate** category, in the **Agriculture** field.
+
+- **Words and figures** are in `src/templates/tiga-tangkai/data/`, in both
+  languages. Every figure, specification, estate and lot is a sample. The
+  quality page shows no certificate, because the company is made up: list only
+  certificates the client really holds.
+- **The moving grain** on the home page is in
+  `src/templates/tiga-tangkai/components/grain/`. `shapes.ts` builds a stalk, a
+  heap and a sack from maths, `renderer.ts` draws them with plain WebGL 2, and
+  `useGrain.ts` ties them to the scroll. Visitors who ask for less motion, or
+  whose device has no WebGL 2, get the same three panels with still pictures.
+- **Pictures** in `public/images/tiga-tangkai/` are drawn by the scripts in
+  `scripts/tiga-tangkai/` (Python with NumPy and Pillow). They show crops,
+  fields and objects only. Swap them for the client's own photographs.
+- **Enquiries** go nowhere until `enquiriesTo` is set in `data/site.ts`. With an
+  address, the form opens the visitor's email with the message ready.
+- **Lot tracing** reads six sample lots in `data/lots.ts`. A real client's lots
+  come from their stock records, which is separate work.
+- **The design** starts from the free "Quern" design on PrettySites, with its
+  own code, crops, colours and pages. Its licence covers client websites. It
+  does not allow selling the PrettySites material itself as a template.
+- Delete `/behind` (the guide to the package) when building a client's site.

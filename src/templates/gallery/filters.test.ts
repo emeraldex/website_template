@@ -4,7 +4,8 @@ import { fieldsOf, filterTemplates, noFilters, readFilters, writeFilters } from 
 
 const names = (list: TemplateInfo[]) => list.map((t) => t.slug);
 const corporate = (slug: string, field: string): TemplateInfo => ({ ...templates[0], slug, categories: ['Corporate'], field });
-const withCorporate = [...templates, corporate('hangar', 'Aviation'), corporate('rig', 'O&G')];
+const cafes = templates.filter((t) => !t.categories.includes('Corporate'));
+const withCorporate = [...cafes, corporate('hangar', 'Aviation'), corporate('rig', 'O&G')];
 
 describe('template filters', () => {
   it('shows everything at first', () => {
@@ -21,6 +22,11 @@ describe('template filters', () => {
   it('offers only business fields that have a template', () => {
     expect(fieldsOf(withCorporate)).toEqual(['Aviation', 'O&G']);
     expect(names(filterTemplates(withCorporate, { category: 'Corporate', field: 'O&G', package: null }))).toEqual(['rig']);
+  });
+
+  it('finds the agriculture template', () => {
+    expect(fieldsOf(templates)).toEqual(['Agriculture']);
+    expect(names(filterTemplates(templates, readFilters('?category=corporate&field=agriculture', templates)))).toEqual(['tiga-tangkai']);
   });
 
   it('keeps the choice in the address', () => {

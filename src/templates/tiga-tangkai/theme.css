@@ -1,0 +1,538 @@
+/*
+ * Tiga Tangkai: a grower and miller.
+ *
+ * Each crop owns a ground: leaf green for paddy, sky blue for corn, laterite
+ * red for pepper. A page takes the ground of the crop it is about. Grain white
+ * is the only light text on them, and maize yellow marks what you can press.
+ * The dashed line is the seam that closes a sack.
+ */
+.tpl-tiga-tangkai,
+:root:has(.tpl-tiga-tangkai) {
+  --canvas: 255 255 255;
+  --canvas-deep: 238 241 232; /* #EEF1E8 */
+  --paper: 255 255 255;
+  --primary: 16 98 70;
+  --primary-bright: 23 122 86;
+  --primary-soft: 210 230 216;
+  --primary-deep: 9 74 52;
+  --secondary: 247 190 46; /* #F7BE2E maize */
+  --secondary-soft: 255 226 142;
+  --secondary-deep: 122 82 0;
+  --ink: 20 33 27; /* #14211B */
+  --ink-soft: 74 88 80; /* #4A5850: 7.4:1 on white */
+}
+
+:where(.tpl-tiga-tangkai) {
+  --padi-top: #0a523c;
+  --padi: #106246;
+  --padi-foot: #187a56;
+  --jagung-top: #2442aa;
+  --jagung: #2c50c4;
+  --jagung-foot: #3a64e2;
+  --lada-top: #96301e;
+  --lada: #a83c24;
+  --lada-foot: #c04a2c;
+  --grain: #fff7e3;
+  --sack: #f3eddc;
+  --stitch: #ce3e28;
+  background: #fff;
+  color: rgb(var(--ink));
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+:root:has(.tpl-tiga-tangkai) {
+  scroll-padding-top: 6rem;
+}
+
+.tpl-tiga-tangkai :where(h1, h2, h3, .tt-h1, .tt-h2, .tt-h3) {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+:where(.tpl-tiga-tangkai) :where(p, li) {
+  text-wrap: pretty;
+}
+:where(.tpl-tiga-tangkai) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid rgb(var(--ink));
+  outline-offset: 3px;
+}
+.tt-ground :is(a, button):focus-visible,
+.tt-dark :is(a, button):focus-visible {
+  outline-color: var(--grain);
+}
+:where(.tpl-tiga-tangkai) ::selection {
+  background: rgb(var(--secondary));
+  color: rgb(var(--ink));
+}
+
+/* ------------------------------------------------------------- layout */
+
+.tt-shell {
+  width: 100%;
+  max-width: 86rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+.tt-h1 {
+  font-size: clamp(2.55rem, 5.3vw, 5rem);
+}
+.tt-h2 {
+  font-size: clamp(2rem, 3.7vw, 3.35rem);
+}
+.tt-h3 {
+  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+  line-height: 1.2;
+}
+.tt-lead {
+  font-size: clamp(1.1rem, 1.4vw, 1.28rem);
+  line-height: 1.5;
+  max-width: 36em;
+}
+.tt-rule {
+  border-color: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+/* The colour of a crop, for anything inside the element that names it. */
+[data-crop='padi'] {
+  --g-top: var(--padi-top);
+  --g: var(--padi);
+  --g-foot: var(--padi-foot);
+}
+[data-crop='jagung'] {
+  --g-top: var(--jagung-top);
+  --g: var(--jagung);
+  --g-foot: var(--jagung-foot);
+}
+[data-crop='lada'] {
+  --g-top: var(--lada-top);
+  --g: var(--lada);
+  --g-foot: var(--lada-foot);
+}
+.tt-ground {
+  color: var(--grain);
+  background: linear-gradient(to bottom, var(--g-top), var(--g-foot));
+}
+.tt-dark {
+  color: var(--grain);
+  background: rgb(var(--ink));
+}
+.tt-dot {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: var(--g);
+}
+
+/* The seam of a sack. */
+.tt-seam {
+  background:
+    repeating-linear-gradient(to right, var(--stitch) 0 9px, transparent 9px 15px) 0 0.7rem / 100% 3px no-repeat,
+    repeating-linear-gradient(45deg, rgb(120 96 50 / 0.07) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, rgb(120 96 50 / 0.06) 0 2px, transparent 2px 4px),
+    var(--sack);
+  color: rgb(var(--ink));
+}
+
+/* ------------------------------------------------------------ buttons */
+
+.tt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 0.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: rgb(var(--ink));
+  background: rgb(var(--secondary));
+  transition: background-color 0.18s, transform 0.18s;
+}
+.tt-btn:hover {
+  background: rgb(var(--secondary-soft));
+}
+.tt-btn:active {
+  transform: translateY(1px);
+}
+.tt-btn[data-tone='line'] {
+  color: inherit;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.tt-btn[data-tone='line']:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.tt-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.26em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.tt-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ------------------------------------------------------------- header */
+
+.tt-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  color: var(--grain);
+  transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+.tt-header[data-solid='yes'] {
+  color: rgb(var(--ink));
+  background: #fff;
+  box-shadow: 0 1px 0 rgb(var(--ink) / 0.14);
+}
+.tt-header a:focus-visible,
+.tt-header button:focus-visible {
+  outline-color: currentColor;
+}
+
+/* -------------------------------------------------- the story of a grain */
+
+.tt-story {
+  position: relative;
+}
+.tt-panel {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  padding-block: 6.5rem 6.5rem;
+  overflow: hidden;
+}
+.tt-panel + .tt-panel {
+  border-top: 1px solid rgb(255 247 227 / 0.22);
+}
+.tt-still {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  max-width: none;
+}
+.tt-still[data-stage='0'] {
+  right: 0;
+  bottom: 4%;
+  width: min(74vw, 118svh);
+}
+.tt-still[data-stage='1'] {
+  left: 50%;
+  bottom: 0;
+  width: min(100vw, 150svh);
+  transform: translateX(-50%);
+}
+.tt-still[data-stage='2'] {
+  left: 50%;
+  bottom: 2%;
+  height: min(78svh, 60vw);
+  width: auto;
+  transform: translateX(-50%);
+}
+.tt-panel > :not(.tt-still) {
+  position: relative;
+  z-index: 1;
+}
+.tt-words h1 {
+  max-width: 10.5em;
+}
+.tt-words h2 {
+  max-width: 9.5em;
+}
+.tt-picker {
+  align-self: end;
+  justify-self: end;
+}
+.tt-pick {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  min-width: 4.6rem;
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.tt-pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.tt-pick img {
+  width: 3.9rem;
+  height: 3.9rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 0 var(--grain);
+  outline: 2px solid rgb(255 247 227 / 0.55);
+  outline-offset: 0;
+  transition: outline-offset 0.2s, outline-color 0.2s;
+}
+.tt-pick:hover img {
+  outline-color: var(--grain);
+}
+.tt-pick input:checked ~ img {
+  outline: 3px solid var(--grain);
+  outline-offset: 4px;
+}
+.tt-pick input:checked ~ span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.tt-pick input:focus-visible ~ img {
+  outline: 3px solid rgb(var(--secondary));
+  outline-offset: 7px;
+}
+.tt-card {
+  align-self: end;
+  justify-self: end;
+  width: min(100%, 22.5rem);
+  padding: 2rem 1.5rem 1.5rem;
+}
+.tt-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.tt-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tt-touch {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .tt-panel {
+    padding-block: 5.75rem 5.5rem;
+  }
+  .tt-still[data-stage='0'] {
+    right: -14%;
+    bottom: 26%;
+    width: 128%;
+  }
+  .tt-still[data-stage='1'] {
+    bottom: 14%;
+    width: 150%;
+  }
+  .tt-still[data-stage='2'] {
+    top: 24%;
+    bottom: auto;
+    height: 40svh;
+  }
+  .tt-picker {
+    justify-self: center;
+  }
+  .tt-card {
+    justify-self: stretch;
+    width: 100%;
+    padding: 1.6rem 1.15rem 1.1rem;
+  }
+}
+
+/* Live: the three panels share one screen, and scrolling moves the grain between them. */
+.tt-story[data-live='yes'] {
+  height: 470svh;
+}
+.tt-story[data-live='yes'] .tt-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.tt-story[data-live='yes'] .tt-canvas {
+  opacity: 1;
+}
+.tt-story[data-live='yes'] .tt-panel {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  border: 0;
+  background: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity 0.35s, transform 0.35s;
+}
+.tt-story[data-live='yes'] .tt-panel[data-on='yes'] {
+  opacity: 1;
+  transform: none;
+}
+.tt-story[data-live='yes'] .tt-panel[data-on='yes'] :is(a, label, input, button, .tt-card) {
+  pointer-events: auto;
+}
+.tt-story[data-live='yes'] .tt-still {
+  display: none;
+}
+@media (hover: hover) {
+  .tt-story[data-live='yes'] .tt-touch {
+    display: block;
+  }
+}
+@media (min-width: 768px) and (max-height: 640px) {
+  .tt-panel {
+    padding-block: 5.25rem 2rem;
+  }
+  .tt-words h1 {
+    font-size: clamp(2.4rem, 8.4svh, 4rem);
+  }
+}
+
+/* ----------------------------------------------------------- calendar */
+
+.tt-year {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.tt-month {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 0.25rem;
+}
+.tt-month input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.tt-month:hover {
+  background: rgb(var(--canvas-deep));
+}
+.tt-month:has(input:checked) {
+  background: rgb(var(--ink));
+  color: #fff;
+}
+.tt-month:has(input:focus-visible) {
+  outline: 3px solid rgb(var(--ink));
+  outline-offset: 2px;
+}
+.tt-phase {
+  height: 2.6rem;
+  transition: opacity 0.2s;
+}
+.tt-phase[data-phase='p'] {
+  background: radial-gradient(circle at 50% 50%, var(--g) 0 2.6px, transparent 3px) 0 50% / 12px 12px;
+}
+.tt-phase[data-phase='g'] {
+  background: repeating-linear-gradient(to right, var(--g) 0 2px, transparent 2px 8px);
+}
+.tt-phase[data-phase='h'] {
+  background: var(--g);
+}
+.tt-phase[data-phase='r'] {
+  background: linear-gradient(var(--g), var(--g)) 0 100% / 100% 2px no-repeat;
+}
+.tt-now {
+  position: absolute;
+  z-index: 1;
+  inset: -0.35rem auto -0.35rem 0;
+  width: calc(100% / 12);
+  border: 3px solid rgb(var(--ink));
+  border-radius: 0.25rem;
+  pointer-events: none;
+  transform: translateX(calc(var(--m) * 100%));
+  transition: transform 0.35s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+/* -------------------------------------------------------------- forms */
+
+.tt-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid rgb(var(--ink-soft));
+  border-radius: 0.3rem;
+  background: #fff;
+  color: rgb(var(--ink));
+  font: inherit;
+}
+.tt-field[data-bad='yes'] :is(input, select, textarea) {
+  border-color: #b3261e;
+  box-shadow: inset 0 0 0 1px #b3261e;
+}
+.tt-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.3rem;
+  box-shadow: inset 0 0 0 1.5px rgb(var(--ink-soft));
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.tt-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.tt-choice img {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+}
+.tt-choice:hover {
+  background: rgb(var(--canvas-deep));
+}
+.tt-choice:has(input:checked) {
+  background: var(--g, rgb(var(--ink)));
+  color: var(--grain);
+  box-shadow: none;
+}
+.tt-choice:has(input:focus-visible) {
+  outline: 3px solid rgb(var(--ink));
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------- motion */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tt-pour img {
+      animation: tt-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+}
+@keyframes tt-rise {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpl-tiga-tangkai *,
+  .tpl-tiga-tangkai *::before,
+  .tpl-tiga-tangkai *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
