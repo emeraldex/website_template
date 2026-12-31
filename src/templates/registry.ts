@@ -18,6 +18,10 @@ export type TemplateInfo = {
   description: string;
   /** What makes this template different, shown as a short list. */
   features: string[];
+  /** The kinds of business it suits, shown as labels and used by the filters. */
+  categories: Category[];
+  /** For a Corporate template: the business field, such as 'Aviation' or 'O&G'. */
+  field?: string;
   /** The website package this template belongs to, shown as a label. */
   package: PackageLabel;
   /** A few hex colours from its palette, for the landing page swatches. */
@@ -30,15 +34,22 @@ export type TemplateInfo = {
   pages: string[];
 };
 
+/** Every category the landing page can filter by, in the order it shows them. */
+export const categories = ['Cafe', 'Bakery', 'Corporate'] as const;
+export type Category = (typeof categories)[number];
+
+export const packages = ['Hasan', 'Ihsan', 'Ahsan'] as const;
+
 /** The label is "Hasan package" in English and "Pakej Hasan" in Malay. */
 export type PackageLabel = {
-  name: 'Hasan' | 'Ihsan' | 'Ahsan';
+  name: (typeof packages)[number];
   /** What the demo shows that the package does or doesn't include. */
   note: { en: string; ms?: string };
 };
 
 /** What each package costs and includes, on Azlan's own site. */
 export const packagesUrl = 'https://azlanngahmuda.vercel.app/pricing/';
+export const contactUrl = 'https://azlanngahmuda.vercel.app/contact/';
 
 export function packageLabel(name: PackageLabel['name'], lang: 'en' | 'ms' = 'en') {
   return lang === 'ms' ? `Pakej ${name}` : `${name} package`;
@@ -65,6 +76,7 @@ export const templates: TemplateInfo[] = [
       'Events calendar and private-event booking via WhatsApp',
       'Loyalty programme with tiers and a member dashboard',
     ],
+    categories: ['Cafe', 'Bakery'],
     package: {
       name: 'Ihsan',
       note: { en: 'Events are included. The loyalty points page is a sample and isn’t part of the package.' },
@@ -86,6 +98,7 @@ export const templates: TemplateInfo[] = [
       'Brew guides with a step-by-step timer',
       'Live “open now” status for late-night hours',
     ],
+    categories: ['Cafe'],
     package: {
       name: 'Hasan',
       note: { en: 'Ordering isn’t included. Ihsan adds orders sent to your WhatsApp.' },
@@ -107,6 +120,7 @@ export const templates: TemplateInfo[] = [
       'Menu with dietary filters and icon badges',
       'Table booking with party size and time slots',
     ],
+    categories: ['Cafe'],
     package: {
       name: 'Hasan',
       note: { en: 'The build-your-own page is included only if you sell something similar.' },
@@ -128,6 +142,7 @@ export const templates: TemplateInfo[] = [
       'Every page in English and Bahasa Melayu',
       'Journal, gallery, gatherings enquiry and a PDPA notice',
     ],
+    categories: ['Cafe'],
     package: {
       name: 'Ahsan',
       note: {

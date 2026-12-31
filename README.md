@@ -71,6 +71,14 @@ each template's footer
 ([`src/templates/gallery/PackageNote.tsx`](src/templates/gallery/PackageNote.tsx))
 show them.
 
+**Categories and filters.** `categories` in the registry (Cafe, Bakery or
+Corporate) sets each template's category labels. A Corporate template also sets
+`field`, its business field, such as `'Aviation'` or `'O&G'`. The filters above
+the list ([`src/templates/gallery/TemplateBrowser.tsx`](src/templates/gallery/TemplateBrowser.tsx))
+read both, so adding a template needs no change there. The business field row
+appears once a Corporate template exists. A choice is kept in the address, such
+as `/?category=bakery`, so it can be shared.
+
 ### Halal and Muslim-friendly content
 
 All four templates are written for the Malaysian market: every demo cafe is
