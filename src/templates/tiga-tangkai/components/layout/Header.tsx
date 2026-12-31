@@ -100,9 +100,11 @@ export function Header({ lang }: { lang: Lang }) {
             </ul>
           </nav>
           {switcher('hidden min-h-[2.75rem] min-w-[2.75rem] items-center justify-center font-bold underline-offset-4 hover:underline sm:flex')}
-          <Link href={route(askLink.path, lang)} className="tt-btn hidden !min-h-[2.75rem] whitespace-nowrap !px-4 !py-2 text-[0.98rem] min-[430px]:inline-flex">
-            {askLink.label[lang]}
-          </Link>
+          <span className="hidden shrink-0 min-[430px]:block">
+            <Link href={route(askLink.path, lang)} className="tt-btn !min-h-[2.75rem] whitespace-nowrap !px-4 !py-2 text-[0.98rem]">
+              {askLink.label[lang]}
+            </Link>
+          </span>
           <button ref={opener} type="button" onClick={() => setOpen(true)} aria-expanded={open} className="flex min-h-[2.75rem] shrink-0 items-center gap-2 px-1 font-bold xl:hidden">
             <svg viewBox="0 0 24 18" className="h-[1.05rem] w-6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden>
               <path d="M2 2h20M2 9h20M2 16h20" />
