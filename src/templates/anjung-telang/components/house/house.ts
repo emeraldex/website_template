@@ -683,12 +683,12 @@ function plant(kit: Kit, light: boolean) {
   // The butterfly pea trellis over the garden tables.
   const [tx0, tx1, tz0, tz1, ty] = [-10.3, -7.3, -3.4, 4.4, 2.5];
   for (const x of [tx0, tx1]) {
-    for (let i = 0; i < 4; i += 1) kit.box([x, ty / 2, tz0 + (i * (tz1 - tz0)) / 3], [0.1, ty, 0.1], { mat: mat.timber, colour: c.timber, part: fly2(0.64), cuts: 3, skip: 'y', seed: roll(), ink: 0.5 });
-    kit.box([x, ty + 0.05, (tz0 + tz1) / 2], [0.09, 0.12, tz1 - tz0 + 0.5], { mat: mat.timber, colour: c.timber, part: fly2(0.66), cuts: 5, seed: roll(), ink: 0.5 });
+    for (let i = 0; i < 4; i += 1) kit.box([x, ty / 2, tz0 + (i * (tz1 - tz0)) / 3], [0.1, ty, 0.1], { mat: mat.timber, colour: c.timber, part: fly2(0.64), cuts: 3, skip: 'y', seed: roll() });
+    kit.box([x, ty + 0.05, (tz0 + tz1) / 2], [0.09, 0.12, tz1 - tz0 + 0.5], { mat: mat.timber, colour: c.timber, part: fly2(0.66), cuts: 5, seed: roll() });
   }
   for (let i = 0; i < 12; i += 1) {
     const z = tz0 - 0.1 + (i * (tz1 - tz0 + 0.2)) / 11;
-    kit.box([(tx0 + tx1) / 2, ty + 0.14, z], [tx1 - tx0 + 0.7, 0.07, 0.05], { mat: mat.timber, colour: c.timberPale, part: fly2(0.67), cuts: 2, seed: roll(), ink: i % 3 ? 0 : 0.4 });
+    kit.box([(tx0 + tx1) / 2, ty + 0.14, z], [tx1 - tx0 + 0.7, 0.07, 0.05], { mat: mat.timber, colour: c.timberPale, part: fly2(0.67), cuts: 2, seed: roll() });
   }
   const leaves = light ? 620 : 1500;
   for (let i = 0; i < leaves; i += 1) {
@@ -702,7 +702,7 @@ function plant(kit: Kit, light: boolean) {
     kit.leaf([x, y, z], [Math.cos(a), roll(-0.5, 0.3), Math.sin(a)], size * roll(0.8, 1.3), size * 0.75, 0.6, 2, { mat: mat.leaf, colour: blue ? vary(c.telang, roll(-0.1, 0.25)) : vary(roll() < 0.4 ? c.leafPale : c.leaf, roll(-0.18, 0.15)), part: { at: 0.76 + roll(0, 0.1), takes: 0.1, grow: true }, lit: edge ? roll(0.6, 0.95) : 0.95, seed: blue ? 1 : roll(0, 0.9), fold: 0.1 });
   }
   for (const z of [-1.8, 0.7, 3.2]) {
-    kit.turned([-8.75, 0, z], [[0.22, 0], [0.05, 0.05], [0.04, 0.7], [0.52, 0.72], [0.52, 0.75], [0.001, 0.751]], 24, { mat: mat.timber, colour: c.timber, part: fly2(0.72), seed: roll(), ink: 0.8 });
+    kit.turned([-8.75, 0, z], [[0.22, 0], [0.05, 0.05], [0.04, 0.7], [0.52, 0.72], [0.52, 0.75], [0.001, 0.751]], 24, { mat: mat.timber, colour: c.timber, part: fly2(0.72), seed: roll() });
     for (let i = 0; i < 4; i += 1) {
       const a = (i * Math.PI) / 2 + 0.4;
       kit.turned([-8.75 + Math.cos(a) * 0.8, 0, z + Math.sin(a) * 0.8], [[0.15, 0], [0.12, 0.22], [0.16, 0.43], [0.001, 0.44]], 14, { mat: mat.glaze, colour: i % 2 ? c.wall : c.plate, part: fly2(0.73), seed: roll() });
