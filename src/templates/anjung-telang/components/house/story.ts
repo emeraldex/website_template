@@ -129,7 +129,9 @@ export function shotAt(p: number, aspect: number): Shot {
     // On a shorter phone the card takes more of the picture, so everything after the drawing moves up a little.
     const shot = shotFrom(tall, p);
     const short = clamp((aspect - 0.5) / 0.16);
-    return { ...shot, shift: [shot.shift[0], shot.shift[1] + 0.14 * short * ease(0.06, 0.2, p)] };
+    // A tablet's card is small beside the picture, so there the house can stand lower.
+    const broad = clamp((aspect - 0.67) / 0.06);
+    return { ...shot, shift: [shot.shift[0], shot.shift[1] + (0.14 * short - 0.4 * broad) * ease(0.06, 0.2, p)] };
   }
   if (t >= 1) return shotFrom(wide, p);
   const [a, b] = [shotFrom(tall, p), shotFrom(wide, p)];
