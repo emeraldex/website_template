@@ -21,7 +21,9 @@ export function moodAt(p: number, aspect: number, o: { minutes?: number; glance?
   const low = linear(srgb(sky.low));
   const day = 1 - lamps;
   // Through the shutters the eye opens up; outdoors it closes down.
-  const expose = mix(0.88, mix(1.5, 1.28, lamps), inside) * mix(1, 1.25, lamps * (1 - inside));
+  // While the sun is high none of it reaches the table, so the eye opens further.
+  const indoors = mix(mix(2.3, 1.5, ease(985, 1045, minutes)), 1.28, lamps);
+  const expose = mix(0.88, indoors, inside) * mix(1, 1.25, lamps * (1 - inside));
   return {
     shot: shotAt(p, aspect),
     glance: o.glance ?? [0, 0],
