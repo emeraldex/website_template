@@ -39,7 +39,7 @@ export const behind = {
 };
 
 export const promises: readonly { title: Bi; text: Bi; path: string }[] = [
-  { path: '/', title: b('Designed around the client', 'Direka mengikut pelanggan'), text: b('This house cooks by the hour, so the home page follows the time of day.', 'Rumah ini memasak ikut waktu, jadi laman utamanya ikut waktu.') },
+  { path: '/', title: b('Designed around the client', 'Direka mengikut pelanggan'), text: b('Scroll, and a drawing becomes this house, its day passes, and you end up at the table. The light there follows the time of day.', 'Skrol, dan lukisan menjadi rumah ini, harinya berlalu, dan anda sampai ke meja. Cahaya di situ ikut waktu.') },
   { path: '/book', title: b('Booking', 'Tempahan'), text: b('Guests pick a table on the plan of the house. The request goes to WhatsApp and to their calendar.', 'Tetamu pilih meja pada pelan rumah. Permintaan dihantar ke WhatsApp dan ke kalendar mereka.') },
   { path: '/gatherings', title: b('Services and an enquiry form', 'Perkhidmatan dan borang pertanyaan'), text: b('Three offers with prices, and a form that asks only what is needed.', 'Tiga tawaran dengan harga, dan borang yang tanya apa yang perlu saja.') },
   { path: '/menu', title: b('Menu and prices', 'Menu dan harga'), text: b('Grouped by the hours each dish is served, with diet filters.', 'Disusun ikut waktu hidangan, dengan tapisan pemakanan.') },

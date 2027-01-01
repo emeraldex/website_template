@@ -135,9 +135,9 @@ export const templates: TemplateInfo[] = [
     name: 'Anjung Telang',
     kind: 'A one-of-a-kind cafe with a site designed around it',
     description:
-      'What a fully custom site looks like when it is finished. A blue timber house that cooks by the hour, in English and Malay, where the home page follows the time of day and guests book a table from the plan of the house.',
+      'What a fully custom site looks like when it is finished. A blue timber house that cooks by the hour, in English and Malay. Scroll, and a drawing of the house is built around you until you reach the table. Guests book a seat from the plan of the house.',
     features: [
-      'Home page that changes with the time of day in Kuala Lumpur',
+      'A house that builds itself as you scroll, with light that follows the time of day',
       'Table booking on a floor plan, with a calendar file',
       'Every page in English and Bahasa Melayu',
       'Journal, gallery, gatherings enquiry and a PDPA notice',

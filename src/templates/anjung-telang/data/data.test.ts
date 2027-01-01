@@ -11,7 +11,6 @@ import { dishes, dishesFor, sessionAt, sessions } from '@/templates/anjung-telan
 import * as privacy from '@/templates/anjung-telang/data/privacy';
 import { fits, rooms, tables } from '@/templates/anjung-telang/data/rooms';
 import { halalLabel, pages, route, site, switchLang } from '@/templates/anjung-telang/data/site';
-import { sceneArt } from '@/templates/anjung-telang/components/home/scene-art';
 import { getTemplate } from '@/templates/registry';
 
 /** Every { en, ms } pair found anywhere inside a value. */
@@ -122,9 +121,5 @@ describe('pictures', () => {
     expect(svg.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
     expect(svg).not.toMatch(/<script|href="http|xlink:href|@import|<image/i);
     expect(svg.length).toBeLessThan(130_000);
-  });
-
-  it('keeps scripts and handlers out of the inlined scene', () => {
-    expect(sceneArt).not.toMatch(/<script|\son\w+=|href=/i);
   });
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { week } from '@/templates/anjung-telang/data/hours';
 import { calendarFile, checkGathering, checkTable, openDays, reference, slotsFor, tableMessage, whatsappLink, type TableRequest } from '@/templates/anjung-telang/lib/booking';
-import { contrast, DAY_END, DAY_START, mix, skyAt, skyVars } from '@/templates/anjung-telang/lib/sky';
+import { DAY_END, DAY_START, mix, skyAt } from '@/templates/anjung-telang/lib/sky';
 import { cafeNow, clock, describeStatus, statusAt, weekdayOf, weekRows } from '@/templates/anjung-telang/lib/time';
 
 // 2027-01-04 is a Monday; 2027-01-08 is a Friday.
@@ -37,17 +37,10 @@ describe('sky', () => {
     expect(mix('#000000', '#FFFFFF', 0.5)).toBe('#808080');
   });
 
-  it('keeps the words readable down the whole sky, at every five minutes of the day', () => {
-    for (let m = DAY_START; m <= DAY_END; m += 5) {
-      const sky = skyAt(m);
-      for (const depth of [0.1, 0.3, 0.7]) expect(contrast(sky.ink, mix(sky.sky1, sky.sky2, depth))).toBeGreaterThan(4.5);
-    }
-  });
-
-  it('lights the lamps at night and not at noon', () => {
-    expect(skyAt(13 * 60).glow).toBe(0);
-    expect(skyAt(21 * 60).glow).toBeGreaterThan(0.9);
-    expect(skyVars(13 * 60)['--s-glow']).toBe('0.000');
+  it('has a colour for every minute of the day, and stars only at night', () => {
+    for (let m = DAY_START; m <= DAY_END; m += 5) for (const colour of [skyAt(m).top, skyAt(m).low, skyAt(m).far]) expect(colour).toMatch(/^#[0-9A-F]{6}$/);
+    expect(skyAt(13 * 60).stars).toBe(0);
+    expect(skyAt(21 * 60).stars).toBe(1);
   });
 });
 

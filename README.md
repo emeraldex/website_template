@@ -14,7 +14,7 @@ to be replaced.
 | **Corner House** | `/corner-house` | A neighbourhood cafe and bakery with more than one location | Per-location pages, filterable menu, events and private-event booking, loyalty programme |
 | **Ember** | `/ember` | A specialty coffee roastery and late-night espresso bar | Order ahead for pickup, bean shop, brew guides with a timer, live "open now" status |
 | **Sunny Side** | `/sunny-side` | A bright, playful brunch and dessert cafe | Bento-grid home page, build-your-own pancake stack, dietary menu filters, table booking |
-| **Anjung Telang** | `/anjung-telang` | A cafe that wants a site designed around it | Home page that follows the time of day, table booking on a floor plan, English and Malay, journal, gallery, enquiry form, PDPA notice |
+| **Anjung Telang** | `/anjung-telang` | A cafe that wants a site designed around it | Home page where a drawing becomes the house as you scroll, table booking on a floor plan, English and Malay, journal, gallery, enquiry form, PDPA notice |
 | **Tiga Tangkai** | `/tiga-tangkai` | A company that grows, makes or processes something and sells it to other companies | Home page that mills a crop as you scroll, nine product grades with specifications, lot tracing, harvest calendar, estates map, news, careers, enquiry form, English and Malay, PDPA notice |
 
 ```bash
@@ -389,7 +389,7 @@ Every page exists in English (`/anjung-telang/...`) and Malay
 
 | Route | What it does |
 | --- | --- |
-| `/anjung-telang` | The house at the time it is now in Kuala Lumpur, with a slider through the day that changes the sky and what the kitchen is serving; the plan of the house; the colour-changing tea |
+| `/anjung-telang` | An ink drawing of the house that is built as you scroll, then a walk up the stairs to a laid table; a slider through the day that changes the light and what the kitchen is serving; the plan of the house; the colour-changing tea |
 | `/anjung-telang/menu` | The menu by serving hours, with "on now" and diet filters |
 | `/anjung-telang/book` | Table request: party size, day, time, then a table picked on the plan |
 | `/anjung-telang/gatherings` | Three private-event offers and an enquiry form |
@@ -398,11 +398,29 @@ Every page exists in English (`/anjung-telang/...`) and Malay
 | `/anjung-telang/story`, `/visit`, `/privacy` | About; hours, contact and facilities; PDPA notice |
 | `/anjung-telang/behind` | "What this demo shows": the package explained, for people choosing one. Delete it for a real client |
 
-**The time of day.** `lib/sky.ts` holds seven palettes and blends them for any
-minute; `components/home/scene-art.ts` is the drawing they colour. The headline
-switches between dark and light ink by measured contrast, and a test checks
-every ten minutes of the day. Reduced-motion visitors get the right time
-without the sweep.
+**The house in the scroll** is real 3D, drawn with plain WebGL 2, in
+`src/templates/anjung-telang/components/house/`:
+
+- `house.ts` builds it from parts in metres: posts, boards, shutters, tiles,
+  garden and table. Each part says when it arrives and from where. A client's
+  own house starts here.
+- `story.ts` is the script: what the scroll shows when, where the camera walks
+  (one path for computers, one for phones), and what time it is.
+- `mood.ts` turns the time into sky, sun and lamps. `renderer.ts` and
+  `shaders.ts` draw it, and `useHouse.ts` ties it to the scroll.
+- The soft light in `public/scenes/anjung-telang/` is worked out beforehand.
+  After changing `house.ts`, run `sh scripts/anjung-telang/bake.sh`, then
+  retake the stills (`scripts/anjung-telang/README.md`). A test fails if the
+  stored light no longer fits the house.
+- Phones get fewer tiles and leaves, smaller shadows and a lower resolution,
+  and any device that falls behind drops its resolution rather than stutter.
+- Visitors who ask for less motion, who save data, or whose device has no
+  WebGL 2 get the same words with two still pictures.
+
+**The time of day.** `lib/sky.ts` holds the sky's colours and blends them for
+any minute. The story runs from eight in the morning to dusk. When the slider
+below it comes into view, the day moves to the time it is now in Kuala Lumpur,
+and dragging the slider changes the light at the table.
 
 **The floor plan** is drawn from `data/rooms.ts`. Measure the client's floor,
 change the numbers, and the home page and the booking page both follow.
@@ -418,7 +436,7 @@ ordering system that a site like this can link to.
 **Halal wording.** The site says "Muslim-friendly" until `halalCertificate` is
 filled in with a real certificate number, and only then "Halal certified".
 
-**Pictures.** `scripts/placeholders-anjung-telang.mjs` draws all of them, plus
+**Pictures.** `scripts/placeholders-anjung-telang.mjs` draws all of them except
 the home page scene. House rule: food, plants, buildings and objects only, no
 people, animals or faces.
 

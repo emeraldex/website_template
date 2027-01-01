@@ -117,10 +117,6 @@
 .at-btn:hover {
   background-position: 0 100%;
 }
-/* Over the changing sky, an outline in the headline's ink keeps the button's edge clear. */
-.at-btn-hero {
-  border-color: var(--s-ink);
-}
 .at-btn[data-tone='light'] {
   color: rgb(var(--primary));
   background-image: linear-gradient(to top, rgb(var(--secondary-soft)) 50%, #fff 50%);
@@ -202,65 +198,179 @@
   }
 }
 
-/* --------------------------------------------------------------- hero */
+/* -------------------------------------------------------------- story */
 
-.at-hero {
+/*
+ * The house that is built as you scroll. As written here, every word and
+ * picture stands one under the other, for visitors who ask for less motion or
+ * have no scripts. The block after it turns that into one pinned stage.
+ */
+.at-story {
+  --top: 4.5rem;
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  color: var(--s-ink);
-  background: linear-gradient(to bottom, var(--s-sky1), var(--s-sky2) 86%);
+  background: rgb(var(--canvas));
 }
-.at-scene {
-  position: absolute;
-  z-index: -1;
-  bottom: 0;
-  left: 50%;
-  height: 30rem;
-  width: 48rem;
-  margin-left: -34.98rem; /* centres the house, at 72.9% of the drawing */
-  overflow: visible;
-  pointer-events: none;
+.at-drawing,
+.at-house,
+.at-skip,
+.at-words-hours,
+.at-words-porch {
+  display: none;
 }
-.at-scene .at-glow {
-  fill-opacity: var(--s-glow);
+.at-words-first {
+  padding-block: 3.25rem 2.5rem;
 }
-.at-scene .at-stars {
-  opacity: var(--s-stars);
+.at-still {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 46rem;
+  object-fit: cover;
 }
-.at-scene .at-sun {
-  fill: var(--s-sun);
-  /* On narrow screens the sun stays low, rising from behind the roof and clear of the words. */
-  transform: translate(var(--s-sun-x), calc(var(--s-sun-y) * 0.25 + 300px));
-}
-/* Shorter palms on narrow screens, so no leaf crosses the words above the roof. */
-.at-scene .at-palms {
-  transform: translate(1540px, 835px) scale(0.6) translate(-1540px, -835px);
-}
-.at-hero-copy {
-  padding-block: 3.25rem 22rem;
+.at-words:not(.at-words-first) {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding: 2.25rem clamp(1.25rem, 4vw, 3.5rem) 3.5rem;
 }
 @media (min-width: 900px) {
-  .at-scene {
-    left: auto;
-    right: 0;
+  .at-words-first .at-shell > * {
+    max-width: 46rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .at-story:not([data-live='no']) {
+    height: 680vh;
+  }
+  .at-story:not([data-live='no']) .at-stage {
+    position: sticky;
+    top: var(--top);
+    height: calc(100vh - var(--top));
+    height: calc(100lvh - var(--top));
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .at-story:not([data-live='no']) .at-still {
+    display: none;
+  }
+  /* Cut so its house sits exactly where the moving scene draws it. */
+  .at-story:not([data-live='no']) .at-drawing {
+    position: absolute;
+    z-index: -2;
+    top: 0;
+    left: 71%;
+    display: block;
     width: auto;
+    max-width: none;
     height: 100%;
-    aspect-ratio: 8 / 5;
+    transform: translateX(-50%);
+  }
+  .at-story:not([data-live='no']) .at-house {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .at-story:not([data-live='no']) .at-house canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .at-story[data-live='yes'] .at-house {
+    opacity: 1;
+  }
+  /* Words that have gone by stay readable to screen readers and the keyboard. */
+  .at-story:not([data-live='no']) .at-words {
+    position: absolute;
+    inset: auto 0 0;
+    display: block;
+    max-width: none;
     margin: 0;
+    padding: 0;
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 0.3s, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    pointer-events: none;
   }
-  .at-scene .at-sun {
-    transform: translate(var(--s-sun-x), var(--s-sun-y));
-  }
-  .at-scene .at-palms {
+  .at-story:not([data-live='no']) .at-words[data-on='yes'] {
+    opacity: 1;
     transform: none;
+    transition-delay: 0.08s;
+    pointer-events: auto;
   }
-  .at-hero-copy {
-    min-height: max(32rem, min(calc(100svh - 17rem), 46rem));
-    padding-block: clamp(3.5rem, 8vh, 6rem) 4rem;
+  .at-story:not([data-live='no']) .at-words-first {
+    inset: 0 0 auto;
+    padding-top: clamp(1.9rem, 5.2vh, 3.25rem);
   }
-  .at-hero-copy > * {
+  .at-story:not([data-live='no']) .at-note {
+    width: min(25rem, calc(100% - 2.5rem));
+    margin: 0 0 calc(5.25rem + 100lvh - 100svh) max(1.25rem, calc((100vw - 84rem) / 2 + clamp(1.25rem, 4vw, 3.5rem)));
+    padding: 1.35rem 1.5rem 1.5rem;
+    background: rgb(var(--canvas));
+  }
+  .at-story:not([data-live='no']) .at-skip {
+    position: absolute;
+    right: clamp(1.25rem, 4vw, 3.5rem);
+    bottom: calc(1rem + 100lvh - 100svh);
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.9rem;
+    background: rgb(var(--canvas));
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: rgb(var(--primary));
+  }
+  .at-story:not([data-live='no']) .at-skip:hover {
+    color: rgb(var(--secondary));
+  }
+  .at-story:not([data-live='no']) .at-skip-text {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.28em;
+    text-decoration-color: rgb(var(--secondary));
+  }
+  .at-story:not([data-live='no']) .at-skip-cue {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .at-story:not([data-live='no']) .at-skip-cue[data-on='yes'] {
+    display: flex;
+  }
+  .at-story:not([data-live='no']) .at-skip-cue svg {
+    animation: at-nudge 1.8s ease-in-out infinite;
+  }
+  .at-story:not([data-live='no']) .at-skip[data-end='yes'] {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-aspect-ratio: 1/1) {
+  .at-story:not([data-live='no']) {
+    height: 600vh;
+  }
+  .at-story:not([data-live='no']) .at-drawing {
+    left: 51%;
+  }
+  .at-story:not([data-live='no']) .at-skip-text {
+    font-size: 0.92rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .at-story:not([data-live='no']) .at-words-first {
+    padding-top: clamp(2.5rem, 10vh, 6.5rem);
+  }
+  .at-story:not([data-live='no']) .at-words-first .at-shell > * {
     max-width: 45%;
+  }
+}
+@keyframes at-nudge {
+  50% {
+    transform: translateY(4px);
   }
 }
 

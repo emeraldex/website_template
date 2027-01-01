@@ -1,17 +1,16 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Pic } from '@/templates/anjung-telang/components/ui/Pic';
-import { Scene } from '@/templates/anjung-telang/components/home/Scene';
+import { HouseStory } from '@/templates/anjung-telang/components/home/HouseStory';
 import { common, home } from '@/templates/anjung-telang/data/copy';
 import type { PictureName } from '@/templates/anjung-telang/data/gallery';
 import { week } from '@/templates/anjung-telang/data/hours';
 import { dishes, sessionAt, type Dish, type SessionId } from '@/templates/anjung-telang/data/menu';
-import { bookLink, route } from '@/templates/anjung-telang/data/site';
+import { storyEnd } from '@/templates/anjung-telang/components/house/story';
 import { price } from '@/templates/anjung-telang/lib/format';
 import type { Lang } from '@/templates/anjung-telang/lib/i18n';
-import { DAY_END, DAY_START, skyVars } from '@/templates/anjung-telang/lib/sky';
+import { DAY_END, DAY_START } from '@/templates/anjung-telang/lib/sky';
 import { cafeNow, clock, describeStatus, range, statusAt, type CafeNow } from '@/templates/anjung-telang/lib/time';
 
 /** Three things worth coming for in each part of the day. */
@@ -25,32 +24,45 @@ const picks: Record<SessionId, readonly string[]> = {
 /** Where the slider rests for a real time: the small hours show night, not morning. */
 const restingAt = (minutes: number) => (minutes < 6 * 60 ? DAY_END : Math.min(Math.max(minutes, DAY_START), DAY_END));
 
+/** The story of the house, then the slider that runs through its day and changes the light at the table. */
 export function Hero({ lang }: { lang: Lang }) {
-  const [minutes, setMinutes] = useState(DAY_START);
+  const [minutes, setMinutes] = useState(storyEnd);
   const [now, setNow] = useState<CafeNow | null>(null);
   const touched = useRef(false);
+  const panel = useRef<HTMLElement>(null);
 
-  // On arrival the sun travels from opening time to the time it is now in Kuala Lumpur.
+  // The story ends in the evening. As the slider comes into view, the day runs to the time it is now in Kuala Lumpur.
   useEffect(() => {
     const current = cafeNow();
     setNow(current);
     const target = restingAt(current.minutes);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !panel.current) {
       setMinutes(target);
       return;
     }
     let frame = 0;
-    const began = performance.now() + 350;
-    const length = 700 + ((target - DAY_START) / (DAY_END - DAY_START)) * 1500;
-    const step = (at: number) => {
-      if (touched.current) return;
-      const t = Math.min(Math.max((at - began) / length, 0), 1);
-      const eased = t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
-      setMinutes(Math.round(DAY_START + (target - DAY_START) * eased));
-      if (t < 1) frame = requestAnimationFrame(step);
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        watcher.disconnect();
+        const began = performance.now() + 450;
+        const length = 700 + (Math.abs(target - storyEnd) / (DAY_END - DAY_START)) * 1700;
+        const step = (at: number) => {
+          if (touched.current) return;
+          const t = Math.min(Math.max((at - began) / length, 0), 1);
+          const eased = t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+          setMinutes(Math.round(storyEnd + (target - storyEnd) * eased));
+          if (t < 1) frame = requestAnimationFrame(step);
+        };
+        frame = requestAnimationFrame(step);
+      },
+      { threshold: 0.55 },
+    );
+    watcher.observe(panel.current);
+    return () => {
+      watcher.disconnect();
+      cancelAnimationFrame(frame);
     };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
   }, []);
 
   const move = (value: number) => {
@@ -66,23 +78,9 @@ export function Hero({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <section className="at-hero" style={skyVars(minutes) as React.CSSProperties}>
-        <Scene />
-        <div className="at-shell at-hero-copy">
-          <h1 className="at-h1">{home.title[lang]}</h1>
-          <p className="at-lead mt-5 max-w-[30rem] font-medium">{home.intro[lang]}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href={route(bookLink.path, lang)} className="at-btn at-btn-hero">
-              {bookLink.label[lang]}
-            </Link>
-            <Link href={route('/menu', lang)} className="at-link !decoration-current hover:!text-inherit">
-              {home.seeMenu[lang]}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <HouseStory lang={lang} after={minutes} next="kitchen" />
 
-      <section aria-label={home.served[lang]} className="bg-paper">
+      <section ref={panel} id="kitchen" aria-label={home.served[lang]} className="relative scroll-mt-[5.5rem] bg-paper">
         <div className="at-shell grid gap-x-14 gap-y-8 py-7 lg:grid-cols-[5fr_7fr] lg:py-8">
           <div>
             <p className="flex flex-wrap items-baseline justify-between gap-x-4 text-[0.98rem] text-ink-soft">
