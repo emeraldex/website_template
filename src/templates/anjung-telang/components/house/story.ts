@@ -75,20 +75,20 @@ const wide: readonly Key[] = [
   { at: 0.91, eye: [-2.95, e + 0.08, 3.2], look: [0.5, 2.5, 3.0], fov: 52, shift: [0.1, 0] },
   { at: 1, eye: [-2.3, e + 0.02, 3.28], look: [0.75, 2.52, 2.95], fov: 53, shift: [0.18, 0] },
 ];
-/** Phones: the words sit on top, so the house stands below them. */
+/** Phones: the headline sits on top of the drawing, and later words sit in a card below the house. */
 const tall: readonly Key[] = [
-  { at: 0, eye: [-9.5, 3.6, 52], look: [-0.1, 3.9, 0], fov: 31, shift: [0.02, -0.42] },
-  { at: 0.06, eye: [-9.5, 3.6, 52], look: [-0.1, 3.9, 0], fov: 31, shift: [0.02, -0.42] },
-  { at: 0.2, eye: [-25, 10.5, 42], look: [-0.2, 3.4, 0], fov: 32, shift: [0, -0.1] },
-  { at: 0.34, eye: [-27, 16, 36], look: [-0.2, 3.4, 0], fov: 32, shift: [0, -0.02] },
-  { at: 0.46, eye: [-20, 6, 35], look: [-0.6, 3.6, 1], fov: 34, shift: [0, -0.02] },
-  { at: 0.58, eye: [-11.5, 2.6, 31], look: [-1.2, 3.6, 1.5], fov: 35, shift: [0, -0.04] },
-  { at: 0.66, eye: [-5.2, 1.8, 15], look: [-4.1, 3.4, 4], fov: 44, shift: [0, -0.06] },
-  { at: 0.73, eye: [-4.3, 2.4, 8.3], look: [-4.15, 3, 2], fov: 58, shift: [0, 0] },
-  { at: 0.79, eye: [-4.2, e + 0.1, 5.5], look: [-3.6, 2.75, 1.6], fov: 66, shift: [0, 0] },
-  { at: 0.845, eye: [-4.2, e + 0.12, 3.8], look: [-1, 2.6, 3], fov: 70, shift: [0, 0] },
-  { at: 0.91, eye: [-2.95, e + 0.12, 3.2], look: [0.5, 2.45, 3.03], fov: 68, shift: [0, -0.1] },
-  { at: 1, eye: [-2.2, e + 0.06, 3.1], look: [0.6, 2.2, 3.0], fov: 66, shift: [0, -0.14] },
+  { at: 0, eye: [-9.5, 3.6, 52], look: [-0.1, 3.9, 0], fov: 31, shift: [0.02, -0.26] },
+  { at: 0.06, eye: [-9.5, 3.6, 52], look: [-0.1, 3.9, 0], fov: 31, shift: [0.02, -0.26] },
+  { at: 0.2, eye: [-25, 10.5, 42], look: [-0.2, 3.4, 0], fov: 33, shift: [0, 0.24] },
+  { at: 0.34, eye: [-27, 16, 36], look: [-0.2, 3.4, 0], fov: 34, shift: [0, 0.3] },
+  { at: 0.46, eye: [-20, 6, 35], look: [-0.6, 3.6, 1], fov: 35, shift: [0, 0.28] },
+  { at: 0.58, eye: [-11.5, 2.6, 31], look: [-1.2, 3.6, 1.5], fov: 36, shift: [0, 0.26] },
+  { at: 0.66, eye: [-5.2, 1.8, 15], look: [-4.1, 3.4, 4], fov: 46, shift: [0, 0.14] },
+  { at: 0.73, eye: [-4.3, 2.4, 8.3], look: [-4.15, 3, 2], fov: 58, shift: [0, 0.1] },
+  { at: 0.79, eye: [-4.2, e + 0.1, 5.5], look: [-3.6, 2.75, 1.6], fov: 66, shift: [0, 0.06] },
+  { at: 0.845, eye: [-4.2, e + 0.16, 3.8], look: [-1, 2.5, 3], fov: 70, shift: [0, 0.1] },
+  { at: 0.91, eye: [-2.95, e + 0.3, 3.2], look: [0.5, 2.1, 3.03], fov: 70, shift: [0, 0.22] },
+  { at: 1, eye: [-2.3, e + 0.34, 3.1], look: [0.6, 1.85, 3.0], fov: 70, shift: [0, 0.26] },
 ];
 
 /** A smooth curve through the keys that never overshoots them (Fritsch and Carlson's method). */
@@ -125,7 +125,12 @@ export const wideFrom = 1.35;
 /** The camera for a point in the story on a screen of this shape (width over height). */
 export function shotAt(p: number, aspect: number): Shot {
   const t = clamp((aspect - tallTo) / (wideFrom - tallTo));
-  if (t <= 0) return shotFrom(tall, p);
+  if (t <= 0) {
+    // On a shorter phone the card takes more of the picture, so everything after the drawing moves up a little.
+    const shot = shotFrom(tall, p);
+    const short = clamp((aspect - 0.5) / 0.16);
+    return { ...shot, shift: [shot.shift[0], shot.shift[1] + 0.14 * short * ease(0.06, 0.2, p)] };
+  }
   if (t >= 1) return shotFrom(wide, p);
   const [a, b] = [shotFrom(tall, p), shotFrom(wide, p)];
   const m = (x: V3, y: V3): V3 => [mix(x[0], y[0], t), mix(x[1], y[1], t), mix(x[2], y[2], t)];

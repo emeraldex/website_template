@@ -105,15 +105,18 @@ export function HouseStory({ lang, after, next }: { lang: Lang; after: number; n
           </div>
         </div>
 
-        <a href={`#${next}`} className="at-skip" data-end={chapter === 4 ? 'yes' : undefined}>
-          <span className="at-skip-cue" data-on={chapter === 0 ? 'yes' : undefined} aria-hidden>
-            {home.scrollCue[lang]}
+        <div className="at-foot" data-at={chapter}>
+          <p className="at-cue" aria-hidden>
+            <span className="at-cue-long">{home.scrollCue[lang]}</span>
+            <span className="at-cue-short">{home.scrollShort[lang]}</span>
             <svg viewBox="0 0 16 20" className="h-5 w-4" fill="none" stroke="currentColor" strokeWidth="2.4">
               <path d="M8 1v16M2 11l6 6 6-6" />
             </svg>
-          </span>
-          <span className="at-skip-text">{home.skipStory[lang]}</span>
-        </a>
+          </p>
+          <a href={`#${next}`} className="at-skip">
+            {home.skip[lang]} <span className="at-skip-rest">{home.skipRest[lang]}</span>
+          </a>
+        </div>
       </div>
     </section>
   );

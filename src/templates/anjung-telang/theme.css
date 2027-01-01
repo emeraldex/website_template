@@ -212,7 +212,7 @@
 }
 .at-drawing,
 .at-house,
-.at-skip,
+.at-foot,
 .at-words-hours,
 .at-words-porch {
   display: none;
@@ -311,41 +311,45 @@
     padding: 1.35rem 1.5rem 1.5rem;
     background: rgb(var(--canvas));
   }
-  .at-story:not([data-live='no']) .at-skip {
+  .at-story:not([data-live='no']) .at-foot {
     position: absolute;
     right: clamp(1.25rem, 4vw, 3.5rem);
     bottom: calc(1rem + 100lvh - 100svh);
     display: flex;
     align-items: center;
-    gap: 1.25rem;
     min-height: 2.75rem;
-    padding: 0.35rem 0.9rem;
     background: rgb(var(--canvas));
     font-size: 0.98rem;
     font-weight: 700;
     color: rgb(var(--primary));
   }
-  .at-story:not([data-live='no']) .at-skip:hover {
-    color: rgb(var(--secondary));
+  .at-story:not([data-live='no']) .at-cue {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding-left: 0.9rem;
   }
-  .at-story:not([data-live='no']) .at-skip-text {
+  .at-story:not([data-live='no']) .at-foot[data-at='0'] .at-cue {
+    display: flex;
+  }
+  .at-story:not([data-live='no']) .at-cue-short {
+    display: none;
+  }
+  .at-story:not([data-live='no']) .at-cue svg {
+    animation: at-nudge 1.8s ease-in-out infinite;
+  }
+  .at-story:not([data-live='no']) .at-skip {
+    display: block;
+    padding: 0.65rem 0.9rem;
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.28em;
     text-decoration-color: rgb(var(--secondary));
   }
-  .at-story:not([data-live='no']) .at-skip-cue {
-    display: none;
-    align-items: center;
-    gap: 0.5rem;
+  .at-story:not([data-live='no']) .at-skip:hover {
+    color: rgb(var(--secondary));
   }
-  .at-story:not([data-live='no']) .at-skip-cue[data-on='yes'] {
-    display: flex;
-  }
-  .at-story:not([data-live='no']) .at-skip-cue svg {
-    animation: at-nudge 1.8s ease-in-out infinite;
-  }
-  .at-story:not([data-live='no']) .at-skip[data-end='yes'] {
+  .at-story:not([data-live='no']) .at-foot[data-at='4'] {
     visibility: hidden;
   }
 }
@@ -356,8 +360,64 @@
   .at-story:not([data-live='no']) .at-drawing {
     left: 51%;
   }
-  .at-story:not([data-live='no']) .at-skip-text {
-    font-size: 0.92rem;
+}
+/* Phones: smaller words leave the picture room, and the foot keeps clear of the corner badge. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-aspect-ratio: 1/1) and (max-width: 600px) {
+  .at-story:not([data-live='no']) .at-words-first {
+    padding-top: clamp(1rem, 3.4vh, 1.9rem);
+  }
+  .at-story:not([data-live='no']) .at-h1 {
+    font-size: min(8.8vw, 4.9vh);
+    line-height: 1.08;
+  }
+  .at-story:not([data-live='no']) .at-lead {
+    margin-top: 0.75rem;
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+  .at-story:not([data-live='no']) .at-words-first .at-btn {
+    min-height: 2.75rem;
+  }
+  .at-story:not([data-live='no']) .at-note {
+    margin-bottom: calc(4.5rem + 100lvh - 100svh);
+    padding: 1.05rem 1.25rem 1.15rem;
+    font-size: 0.97rem;
+    line-height: 1.45;
+  }
+  .at-story:not([data-live='no']) .at-note .at-h2 {
+    font-size: 1.6rem;
+  }
+  .at-story:not([data-live='no']) .at-note .at-btn {
+    min-height: 2.75rem;
+    padding-inline: 1.1rem;
+  }
+  .at-story:not([data-live='no']) .at-skip {
+    padding-inline: 1.1rem;
+  }
+  .at-story:not([data-live='no']) .at-cue {
+    min-height: 2.75rem;
+    padding-inline: 1.1rem;
+  }
+  .at-story:not([data-live='no']) .at-cue-long,
+  .at-story:not([data-live='no']) .at-skip-rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .at-story:not([data-live='no']) .at-cue-short {
+    display: inline;
+  }
+  /* While the scroll cue has the corner, the skip link waits until the keyboard reaches it. */
+  .at-story:not([data-live='no']) .at-foot[data-at='0']:not(:focus-within) .at-skip {
+    position: absolute;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+  .at-story:not([data-live='no']) .at-foot[data-at='0']:focus-within .at-cue {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 900px) and (min-aspect-ratio: 1/1) {
