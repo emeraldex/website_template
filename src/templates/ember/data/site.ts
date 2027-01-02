@@ -59,7 +59,7 @@ export const site = {
    * religious authority), say so here and show the real certification as the
    * certificate allows. Don't add a logo or certificate number you don't hold.
    */
-  halal: 'All our food and drinks are made with halal-certified ingredients. No pork, no alcohol.',
+  halal: 'No pork and no alcohol in any of our food and drinks.',
   /**
    * TEMPLATE: the cafe's halal certificate, for example
    * 'JAKIM halal certificate no. XXXX, valid to Dec 2027'. Leave it empty unless

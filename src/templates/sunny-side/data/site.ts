@@ -40,7 +40,7 @@ export const site = {
    * so here and show the real certificate in the cafe; never claim one you do
    * not have, and do not use the JAKIM logo without certification.
    */
-  halal: 'All our food is made with halal-certified ingredients. No pork, no alcohol.',
+  halal: 'No pork and no alcohol in any of our food and drinks.',
   halalBadge: 'Muslim-friendly',
   contact: {
     // TEMPLATE: invented address and phone number. Replace before launch.

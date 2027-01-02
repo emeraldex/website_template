@@ -59,7 +59,7 @@ export const events: CafeEvent[] = [
     body: [
       'During Ramadan we set one long table in the kitchen and serve iftar together, just as the call to Maghrib sounds.',
       'We start with dates, soup and cold air bandung, then bring out sharing plates of rice, grilled chicken, vegetables and something sweet to finish.',
-      'Nothing on our menu has pork or alcohol, and our meat comes from halal-certified suppliers. There is space nearby to pray before the main course; ask our team and we will point the way.',
+      'Nothing on our menu has pork or alcohol. There is space nearby to pray before the main course; ask our team and we will point the way.',
     ],
     image: '/images/corner-house/event-6.svg',
     capacity: 30,

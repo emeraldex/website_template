@@ -69,7 +69,7 @@ export const site = {
    * only if it is true for the cafe. Put a real certificate in
    * `halalCertificate` below; never imply one the cafe does not hold.
    */
-  halal: 'All our food and drinks are made with halal-certified ingredients. No pork, no alcohol.',
+  halal: 'No pork and no alcohol in any of our food and drinks.',
   /**
    * TEMPLATE: the cafe's halal certificate, for example
    * 'JAKIM halal certificate no. XXXX, valid to Dec 2027'. Leave it empty unless

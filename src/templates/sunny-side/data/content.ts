@@ -51,7 +51,7 @@ export const faqs: Faq[] = [
     // so here and show the real certificate at the counter.
     id: 'halal',
     question: 'Is your food halal?',
-    answer: `${site.halal} Our chicken and beef bacon come from halal-certified suppliers, and our cakes, desserts and sauces are made without alcohol. Ask at the counter if you would like to see our suppliers' certificates.`,
+    answer: `Our kitchen is Muslim-friendly. ${site.halal} That includes our cakes, desserts and sauces. We do not hold a halal certificate, so we do not claim one.`,
   },
   {
     // TEMPLATE: demo answer. Replace with where your nearest surau or mosque

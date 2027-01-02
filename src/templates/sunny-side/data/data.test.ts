@@ -42,8 +42,9 @@ describe('site', () => {
     expect(formatMenuPrice(3.5)).toBe('RM\u00a03.50');
   });
 
-  it('carries a halal statement for the footer and FAQ', () => {
-    expect(site.halal).toMatch(/halal/i);
+  it('says no pork and no alcohol, without claiming a certificate', () => {
+    expect(site.halal).toMatch(/no pork and no alcohol/i);
+    expect(site.halal).not.toMatch(/certif/i);
     expect(site.halalBadge.length).toBeGreaterThan(0);
   });
 });
